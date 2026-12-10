@@ -12,7 +12,7 @@
   };
 </script>
 <!-- 公式引擎：优先本地 mathjax/tex-svg-full.js（内置全部 TeX 扩展，离线可用），失败自动切国内 CDN -->
-<script id="MathJax-script" src="/mathjax/tex-svg-full.js" onerror="this.onerror=null;this.src='https://lib.baomitu.com/mathjax/3.2.2/es5/tex-svg-full.js';"></script>
+<script id="MathJax-script" src="mathjax/tex-svg-full.js" onerror="this.onerror=null;this.src='https://lib.baomitu.com/mathjax/3.2.2/es5/tex-svg-full.js';"></script>
 <style>
   :root{
     --bg:#f5f6f8; --panel:#ffffff; --border:#e3e6ea; --text:#1f2328; --sub:#6b7280;
@@ -6847,7 +6847,7 @@ function renderWrongBook(){
   /* 我的试卷总分 = 满分 − 错题扣分（大题按该题满分整题扣，不算步骤分） */
   const totalScore = curPaper.totalScore || 150;
   const lostScore = wrongs.reduce((s, x) => s + (x.sec.scorePer || 0), 0);
-  let h = `<div class="wb-head"><h2>📕 错题集（本卷）</h2><span class="wb-count">共 ${wrongs.length} 题</span><button class="wb-sync" data-wbsync="1">⤓ 同步到错题本</button><a class="wb-sync" href="/cuoti" target="_blank">打开错题本 ↗</a><span class="wb-score">我的试卷总分：${totalScore - lostScore} 分</span></div>`;
+  let h = `<div class="wb-head"><h2>📕 错题集（本卷）</h2><span class="wb-count">共 ${wrongs.length} 题</span><button class="wb-sync" data-wbsync="1">⤓ 同步到错题本</button><a class="wb-sync" href="cuoti.html" target="_blank">打开错题本 ↗</a><span class="wb-score">我的试卷总分：${totalScore - lostScore} 分</span></div>`;
   if(!wrongs.length){
     h += `<div class="wb-empty">错题集还是空的。在上面「答案与解析」里，点每道题后面的「＋ 加入错题集」按钮，就能把这道题（题号、题目、答案、解析一起）收集到这里，方便以后集中复习。</div>`;
   } else {
