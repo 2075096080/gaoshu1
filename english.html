@@ -1,0 +1,194 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#e2673a">
+<title>英语 · 学习中心</title>
+<style>
+  :root{
+    --bg:#f4f6fa; --card:#ffffff; --ink:#18212f; --sub:#6b7688;
+    --line:#e4e9f2; --brand:#2f6fed; --brand-soft:#eef3ff;
+    --accent:#e2673a; --accent-soft:#fdf1eb;
+    --shadow:0 2px 6px rgba(16,24,40,.05),0 10px 24px rgba(16,24,40,.05);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg); color:var(--ink); line-height:1.65;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased; min-height:100vh;
+  }
+  .wrap{max-width:980px; margin:0 auto; padding:0 18px 60px;}
+
+  header.hero{
+    background:linear-gradient(135deg,#4a2a1c 0%,#8a4a2c 55%,#e2673a 145%);
+    color:#fff; padding:34px 22px 30px; text-align:center;
+  }
+  header.hero h1{margin:0; font-size:23px; letter-spacing:.5px; font-weight:700;}
+  header.hero p{margin:8px 0 0; font-size:13px; opacity:.8;}
+  header.hero .badge{
+    display:inline-block; margin-top:14px; font-size:12px; padding:4px 12px;
+    border:1px solid rgba(255,255,255,.28); border-radius:20px; background:rgba(255,255,255,.1);
+  }
+  header.hero .back{
+    display:inline-flex; align-items:center; gap:5px; margin-bottom:14px;
+    font-size:12.5px; color:rgba(255,255,255,.85); text-decoration:none;
+    border:1px solid rgba(255,255,255,.3); border-radius:20px; padding:3px 12px;
+    background:rgba(255,255,255,.08);
+  }
+  header.hero .back:hover{background:rgba(255,255,255,.18); color:#fff;}
+
+  .grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:16px; margin-top:-18px;
+  }
+  .card{
+    position:relative; display:block; text-decoration:none; color:inherit;
+    background:var(--card); border:1px solid var(--line); border-radius:16px;
+    padding:22px 22px 18px; box-shadow:var(--shadow);
+    transition:transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+    overflow:hidden;
+  }
+  .card:hover{transform:translateY(-3px); border-color:var(--accent); box-shadow:0 10px 26px rgba(226,103,58,.16);}
+  .card:active{transform:translateY(-1px) scale(.995);}
+  .card .ico{
+    width:46px; height:46px; border-radius:13px; display:flex; align-items:center;
+    justify-content:center; font-size:23px; margin-bottom:12px; background:var(--accent-soft);
+  }
+  .card h2{margin:0 0 6px; font-size:18px; font-weight:700; letter-spacing:.3px;}
+  .card .desc{margin:0; font-size:13px; color:var(--sub); min-height:44px;}
+  .card .chips{display:flex; gap:7px; flex-wrap:wrap; margin-top:14px;}
+  .card .chip{
+    font-size:11.5px; padding:3px 9px; border-radius:7px;
+    color:#b4471f; background:var(--accent-soft); border:1px solid #f2d3c3;
+  }
+  .card .go{
+    display:inline-flex; align-items:center; gap:6px; margin-top:16px;
+    font-size:13.5px; font-weight:600; color:var(--accent);
+  }
+  .card .go::after{content:"→"; transition:transform .16s;}
+  .card:hover .go::after{transform:translateX(3px);}
+  .card .last{
+    position:absolute; top:16px; right:16px; font-size:11px; color:#8a94a6;
+    background:#f4f6fa; border:1px solid var(--line); border-radius:20px; padding:2px 9px;
+  }
+  .card.soon{opacity:.62; pointer-events:none; border-style:dashed;}
+  .card.soon .go{color:#9aa3b2;}
+
+  .tips{
+    margin-top:26px; background:#fff; border:1px solid var(--line); border-radius:14px;
+    padding:4px 20px; box-shadow:var(--shadow);
+  }
+  .tips summary{
+    cursor:pointer; font-size:14px; font-weight:600; padding:14px 0; list-style:none;
+    display:flex; align-items:center; gap:8px; color:var(--ink);
+  }
+  .tips summary::-webkit-details-marker{display:none;}
+  .tips summary::before{content:"▸"; color:var(--accent); font-size:13px; transition:transform .15s;}
+  .tips[open] summary::before{transform:rotate(90deg);}
+  .tips .body{font-size:13px; color:#46505f; padding:0 0 16px; line-height:1.85;}
+  .tips .body b{color:var(--ink);}
+  .tips .body ul{margin:6px 0 0; padding-left:20px;}
+  .tips .body li{margin:5px 0;}
+
+  footer{margin-top:26px; text-align:center; font-size:12px; color:#9aa3b2; line-height:1.9;}
+
+  @media (max-width:560px){
+    header.hero{padding:26px 16px 26px;}
+    header.hero h1{font-size:20px;}
+    .grid{margin-top:-14px; gap:13px;}
+    .card{padding:19px 18px 16px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <a class="back" href="/">← 返回学习中心</a>
+  <h1>英语</h1>
+  <p>语法笔记 · 真题演练 · 可默写可打印</p>
+  <div class="badge">河南专升本 · 公共英语 150 分</div>
+</header>
+
+<div class="wrap">
+  <div class="grid">
+
+    <a class="card" href="/yufa" data-key="yufa">
+      <div class="ico">🧩</div>
+      <h2>认识句子成分</h2>
+      <p class="desc">谓语、主语、宾语、补足语、表语、定语、状语、同位语，八节全部配书上随堂小练原题。</p>
+      <div class="chips">
+        <span class="chip">8 节</span>
+        <span class="chip">33 句</span>
+        <span class="chip">默写模式</span>
+        <span class="chip">可打印</span>
+      </div>
+      <div class="go">打开语法笔记</div>
+    </a>
+
+    <div class="card soon">
+      <div class="ico">📖</div>
+      <h2>核心单词</h2>
+      <p class="desc">高频词表 + 动词短语，按真题出现频率排序，配合默写自测。</p>
+      <div class="chips">
+        <span class="chip">待上线</span>
+      </div>
+      <div class="go">敬请期待</div>
+    </div>
+
+    <a class="card" href="/zhenti" data-key="zhenti">
+      <div class="ico">📝</div>
+      <h2>英语题库</h2>
+      <p class="desc">真题、模拟卷、基础卷分三类。点开就是整张卷子，答案另页，打印出来直接能做。</p>
+      <div class="chips">
+        <span class="chip">真题</span>
+        <span class="chip">模拟卷</span>
+        <span class="chip">基础题</span>
+      </div>
+      <div class="go">打开题库</div>
+    </a>
+
+  </div>
+
+  <details class="tips">
+    <summary>怎么用这些笔记</summary>
+    <div class="body">
+      <ul>
+        <li><b>先看定义，再背句子</b>：每节开头是定义和“能作该成分的词类”，下面才是书上原题。</li>
+        <li><b>默写模式</b>：点页面右上角按钮，英文译文和解析会全部遮住，只留中文。看着中文写，写完再点开对照。</li>
+        <li><b>答案以书为准</b>：句子成分的答案来自书后 P217—P218，个别地方给了更地道的备选，用浅色标出。</li>
+        <li><b>真题怎么用</b>：在题库里点开一套卷子，按卷面时间做一遍；答案与解析在另一页，做完再对，别边做边看。</li>
+        <li><b>打印</b>：A4 纵向，每道题独立成卡片不会跨页断开，适合打印出来手写。</li>
+      </ul>
+    </div>
+  </details>
+
+  <footer>
+    河南专升本 · 英语学习板块<br>
+    离线可用 · 无需登录
+  </footer>
+</div>
+
+<script>
+(function(){
+  try{
+    var last = localStorage.getItem('hnzsb_last_page');
+    if(!last) return;
+    var el = document.querySelector('.card[data-key="' + last + '"]');
+    if(el){
+      var t = document.createElement('span');
+      t.className = 'last';
+      t.textContent = '上次打开';
+      el.appendChild(t);
+    }
+  }catch(e){}
+  document.querySelectorAll('.card[data-key]').forEach(function(a){
+    a.addEventListener('click', function(){
+      try{ localStorage.setItem('hnzsb_last_page', a.getAttribute('data-key')); }catch(e){}
+    });
+  });
+})();
+</script>
+</body>
+</html>

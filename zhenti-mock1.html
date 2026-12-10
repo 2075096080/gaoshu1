@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2f6fed">
+<title>公共英语模拟卷一 · 全真模拟（原创命题）</title>
+<style>
+  :root{
+    --bg:#eef1f6; --paper:#fff; --ink:#1a1f29; --sub:#6b7688; --line:#dfe4ec;
+    --brand:#2f6fed; --accent:#e2673a; --shadow:0 2px 10px rgba(16,24,40,.07),0 18px 40px rgba(16,24,40,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Times New Roman","Songti SC",SimSun,"PingFang SC","Microsoft YaHei",serif;
+    line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--brand); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+
+  /* 顶部导航（只在屏幕显示） */
+  .topbar{
+    max-width:860px; margin:0 auto; padding:14px 18px 0;
+    display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:13px; color:var(--sub);
+  }
+  .topbar .back{color:var(--sub);}
+  .topbar .back:hover{color:var(--brand);}
+  .topbar .grow{flex:1;}
+  .topbar button, .topbar .dl{
+    font-family:inherit; font-size:12.5px; cursor:pointer; color:#fff; background:var(--brand);
+    border:none; border-radius:8px; padding:6px 13px;
+  }
+  .topbar button:hover{background:#2559c9;}
+  .topbar .to-ans{background:#fff; color:var(--brand); border:1px solid #cfdcff;}
+  .topbar .to-ans:hover{background:#eef3ff; color:var(--brand);}
+
+  /* A4 纸面 */
+  .sheet{
+    max-width:860px; margin:14px auto 40px; background:var(--paper);
+    padding:46px 54px 56px; border:1px solid var(--line); border-radius:6px;
+    box-shadow:var(--shadow);
+  }
+  .p-head{text-align:center; margin-bottom:18px;}
+  .p-head h1{
+    font-size:20px; margin:0 0 6px; font-weight:700; letter-spacing:.4px;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  .p-head .sp{margin:0 8px; color:#9aa3b2;}
+  .p-meta{margin:0; font-size:12.5px; color:#44505f;}
+  .p-fields{
+    display:flex; gap:26px; flex-wrap:wrap; font-size:12.5px; color:#44505f;
+    border-top:1px solid #e7ebf2; border-bottom:1px solid #e7ebf2;
+    padding:9px 0; margin-bottom:12px;
+  }
+  .p-fields .blank-line{display:inline-block; width:96px; border-bottom:1px solid #9aa3b2;}
+  .p-fields .w2{width:130px;}
+  .p-notes{font-size:11.5px; color:#6b7688; line-height:1.7; margin-bottom:22px;}
+  .p-notes p{margin:0 0 2px;}
+
+  h2.sec{
+    font-size:15px; margin:26px 0 6px; padding-bottom:4px;
+    border-bottom:1px solid #d8dee9; font-weight:700; display:flex; align-items:baseline; gap:10px;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  h2.sec .pt, h3.sub .pt{margin-left:auto; font-size:11.5px; font-weight:400; color:#7b8697;}
+  h3.sub{
+    font-size:13.5px; margin:18px 0 4px; font-weight:700; display:flex; gap:10px;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  .dir{font-size:11.8px; color:#5b6676; margin:4px 0 12px; font-style:italic;}
+  .hint{font-size:11.8px; color:#5b6676; margin:6px 0 8px;}
+
+  .psg{margin:10px 0 14px;}
+  .psg .pname{font-weight:700; font-size:12.5px; margin:0 0 6px; color:#334;}
+  .psg p{font-size:13.2px; margin:0 0 9px; text-align:justify; line-height:1.72;}
+  .psg p:last-child{margin-bottom:0;}
+
+  .q{margin:0 0 12px;}
+  .qline{font-size:13.2px; margin:0 0 4px; line-height:1.62;}
+  .no{font-weight:700; margin-right:5px;}
+  .opts{display:grid; gap:3px 22px; margin:2px 0 0 0;}
+  .opts.c1{grid-template-columns:1fr;}
+  .opts.c2{grid-template-columns:1fr 1fr;}
+  .opts.c4{grid-template-columns:repeat(4,1fr);}
+  .o{font-size:12.8px; line-height:1.55;}
+  .o i{font-style:normal; font-weight:700; margin-right:4px; color:#334;}
+  .ul{border-bottom:1px solid #333; padding-bottom:1px;}
+  .q.cloze{display:flex; align-items:flex-start; gap:2px;}
+  .q.cloze .no{min-width:26px; font-size:12.8px;}
+  .q.cloze .opts{flex:1;}
+  .q.cloze{margin-bottom:5px;}
+  .tfopt{font-size:12.8px; margin:2px 0 0 22px; color:#334;}
+
+  /* 完形选项：A/B/C/D 四列等宽对齐，一行一个空 */
+  .cloze-opts{
+    margin:6px 0 6px; padding:9px 12px 7px; background:#fbfcfe;
+    border:1px solid #eef1f6; border-radius:8px;
+  }
+  .cl{display:grid; grid-template-columns:26px repeat(4, 1fr);
+    align-items:baseline; font-size:12.6px; line-height:1.72; margin:0 0 1px;}
+  .cl:last-child{margin-bottom:0;}
+  .cl .no{font-weight:700; color:#1a1f29;}
+  .cl .co{white-space:nowrap;}
+  .cl .co i{font-style:normal; font-weight:700; margin-right:3px; color:#334;}
+
+  .gap{
+    display:inline-block; min-width:38px; border-bottom:1px solid #333;
+    text-align:center; font-size:11.5px; color:#555; margin:0 2px; vertical-align:baseline;
+  }
+  .wordbox{display:flex; flex-wrap:wrap; gap:6px 16px; margin:8px 0 12px; font-size:12.5px;}
+  .wordbox .w b{margin-right:4px; color:var(--accent);}
+
+  .lines{
+    height:calc(var(--n) * 30px);
+    background-image:repeating-linear-gradient(to bottom, transparent 0, transparent 29px, #cfd6e2 29px, #cfd6e2 30px);
+    margin:4px 0 10px;
+  }
+
+  .q.err u.seg{text-decoration:none; border-bottom:1px solid #333; position:relative;}
+  .q.err .lbl{
+    font-size:9px; vertical-align:super; margin-left:1px; color:var(--accent); font-weight:700;
+  }
+  .q.err .tagmk{color:var(--accent); font-size:10px; margin:0 1px;}
+
+  .writing{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;}
+  .wtitle{font-size:13.5px; font-weight:700; margin:6px 0;}
+  .wmat{font-size:12.5px; color:#3d4757; margin:0 0 4px; line-height:1.75;}
+  .whint{font-size:11.8px; color:#6b7688; margin:0 0 4px;}
+
+  /* 答案页 */
+  .ans .p-head h1{font-size:19px;}
+  .qk{margin:6px 0 12px;}
+  .qkname{font-size:12px; font-weight:700; color:#b4471f; margin:0 0 3px;}
+  .qkt{width:100%; border-collapse:collapse; font-size:11.8px; table-layout:fixed;}
+  .qkt th,.qkt td{border:1px solid #e2e7f0; padding:3px 2px; text-align:center;}
+  .qkt th{background:#fafbfd; color:#7b8697; font-weight:600;}
+  .a-item{font-size:12.4px; margin:0 0 9px; padding-left:2px; line-height:1.68;}
+  .a-item b{color:#b4471f;}
+  .a-item .tag{
+    font-size:10.5px; color:#6b7688; background:#f5f7fb; border:1px solid #e6eaf2;
+    border-radius:20px; padding:0 7px; margin-left:6px; white-space:nowrap;
+  }
+  .a-item .exp{margin:2px 0 0; color:#39424f;}
+  .ref{margin:2px 0 2px; color:#1d4ed8;}
+  .outline{font-size:12px; color:#46505f; margin:4px 0; padding-left:18px;}
+  .model{
+    font-size:12.6px; white-space:pre-wrap; line-height:1.8; color:#26303e;
+    background:#fbfcfe; border:1px solid #eef1f6; border-radius:8px; padding:10px 12px; margin-top:6px;
+  }
+
+  /* ===== 真题逐句精讲 ===== */
+  .i-tip{font-size:12px; color:#6b7688; margin:2px 0 12px; line-height:1.75;}
+  .i-passage{margin:0 0 18px;}
+  .i-pname{font-size:13px; font-weight:700; color:#b4471f; margin:8px 0 8px;
+    padding-bottom:4px; border-bottom:1px dashed #e6d2c6;}
+  .i-block{margin:0 0 10px;}
+  .i-para{font-size:11.5px; color:#9aa3b2; margin:10px 0 6px;}
+  .i-sent{border-left:3px solid #e8eef8; padding:2px 0 2px 12px; margin:0 0 14px;}
+  .i-no{display:inline-block; min-width:18px; height:18px; line-height:18px; text-align:center;
+    font-size:11px; font-weight:700; color:#2f6fed; background:#eef3ff; border-radius:50%;
+    margin:0 0 4px; padding:0 4px;}
+  .i-en{font-size:13px; line-height:2.05; margin:0 0 6px; color:#1a1f29;}
+  .ck{display:inline-flex; flex-direction:column; align-items:center; vertical-align:bottom;
+    border-bottom:1px solid #6f86ab; padding-bottom:1px; margin:0 1px 14px;}
+  .ck .t{white-space:normal;}
+  .ck .r{font-size:9px; line-height:1.2; color:#b4471f; margin-top:1px; letter-spacing:.2px;
+    font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; white-space:nowrap;}
+  .i-words{display:flex; flex-wrap:wrap; gap:4px 14px; margin:4px 0 6px;}
+  .i-words .w{font-size:11.5px; color:#44505f;}
+  .i-words .w b{color:#1a1f29; margin-right:3px;}
+  .i-words .w i{font-style:normal; color:#8a94a6; margin-right:3px;}
+  .i-cn{font-size:12.5px; color:#33405a; line-height:1.8; margin:0; background:#f8fafd;
+    border-radius:6px; padding:6px 10px;}
+  .i-lbl{display:inline-block; font-size:10.5px; color:#2f6fed; background:#eef3ff;
+    border-radius:4px; padding:0 6px; margin-right:7px; vertical-align:1px;}
+  .i-cn2{font-size:12.8px; color:#33405a; line-height:1.85; margin:0 0 10px;}
+
+  /* 索引页 */
+  .index{max-width:960px; margin:0 auto; padding:26px 18px 60px;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;}
+  .index h1{font-size:21px; margin:0 0 4px;}
+  .index .lead{font-size:13px; color:var(--sub); margin:0 0 20px;}
+  .cats{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px;}
+  .cat{
+    background:#fff; border:1px solid var(--line); border-radius:12px; padding:20px 18px;
+    cursor:pointer; transition:.15s; box-shadow:0 1px 2px rgba(16,24,40,.04); position:relative;
+  }
+  .cat:hover{transform:translateY(-2px); border-color:var(--brand);}
+  .cat .num{font-size:13px; font-weight:700; color:var(--brand);}
+  .cat .nm{font-size:17px; font-weight:700; margin:6px 0 4px;}
+  .cat .ds{font-size:12.5px; color:var(--sub); line-height:1.6; min-height:38px;}
+  .cat .cnt{
+    position:absolute; top:16px; right:16px; font-size:12px; color:var(--sub);
+    background:var(--bg); border-radius:20px; padding:2px 10px; border:1px solid var(--line);
+  }
+  .cat.on{border-color:var(--brand); background:#f7faff;}
+
+  .crumb{font-size:13px; color:var(--sub); margin:22px 0 10px;}
+  .crumb a{color:var(--brand); cursor:pointer;}
+  .plist{display:grid; gap:12px;}
+  .pcard{
+    background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 18px;
+    display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+  }
+  .pcard .pt{font-size:15.5px; font-weight:700;}
+  .pcard .pm{font-size:12.5px; color:var(--sub); margin-top:2px;}
+  .pcard .ptype{
+    font-size:11.5px; color:var(--brand); background:#eef3ff; border:1px solid #cfdcff;
+    border-radius:20px; padding:1px 9px; margin-left:8px; font-weight:400;
+  }
+  .pcard .acts{margin-left:auto; display:flex; gap:8px;}
+  .pcard .acts a{
+    font-size:12.5px; padding:6px 13px; border-radius:8px; border:1px solid var(--line); color:#3d4757;
+    background:#fff;
+  }
+  .pcard .acts a.pri{background:var(--brand); border-color:var(--brand); color:#fff;}
+  .pcard .acts a.pri:hover{background:#2559c9; text-decoration:none;}
+  .pcard .acts a:hover{text-decoration:none; border-color:var(--brand); color:var(--brand);}
+  .pcard .acts a.pri:hover{color:#fff;}
+
+  /* 面包屑 / 返回 */
+  .bcrumb{max-width:1000px; margin:18px auto 0; padding:0 18px; font-size:13px; color:var(--sub);}
+  .bcrumb a{color:var(--brand);}
+  .backbtn{display:inline-block; margin:10px 0 0; font-size:13px; font-weight:600; color:var(--brand);
+    background:#eef3ff; border:1px solid #cfdcff; border-radius:8px; padding:7px 14px; text-decoration:none;}
+  .backbtn:hover{background:#e0e9ff; text-decoration:none;}
+
+  /* 分类页的卷子卡片 */
+  .plist{display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:14px; margin-top:14px;}
+  .pcard{display:block; background:#fff; border:1px solid var(--line); border-radius:12px;
+    padding:20px 20px 16px; text-decoration:none; color:inherit; transition:.15s;
+    box-shadow:0 1px 2px rgba(16,24,40,.04);}
+  .pcard:hover{border-color:var(--brand); transform:translateY(-2px); text-decoration:none;}
+  .pcard .pt{font-size:17px; font-weight:700; margin-bottom:8px;}
+  .pc-tags{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;}
+  .pc-tags .tag{font-size:11.5px; color:var(--brand); background:#eef3ff;
+    border:1px solid #cfdcff; border-radius:20px; padding:1px 9px;}
+  .pc-tags .tag2{font-size:11.5px; color:var(--sub); background:var(--bg);
+    border:1px solid var(--line); border-radius:20px; padding:1px 9px;}
+  .pc-go{font-size:13px; font-weight:600; color:var(--brand);}
+
+  /* 卷子抬头卡 + 页签 */
+  .phead{max-width:860px; margin:14px auto 0; background:#fff; border:1px solid var(--line);
+    border-radius:12px; padding:24px 26px 18px; box-shadow:var(--shadow);}
+  .phead h1{font-size:24px; margin:0 0 6px;}
+  .phead .psub{font-size:13px; color:var(--sub); margin:0;}
+  .phead .pmeta{display:flex; gap:26px; flex-wrap:wrap; margin-top:14px; padding-top:14px;
+    border-top:1px dashed #d8dee9; font-size:13px; color:#44505f;}
+  .phead .pmeta b{font-weight:700; color:#1a1f29;}
+
+  .tabs{max-width:860px; margin:16px auto 0; display:flex; align-items:center; gap:6px;}
+  .tabbtn{font-family:inherit; font-size:14px; padding:10px 22px; border:1px solid transparent;
+    background:transparent; color:var(--sub); border-radius:10px 10px 0 0; cursor:pointer;}
+  .tabbtn.active{background:#fff; border-color:var(--line); border-bottom-color:#fff;
+    color:#1a1f29; font-weight:700;}
+  .tabbtn:hover{color:var(--brand);}
+  .tabs .grow{flex:1;}
+  .tabs .printbtn{font-family:inherit; font-size:13px; color:#fff; background:var(--brand);
+    border:none; border-radius:8px; padding:8px 16px; cursor:pointer;}
+  .tabs .printbtn:hover{background:#2559c9;}
+  #pane-paper .sheet{margin-top:0; border-top-left-radius:0;}
+  #pane-ans .sheet{margin-top:0; border-top-left-radius:0;}
+
+  @media (max-width:720px){
+    .sheet{padding:26px 18px 34px; margin:10px auto 24px; border-radius:0; border-left:none; border-right:none;}
+    .p-head h1{font-size:17px;}
+    .opts.c2{grid-template-columns:1fr;}
+    .opts.c4{grid-template-columns:1fr 1fr;}
+    .p-fields{gap:12px; font-size:12px;}
+    .p-fields .blank-line{width:70px;}
+    .p-fields .w2{width:96px;}
+    .psg p,.qline,.o{font-size:12.8px;}
+    .cl{grid-template-columns:22px 1fr 1fr; font-size:12.2px;}
+    .cl .no{grid-row:span 2;}
+    .index{padding:20px 14px 50px;}
+    .cats{grid-template-columns:repeat(2,1fr); gap:10px;}
+    .cat{padding:16px 14px;}
+    .cat .nm{font-size:15.5px;}
+    .pcard .acts{margin-left:0; width:100%;}
+  }
+
+  @media screen{
+    #pane-paper .sheet .p-head{display:none;}
+  }
+
+  @media print{
+    @page{ size:A4; margin:15mm 14mm; }
+    html,body{background:#fff !important;}
+    .topbar,.crumb,.cats,.lead,.no-print,.bcrumb,.backbtn,.tabs,.phead{display:none !important;}
+    .sheet{
+      max-width:none; margin:0; padding:0; border:none; border-radius:0; box-shadow:none;
+      width:auto !important;
+    }
+    /* 打印一律按 A4 排版：不管在手机上预览还是电脑上，完形都是四列 */
+    .wrap, .index, #pane-paper, #pane-ans{max-width:none !important; padding-left:0 !important; padding-right:0 !important;}
+    .cl{grid-template-columns:22px repeat(4, 1fr) !important; font-size:8.6pt; line-height:1.5;}
+    .cl .no{grid-row:auto;}
+    .cl .co i{margin-right:2px;}
+    .cloze-opts{padding:5px 4px 4px; border:none; background:transparent;}
+    .p-head h1{font-size:16pt;}
+    .p-meta{font-size:9.5pt;}
+    h2.sec{font-size:11.5pt; break-after:avoid; page-break-after:avoid;}
+    h3.sub{font-size:10.5pt; break-after:avoid; page-break-after:avoid;}
+    .psg p,.qline,.o{font-size:10.2pt;}
+    .opts.c1{grid-template-columns:1fr !important;}
+    .opts.c2{grid-template-columns:1fr 1fr !important;}
+    .opts.c4{grid-template-columns:repeat(4,1fr) !important;}
+    .q,.psg{break-inside:avoid; page-break-inside:avoid;}
+    .lines{background-image:repeating-linear-gradient(to bottom, transparent 0, transparent 28px, #bbb 28px, #bbb 29px); height:calc(var(--n) * 29px);}
+    .qk,.a-item{break-inside:avoid; page-break-inside:avoid;}
+    .i-sent{break-inside:avoid; page-break-inside:avoid;}
+    a{color:#000;}
+  }
+
+  /* 手机打印：纸面宽度只有屏幕那么宽，四列必须再压字号才放得下 */
+  @media print and (max-width:620px){
+    .cl{grid-template-columns:16px repeat(4, 1fr) !important; font-size:7.2pt; line-height:1.45;}
+    .cl .co{white-space:nowrap;}
+    .cloze-opts{padding:4px 0 3px;}
+    .sheet{padding:0 !important;}
+    .psg p,.qline,.o{font-size:9.4pt;}
+    .p-head h1{font-size:14pt;}
+  }
+</style>
+</head>
+<body>
+
+<div class="bcrumb"><a href="/zhenti">全部分类</a> / <a href="/zhenti-cat-mock">模拟卷</a> / 公共英语模拟卷一</div>
+<div style="max-width:860px;margin:0 auto;padding:0 18px;">
+  <a class="backbtn" href="/zhenti-cat-mock">← 返回模拟卷列表</a>
+</div>
+
+<div class="phead">
+  <h1>公共英语模拟卷一</h1>
+  <p class="psub">全真模拟（原创命题）</p>
+  <div class="pmeta">
+    <span>来源：<b>按考纲原创命题 · 与真题同难度</b></span>
+    <span>满分：<b>150 分</b></span>
+    <span>时长：<b>120 分钟</b></span>
+    <span>题量：<b>70 题</b></span>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tabbtn active" data-tab="paper">试卷</button>
+  <button class="tabbtn" data-tab="ans">答案与解析</button>
+  <span class="grow"></span>
+  <button class="printbtn" id="btnPrint">打印整卷</button>
+</div>
+
+<div id="pane-paper">
+
+<div class="sheet">
+  <div class="p-head">
+    <h1>公共英语模拟卷一<span class="sp">·</span>全真模拟（原创命题）</h1>
+    <p class="p-meta">公共英语&nbsp;&nbsp;满分 150 分 · 考试时间 120 分钟</p>
+  </div>
+
+  <div class="p-fields">
+    <span>姓名：<b class="blank-line"></b></span>
+    <span>准考证号：<b class="blank-line w2"></b></span>
+    <span>得分：<b class="blank-line"></b></span>
+  </div>
+
+  <div class="p-notes">
+    <p>本卷为本站按河南考纲原创命题，题型、题量、分值、时间与 2025 年真题一致，题目并非真题。</p><p>客观题答案在「答案与解析」页；作文请先写在纸上，再对照参考范文。</p>
+  </div>
+
+<h2 class="sec">Part I　阅读理解<span class="pt">4 篇 · 20 题 · 40 分</span></h2>
+<p class="dir">Directions: There are 4 passages in this part. Each passage is followed by some questions or incomplete statements. For each of them there are 4 choices marked A, B, C and D. You should decide on the best choice.</p>
+<div class="psg">
+<p class="pname">Passage 1</p>
+<p>Pocket parks are small green spaces, usually no bigger than a tennis court, built in the middle of crowded cities. In the past few years, more than 3,000 pocket parks have appeared in Chinese cities. They are often created on land that was once a parking lot, a rubbish dump or an empty corner between tall buildings.</p>
+<p>City planners say the idea is simple: people should be able to reach a patch of green within a ten-minute walk. Unlike large parks, pocket parks cost less and can be built quickly. A typical one has a few trees, benches, a small playground and a path for walking.</p>
+<p>Not everyone is happy, though. Some residents complain that the parks attract too many people and make parking harder. Others say the trees are too young to give shade. Still, most users welcome them. A retired teacher in Shanghai said she visits the park near her home every morning. "I used to walk twenty minutes to the big park," she said. "Now I just come downstairs."</p>
+<p>Researchers point out that small parks work best when local people help design them. When residents are asked what they need, the space is used more often and cared for better.</p>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">1.</span>A pocket park is ______.</p>
+  <div class="opts c2"><span class="o"><i>A.</i>a large park with a lake</span><span class="o"><i>B.</i>a small green space in the city</span><span class="o"><i>C.</i>a playground for children only</span><span class="o"><i>D.</i>a garden inside a school</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">2.</span>Which is NOT mentioned as land for pocket parks?</p>
+  <div class="opts c2"><span class="o"><i>A.</i>A parking lot.</span><span class="o"><i>B.</i>A rubbish dump.</span><span class="o"><i>C.</i>An empty corner.</span><span class="o"><i>D.</i>A school playground.</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">3.</span>Compared with large parks, pocket parks ______.</p>
+  <div class="opts c2"><span class="o"><i>A.</i>cost less and are built faster</span><span class="o"><i>B.</i>need more workers to take care of</span><span class="o"><i>C.</i>can hold more visitors at a time</span><span class="o"><i>D.</i>are usually built outside the city</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">4.</span>Some residents complain because the parks ______.</p>
+  <div class="opts c1"><span class="o"><i>A.</i>are too noisy at night</span><span class="o"><i>B.</i>are not safe for children</span><span class="o"><i>C.</i>attract many people and reduce parking space</span><span class="o"><i>D.</i>cost too much public money</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">5.</span>What can be inferred from the last paragraph?</p>
+  <div class="opts c1"><span class="o"><i>A.</i>Small parks should be designed with local people.</span><span class="o"><i>B.</i>Small parks are cheaper than large ones.</span><span class="o"><i>C.</i>Small parks will replace large parks one day.</span><span class="o"><i>D.</i>Small parks are not popular with old people.</span></div>
+</div>
+<div class="psg">
+<p class="pname">Passage 2</p>
+<p>Many college students believe that staying up late is the price of good grades. A new study suggests the opposite. Researchers followed 800 students for one term and found that those who slept fewer than six hours a night scored lower on final exams than those who slept seven to eight hours.</p>
+<p>The reason is not simply that tired students make mistakes. During sleep, the brain reviews what was learned during the day and moves it into long-term memory. Cut sleep short, and part of the day's learning is lost.</p>
+<p>The study also found that students who studied late but still slept enough did better than those who studied the same number of hours earlier in the day and then stayed up. In other words, when you study matters less than whether you sleep afterwards.</p>
+<p>What can students do? Experts suggest three simple rules: keep a regular bedtime, put the phone outside the bedroom, and review notes for ten minutes before sleeping instead of scrolling. None of these costs money, and all of them are easier than another cup of coffee.</p>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">6.</span>The new study found that students who slept less than six hours ______.</p>
+  <div class="opts c2"><span class="o"><i>A.</i>got higher scores</span><span class="o"><i>B.</i>got lower scores</span><span class="o"><i>C.</i>studied longer hours</span><span class="o"><i>D.</i>made no mistakes</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">7.</span>According to the passage, sleep helps students ______.</p>
+  <div class="opts c2"><span class="o"><i>A.</i>remember what they learned</span><span class="o"><i>B.</i>finish homework faster</span><span class="o"><i>C.</i>get up earlier in the morning</span><span class="o"><i>D.</i>make more friends at school</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">8.</span>The sentence &quot;when you study matters less than whether you sleep afterwards&quot; means ______.</p>
+  <div class="opts c1"><span class="o"><i>A.</i>the time of studying is more important than sleep</span><span class="o"><i>B.</i>sleeping well is more important than when you study</span><span class="o"><i>C.</i>students should study in the morning</span><span class="o"><i>D.</i>students should sleep less to study more</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">9.</span>Which suggestion is NOT given by the experts?</p>
+  <div class="opts c1"><span class="o"><i>A.</i>Going to bed at a regular time.</span><span class="o"><i>B.</i>Keeping the phone out of the bedroom.</span><span class="o"><i>C.</i>Reviewing notes before sleep.</span><span class="o"><i>D.</i>Drinking coffee before an exam.</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">10.</span>What is the main idea of the passage?</p>
+  <div class="opts c1"><span class="o"><i>A.</i>Enough sleep helps students do better in exams.</span><span class="o"><i>B.</i>Students should study late at night.</span><span class="o"><i>C.</i>Coffee is bad for college students.</span><span class="o"><i>D.</i>Final exams are too difficult for students.</span></div>
+</div>
+<div class="psg">
+<p class="pname">Passage 3</p>
+<p>China has become the world's largest producer and exporter of new energy vehicles (NEVs). In 2024, more than 12 million NEVs were sold in the country, and exports rose to over 1.2 million units. The growth has been driven by government support, falling battery prices and a large charging network.</p>
+<p>Behind the numbers is a change in the way people think about cars. Ten years ago, many buyers worried that an electric car could not travel far enough. Today, a mid-priced model can run 500 kilometres on one charge, and fast charging stations are found along most highways.</p>
+<p>The industry still faces problems. Charging in old residential areas is difficult because there is no space for new equipment. Batteries lose capacity in cold weather, which troubles drivers in the north. And competition is fierce: more than 100 brands are fighting for buyers, and some will certainly disappear.</p>
+<p>For students, the rise of NEVs means new jobs. Engineers are needed not only for batteries but for software, charging systems and after-sales service. Language skills matter too, as Chinese companies build factories and sell cars abroad.</p>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">11.</span>What is the passage mainly about?</p>
+  <div class="opts c1"><span class="o"><i>A.</i>The growth and problems of China&#x27;s NEV industry.</span><span class="o"><i>B.</i>How to drive an electric car safely.</span><span class="o"><i>C.</i>Why petrol cars are better than electric cars.</span><span class="o"><i>D.</i>The history of the world&#x27;s car industry.</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">12.</span>Which factor has driven the growth of NEVs?</p>
+  <div class="opts c2"><span class="o"><i>A.</i>Higher petrol prices.</span><span class="o"><i>B.</i>Government support.</span><span class="o"><i>C.</i>Fewer car brands.</span><span class="o"><i>D.</i>Cheaper parking places.</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">13.</span>Ten years ago, many buyers worried that electric cars ______.</p>
+  <div class="opts c2"><span class="o"><i>A.</i>were too expensive to repair</span><span class="o"><i>B.</i>could not travel far enough</span><span class="o"><i>C.</i>were too difficult to drive</span><span class="o"><i>D.</i>could not be used in winter</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">14.</span>Which problem is mentioned in Paragraph 3?</p>
+  <div class="opts c1"><span class="o"><i>A.</i>Charging is hard in old residential areas.</span><span class="o"><i>B.</i>NEVs are not allowed on highways.</span><span class="o"><i>C.</i>Battery prices are rising quickly.</span><span class="o"><i>D.</i>Chinese brands sell badly at home.</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">15.</span>According to the last paragraph, NEVs create jobs for students in ______.</p>
+  <div class="opts c1"><span class="o"><i>A.</i>teaching and translation only</span><span class="o"><i>B.</i>software, charging systems and after-sales service</span><span class="o"><i>C.</i>advertising and banking</span><span class="o"><i>D.</i>petrol stations and repair shops</span></div>
+</div>
+<div class="psg">
+<p class="pname">Passage 4</p>
+<p>Not long ago, a person could learn a trade, work in it for forty years and retire. That pattern is disappearing. Technology changes the tasks inside jobs faster than schools can change their courses, and many of today's workers will hold five or six different jobs in their lives.</p>
+<p>Lifelong learning is the response. It does not mean going back to university every few years. Much of it happens in small pieces: a short course at work, an online lecture during the commute, a community class at the weekend. What matters is habit, not length.</p>
+<p>Employers increasingly look for people who can learn, not only people who already know. In interviews, candidates are often asked how they solved a problem they had never met before. The answer shows whether they can teach themselves.</p>
+<p>The hardest part is starting. Adults often feel they are too old or too busy. But research on memory shows that adults learn differently, not worse. They need a reason, a little time each day, and someone to ask when they are stuck.</p>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">16.</span>Which pattern is disappearing according to the passage?</p>
+  <div class="opts c1"><span class="o"><i>A.</i>Learning a trade and working in it until retirement.</span><span class="o"><i>B.</i>Going to university after work.</span><span class="o"><i>C.</i>Changing jobs every two years.</span><span class="o"><i>D.</i>Teaching yourself a new skill online.</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">17.</span>The writer describes lifelong learning as ______.</p>
+  <div class="opts c1"><span class="o"><i>A.</i>a full-time university course</span><span class="o"><i>B.</i>a habit of learning in small pieces</span><span class="o"><i>C.</i>a way to get a higher degree</span><span class="o"><i>D.</i>something only young people do</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">18.</span>Employers today pay more attention to ______.</p>
+  <div class="opts c1"><span class="o"><i>A.</i>how long a person has worked</span><span class="o"><i>B.</i>which university a person attended</span><span class="o"><i>C.</i>whether a person can learn new things</span><span class="o"><i>D.</i>how much a person wants to be paid</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">19.</span>Why do adults find it hard to start learning?</p>
+  <div class="opts c2"><span class="o"><i>A.</i>They have poor memories.</span><span class="o"><i>B.</i>They feel too old or too busy.</span><span class="o"><i>C.</i>They cannot find any courses.</span><span class="o"><i>D.</i>They are not allowed to study.</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">20.</span>What is the best title for the passage?</p>
+  <div class="opts c2"><span class="o"><i>A.</i>Why Schools Should Change</span><span class="o"><i>B.</i>Learning for a Lifetime</span><span class="o"><i>C.</i>How to Find a Good Job</span><span class="o"><i>D.</i>The End of Universities</span></div>
+</div>
+<h2 class="sec">Part II　完形填空<span class="pt">1 篇 · 20 空 · 20 分</span></h2>
+<p class="dir">Directions: There are 20 blanks in the following passage. For each blank there are four choices marked A, B, C and D. You should choose the ONE that best fits into the passage.</p>
+<div class="psg"><p>Last summer I volunteered at a small library in my hometown. I had expected to sit at the desk and check out books, <span class="gap">21</span> the job turned out to be much more than that.</p><p>On my first morning, an old man came in and asked for a book about local history. I searched the computer for ten minutes but found <span class="gap">22</span>. He smiled and said, "Never mind. I'll look <span class="gap">23</span> the shelves myself." An hour later he came back with a thin brown book <span class="gap">24</span> cover was almost falling off. "This is <span class="gap">25</span> I wanted," he said.</p><p>That afternoon the librarian asked me to arrange a reading corner for children. We put a carpet on the floor, <span class="gap">26</span> the walls with pictures, and placed low shelves so that even a five-year-old could <span class="gap">27</span> the books. The next Saturday, twelve children came. A girl of nine read aloud to the others, and I noticed that she read <span class="gap">28</span> than most adults: slowly, clearly and with feeling.</p><p>By the end of the summer I had learned more than I had taught. I learned that a library is not a quiet building <span class="gap">29</span> books are stored; it is a place where people meet. I also learned that being useful does not require <span class="gap">30</span> special. It only requires paying attention.</p><p>When I left, the librarian gave me a card. On it she <span class="gap">31</span> three words: "Come back soon." I still keep it on my desk, and every time I see it, I remember those <span class="gap">32</span> weeks.</p><p>If I <span class="gap">33</span> the chance again, I would choose the same summer. And if a friend asks me <span class="gap">34</span> to do during the holiday, I always say: find a place where you can be of use. You may go there to help, <span class="gap">35</span> you will come back having learned something. That is <span class="gap">36</span> volunteering is really about. It is not about the hours you write down on a form, <span class="gap">37</span> about the people you meet and the questions they make you ask.</p><p>Looking back, I am glad that I did not <span class="gap">38</span> the chance to stay at home. The summer taught me more than any course <span class="gap">39</span> have taught me, and it cost me nothing but time — the one thing I had <span class="gap">40</span> of.</p></div>
+<div class="cloze-opts">
+<div class="cl"><span class="no">21.</span><span class="co"><i>A.</i>and</span><span class="co"><i>B.</i>but</span><span class="co"><i>C.</i>so</span><span class="co"><i>D.</i>or</span></div>
+<div class="cl"><span class="no">22.</span><span class="co"><i>A.</i>nothing</span><span class="co"><i>B.</i>anything</span><span class="co"><i>C.</i>something</span><span class="co"><i>D.</i>everything</span></div>
+<div class="cl"><span class="no">23.</span><span class="co"><i>A.</i>after</span><span class="co"><i>B.</i>for</span><span class="co"><i>C.</i>through</span><span class="co"><i>D.</i>up</span></div>
+<div class="cl"><span class="no">24.</span><span class="co"><i>A.</i>which</span><span class="co"><i>B.</i>whose</span><span class="co"><i>C.</i>that</span><span class="co"><i>D.</i>what</span></div>
+<div class="cl"><span class="no">25.</span><span class="co"><i>A.</i>that</span><span class="co"><i>B.</i>which</span><span class="co"><i>C.</i>what</span><span class="co"><i>D.</i>how</span></div>
+<div class="cl"><span class="no">26.</span><span class="co"><i>A.</i>decorated</span><span class="co"><i>B.</i>decorating</span><span class="co"><i>C.</i>decorate</span><span class="co"><i>D.</i>to decorate</span></div>
+<div class="cl"><span class="no">27.</span><span class="co"><i>A.</i>reach</span><span class="co"><i>B.</i>arrive</span><span class="co"><i>C.</i>get</span><span class="co"><i>D.</i>touch</span></div>
+<div class="cl"><span class="no">28.</span><span class="co"><i>A.</i>clear</span><span class="co"><i>B.</i>clearly</span><span class="co"><i>C.</i>more clearly</span><span class="co"><i>D.</i>most clearly</span></div>
+<div class="cl"><span class="no">29.</span><span class="co"><i>A.</i>which</span><span class="co"><i>B.</i>where</span><span class="co"><i>C.</i>when</span><span class="co"><i>D.</i>what</span></div>
+<div class="cl"><span class="no">30.</span><span class="co"><i>A.</i>anything</span><span class="co"><i>B.</i>something</span><span class="co"><i>C.</i>nothing</span><span class="co"><i>D.</i>everything</span></div>
+<div class="cl"><span class="no">31.</span><span class="co"><i>A.</i>wrote</span><span class="co"><i>B.</i>write</span><span class="co"><i>C.</i>written</span><span class="co"><i>D.</i>writing</span></div>
+<div class="cl"><span class="no">32.</span><span class="co"><i>A.</i>few</span><span class="co"><i>B.</i>a few</span><span class="co"><i>C.</i>little</span><span class="co"><i>D.</i>a little</span></div>
+<div class="cl"><span class="no">33.</span><span class="co"><i>A.</i>have</span><span class="co"><i>B.</i>had</span><span class="co"><i>C.</i>will have</span><span class="co"><i>D.</i>would have</span></div>
+<div class="cl"><span class="no">34.</span><span class="co"><i>A.</i>what</span><span class="co"><i>B.</i>how</span><span class="co"><i>C.</i>whether</span><span class="co"><i>D.</i>why</span></div>
+<div class="cl"><span class="no">35.</span><span class="co"><i>A.</i>and</span><span class="co"><i>B.</i>but</span><span class="co"><i>C.</i>so</span><span class="co"><i>D.</i>for</span></div>
+<div class="cl"><span class="no">36.</span><span class="co"><i>A.</i>that</span><span class="co"><i>B.</i>which</span><span class="co"><i>C.</i>what</span><span class="co"><i>D.</i>how</span></div>
+<div class="cl"><span class="no">37.</span><span class="co"><i>A.</i>and</span><span class="co"><i>B.</i>but</span><span class="co"><i>C.</i>or</span><span class="co"><i>D.</i>so</span></div>
+<div class="cl"><span class="no">38.</span><span class="co"><i>A.</i>take</span><span class="co"><i>B.</i>make</span><span class="co"><i>C.</i>get</span><span class="co"><i>D.</i>give</span></div>
+<div class="cl"><span class="no">39.</span><span class="co"><i>A.</i>must</span><span class="co"><i>B.</i>should</span><span class="co"><i>C.</i>could</span><span class="co"><i>D.</i>need</span></div>
+<div class="cl"><span class="no">40.</span><span class="co"><i>A.</i>plenty</span><span class="co"><i>B.</i>many</span><span class="co"><i>C.</i>much</span><span class="co"><i>D.</i>enough</span></div>
+</div>
+<h2 class="sec">Part III　判断正误<span class="pt">1 篇 · 5 题 · 10 分</span></h2>
+<p class="dir">Directions: Read the following passage with 5 statements attached to it. Mark A (TRUE) if the statement agrees with the information given in the passage; mark B (FALSE) if the statement contradicts the information given in the passage.</p>
+<div class="psg"><p>In 2019, Shanghai became the first city in China to require households to sort their rubbish into four types: recyclable, hazardous, wet and dry. At first, many residents found the rules confusing. Volunteers stood beside the bins every morning to explain which bag went where, and some neighbourhoods offered small gifts to families that sorted correctly.</p><p>Six years later, the picture has changed. A recent survey of 2,000 residents found that 86 percent said they now sort their rubbish without thinking about it. The amount of rubbish sent to landfills has fallen by nearly a third, and more than 90 percent of kitchen waste is now processed separately.</p><p>The change did not come from rules alone. Shanghai built new processing plants, added more collection trucks for wet waste, and trained thousands of workers. Without these, sorted rubbish would simply have been mixed again on the truck.</p><p>Problems remain. In some old neighbourhoods, space is too limited to place four kinds of bins, and renters move often, so they may never learn the local rules. Still, the city's experience is being studied by others: more than 40 Chinese cities have sent teams to Shanghai to learn how the system works.</p></div>
+<div class="q tf">
+  <p class="qline"><span class="no">41.</span>Shanghai was the first city in China to make rubbish sorting a rule for households.</p>
+  <p class="tfopt">A. TRUE&nbsp;&nbsp;&nbsp;&nbsp;B. FALSE</p>
+</div>
+<div class="q tf">
+  <p class="qline"><span class="no">42.</span>According to the survey, most residents now sort their rubbish as a habit.</p>
+  <p class="tfopt">A. TRUE&nbsp;&nbsp;&nbsp;&nbsp;B. FALSE</p>
+</div>
+<div class="q tf">
+  <p class="qline"><span class="no">43.</span>The amount of rubbish sent to landfills has fallen by more than half.</p>
+  <p class="tfopt">A. TRUE&nbsp;&nbsp;&nbsp;&nbsp;B. FALSE</p>
+</div>
+<div class="q tf">
+  <p class="qline"><span class="no">44.</span>Sorting rules alone were enough to make the system work.</p>
+  <p class="tfopt">A. TRUE&nbsp;&nbsp;&nbsp;&nbsp;B. FALSE</p>
+</div>
+<div class="q tf">
+  <p class="qline"><span class="no">45.</span>Other cities are learning from Shanghai&#x27;s experience.</p>
+  <p class="tfopt">A. TRUE&nbsp;&nbsp;&nbsp;&nbsp;B. FALSE</p>
+</div>
+<h2 class="sec">Part IV　翻译<span class="pt">40 分</span></h2>
+<h3 class="sub">Section A　英译汉选择<span class="pt">5 题 · 10 分</span></h3>
+<p class="dir">Directions: Each sentence is followed by four choices of suggested translation marked A, B, C and D. Decide on the best choice.</p>
+<div class="q">
+  <p class="qline"><span class="no">46.</span>The more carefully you plan, the less time you will waste.</p>
+  <div class="opts c1"><span class="o"><i>A.</i>你计划得越仔细，浪费的时间就越少。</span><span class="o"><i>B.</i>你计划得更仔细，浪费的时间更少。</span><span class="o"><i>C.</i>你计划得越仔细，花费的时间就越多。</span><span class="o"><i>D.</i>你越仔细地计划，就越不浪费时间。</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">47.</span>It was not until midnight that he finished the report.</p>
+  <div class="opts c2"><span class="o"><i>A.</i>他不到午夜就完成了报告。</span><span class="o"><i>B.</i>他午夜时还没完成报告。</span><span class="o"><i>C.</i>他直到午夜才完成报告。</span><span class="o"><i>D.</i>他在午夜之后完成了报告。</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">48.</span>She would rather walk to work than take a bus.</p>
+  <div class="opts c1"><span class="o"><i>A.</i>她不得不走路去上班，因为坐不上公交车。</span><span class="o"><i>B.</i>她宁愿走路去上班，也不愿坐公交车。</span><span class="o"><i>C.</i>她走路去上班比坐公交车更快。</span><span class="o"><i>D.</i>她想先坐公交车，再走路去上班。</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">49.</span>The plan sounds good, but it remains to be seen whether it will work.</p>
+  <div class="opts c1"><span class="o"><i>A.</i>这个计划听起来不错，而且已经证明有效。</span><span class="o"><i>B.</i>这个计划虽然不错，但没有人愿意执行。</span><span class="o"><i>C.</i>这个计划听起来很好，所以一定会成功。</span><span class="o"><i>D.</i>这个计划听起来不错，但能否奏效还有待观察。</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">50.</span>Nothing is more valuable than the time you spend with your family.</p>
+  <div class="opts c1"><span class="o"><i>A.</i>没有什么比与家人共度的时光更宝贵。</span><span class="o"><i>B.</i>与家人共度的时间并不宝贵。</span><span class="o"><i>C.</i>你花在家人身上的钱最有价值。</span><span class="o"><i>D.</i>和家人在一起的时间越长越好。</span></div>
+</div>
+<h3 class="sub">Section B　选词填空<span class="pt">1 篇 · 5 空 · 15 分</span></h3>
+<p class="dir">Directions: There is a passage with 5 blanks. Select the best choice for each blank from the list. Each choice may be used only once.</p>
+<p class="hint">中文提示：茶起源于中国，后来传到世界各地。今天，喝茶不仅是一种习惯，也是一种交流方式。年轻人在传统茶馆里加入了新的元素，让茶文化重新流行起来。</p>
+<div class="wordbox"><span class="w"><b>A</b>traditional</span><span class="w"><b>B</b>communication</span><span class="w"><b>C</b>forgotten</span><span class="w"><b>D</b>making</span><span class="w"><b>E</b>sharing</span><span class="w"><b>F</b>modern</span><span class="w"><b>G</b>drinking</span><span class="w"><b>H</b>lost</span><span class="w"><b>I</b>with</span><span class="w"><b>J</b>over</span></div>
+<div class="psg"><p>Tea first appeared in China thousands of years ago and later spread to the rest of the world. Today, drinking tea is not only a habit but also a way of <span class="gap">51</span>. In recent years, young people have brought new ideas into traditional tea houses, <span class="gap">52</span> the old culture popular again. They add fruit, milk or flowers to the tea, and they take photos to share online. Some older tea lovers worry that the <span class="gap">53</span> taste is being lost, but others believe that change keeps a tradition alive. After all, a culture that never changes may soon be <span class="gap">54</span>. What matters most is that people still sit down together, <span class="gap">55</span> a cup of tea and talk.</p></div>
+<h3 class="sub">Section C　汉译英<span class="pt">5 句 · 15 分</span></h3>
+<p class="dir">Directions: Translate the following sentences into English.</p>
+<div class="q ce">
+  <p class="qline"><span class="no">56.</span>他每天花半小时读英语。</p>
+  <div class="lines" style="--n:2"></div>
+</div>
+<div class="q ce">
+  <p class="qline"><span class="no">57.</span>这本书值得再读一遍。</p>
+  <div class="lines" style="--n:2"></div>
+</div>
+<div class="q ce">
+  <p class="qline"><span class="no">58.</span>他昨天没来上学，因为他病了。</p>
+  <div class="lines" style="--n:2"></div>
+</div>
+<div class="q ce">
+  <p class="qline"><span class="no">59.</span>我们学校的学生人数去年增加了一千。</p>
+  <div class="lines" style="--n:2"></div>
+</div>
+<div class="q ce">
+  <p class="qline"><span class="no">60.</span>只有努力学习，你才能通过考试。</p>
+  <div class="lines" style="--n:2"></div>
+</div>
+<h2 class="sec">Part V　改错<span class="pt">10 题 · 20 分</span></h2>
+<p class="dir">Directions: Each sentence has 4 underlined parts marked A, B, C and D. Identify the incorrect part.</p>
+<div class="q err">
+  <p class="qline"><span class="no">61.</span>If it <u class="seg">will rain<b class="lbl">A</b></u> tomorrow, we <u class="seg">will stay<b class="lbl">B</b></u> <u class="seg">at<b class="lbl">C</b></u> <u class="seg">home<b class="lbl">D</b></u>.</p>
+</div>
+<div class="q err">
+  <p class="qline"><span class="no">62.</span>He is one of the <u class="seg">student<b class="lbl">A</b></u> who <u class="seg">have<b class="lbl">B</b></u> <u class="seg">passed<b class="lbl">C</b></u> <u class="seg">the exam<b class="lbl">D</b></u>.</p>
+</div>
+<div class="q err">
+  <p class="qline"><span class="no">63.</span>I <u class="seg">have bought<b class="lbl">A</b></u> this bike <u class="seg">since<b class="lbl">B</b></u> <u class="seg">three<b class="lbl">C</b></u> <u class="seg">years<b class="lbl">D</b></u>.</p>
+</div>
+<div class="q err">
+  <p class="qline"><span class="no">64.</span>The teacher told us <u class="seg">don't<b class="lbl">A</b></u> <u class="seg">be<b class="lbl">B</b></u> <u class="seg">late<b class="lbl">C</b></u> <u class="seg">again<b class="lbl">D</b></u>.</p>
+</div>
+<div class="q err">
+  <p class="qline"><span class="no">65.</span>There are <u class="seg">a lot of<b class="lbl">A</b></u> <u class="seg">informations<b class="lbl">B</b></u> <u class="seg">on<b class="lbl">C</b></u> <u class="seg">the Internet<b class="lbl">D</b></u>.</p>
+</div>
+<div class="q err">
+  <p class="qline"><span class="no">66.</span>She sings <u class="seg">much<b class="lbl">A</b></u> <u class="seg">better<b class="lbl">B</b></u> <u class="seg">as<b class="lbl">C</b></u> <u class="seg">her sister<b class="lbl">D</b></u>.</p>
+</div>
+<div class="q err">
+  <p class="qline"><span class="no">67.</span>This is the first time that I <u class="seg">have been<b class="lbl">A</b></u> <u class="seg">to<b class="lbl">B</b></u> <u class="seg">Beijing<b class="lbl">C</b></u> <u class="seg">last year<b class="lbl">D</b></u>.</p>
+</div>
+<div class="q err">
+  <p class="qline"><span class="no">68.</span>The <u class="seg">news<b class="lbl">A</b></u> <u class="seg">were<b class="lbl">B</b></u> <u class="seg">very<b class="lbl">C</b></u> <u class="seg">exciting<b class="lbl">D</b></u>.</p>
+</div>
+<div class="q err">
+  <p class="qline"><span class="no">69.</span>I prefer <u class="seg">reading<b class="lbl">A</b></u> <u class="seg">than<b class="lbl">B</b></u> <u class="seg">watching<b class="lbl">C</b></u> <u class="seg">TV<b class="lbl">D</b></u>.</p>
+</div>
+<div class="q err">
+  <p class="qline"><span class="no">70.</span>He has been <u class="seg">in<b class="lbl">A</b></u> <u class="seg">the<b class="lbl">B</b></u> <u class="seg">army<b class="lbl">C</b></u> <u class="seg">for two years ago<b class="lbl">D</b></u>.</p>
+</div>
+<h2 class="sec">Part VI　写作<span class="pt">1 篇 · 20 分</span></h2>
+<p class="dir">Directions: Write a composition of no less than 120 words on the topic below.</p>
+<div class="writing">
+  <p class="wtitle">「The Value of Reading Classics」</p>
+  <p class="wmat">现在很多大学生更愿意刷短视频，很少读经典作品。请你就“读经典的价值”写一篇短文，内容包括：① 经典作品为什么值得读；② 你自己或身边人的阅读经历；③ 你的建议。</p>
+  <p class="whint">提示：议论文，三段式——提出观点、举例论证、给出建议。可用 first / besides / finally 分层。</p>
+  <div class="lines" style="--n:16"></div>
+</div>
+</div>
+</div>
+
+<div id="pane-ans" hidden>
+<div class="sheet ans">
+<div class="p-head"><h1>公共英语模拟卷一<span class="sp">·</span>答案与解析</h1><p class="p-meta">全真模拟（原创命题）&nbsp;&nbsp;满分 150 分 · 考试时间 120 分钟</p></div>
+<h2 class="sec">答案速查</h2>
+<div class="qk"><p class="qkname">Part I　阅读理解</p><table class="qkt"><tr><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr><tr><td><b>B</b></td><td><b>D</b></td><td><b>A</b></td><td><b>C</b></td><td><b>A</b></td><td><b>B</b></td><td><b>A</b></td><td><b>B</b></td><td><b>D</b></td><td><b>A</b></td></tr><tr><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th><th>19</th><th>20</th></tr><tr><td><b>A</b></td><td><b>B</b></td><td><b>B</b></td><td><b>A</b></td><td><b>B</b></td><td><b>A</b></td><td><b>B</b></td><td><b>C</b></td><td><b>B</b></td><td><b>B</b></td></tr></table></div>
+<div class="qk"><p class="qkname">Part II　完形填空</p><table class="qkt"><tr><th>21</th><th>22</th><th>23</th><th>24</th><th>25</th><th>26</th><th>27</th><th>28</th><th>29</th><th>30</th></tr><tr><td><b>B</b></td><td><b>A</b></td><td><b>C</b></td><td><b>B</b></td><td><b>C</b></td><td><b>A</b></td><td><b>A</b></td><td><b>C</b></td><td><b>B</b></td><td><b>B</b></td></tr><tr><th>31</th><th>32</th><th>33</th><th>34</th><th>35</th><th>36</th><th>37</th><th>38</th><th>39</th><th>40</th></tr><tr><td><b>A</b></td><td><b>B</b></td><td><b>B</b></td><td><b>A</b></td><td><b>B</b></td><td><b>C</b></td><td><b>B</b></td><td><b>A</b></td><td><b>C</b></td><td><b>A</b></td></tr></table></div>
+<div class="qk"><p class="qkname">Part III　判断正误</p><table class="qkt"><tr><th>41</th><th>42</th><th>43</th><th>44</th><th>45</th></tr><tr><td><b>A</b></td><td><b>A</b></td><td><b>B</b></td><td><b>B</b></td><td><b>A</b></td></tr></table></div>
+<div class="qk"><p class="qkname">Section A　英译汉选择</p><table class="qkt"><tr><th>46</th><th>47</th><th>48</th><th>49</th><th>50</th></tr><tr><td><b>A</b></td><td><b>C</b></td><td><b>B</b></td><td><b>D</b></td><td><b>A</b></td></tr></table></div>
+<div class="qk"><p class="qkname">Section B　选词填空</p><table class="qkt"><tr><th>51</th><th>52</th><th>53</th><th>54</th><th>55</th></tr><tr><td><b>B</b></td><td><b>D</b></td><td><b>A</b></td><td><b>C</b></td><td><b>E</b></td></tr></table></div>
+<div class="qk"><p class="qkname">Part V　改错</p><table class="qkt"><tr><th>61</th><th>62</th><th>63</th><th>64</th><th>65</th><th>66</th><th>67</th><th>68</th><th>69</th><th>70</th></tr><tr><td><b>A</b></td><td><b>A</b></td><td><b>B</b></td><td><b>A</b></td><td><b>B</b></td><td><b>C</b></td><td><b>D</b></td><td><b>B</b></td><td><b>B</b></td><td><b>D</b></td></tr></table></div>
+<h2 class="sec">Part I　阅读理解　解析</h2>
+<div class="a-item"><b>1. B</b><span class="tag">细节理解</span><div class="exp">首段第一句给出定义：small green spaces, usually no bigger than a tennis court, built in the middle of crowded cities。</div></div>
+<div class="a-item"><b>2. D</b><span class="tag">细节理解</span><div class="exp">首段只提到 parking lot、rubbish dump、empty corner between tall buildings，没有学校操场。</div></div>
+<div class="a-item"><b>3. A</b><span class="tag">细节理解</span><div class="exp">第二段：Unlike large parks, pocket parks cost less and can be built quickly。</div></div>
+<div class="a-item"><b>4. C</b><span class="tag">细节理解</span><div class="exp">第三段：Some residents complain that the parks attract too many people and make parking harder。</div></div>
+<div class="a-item"><b>5. A</b><span class="tag">推理判断</span><div class="exp">末段说居民参与设计时，空间“用得更多、照料得更好”，可推出设计应让居民参与。</div></div>
+<div class="a-item"><b>6. B</b><span class="tag">细节理解</span><div class="exp">首段：those who slept fewer than six hours a night scored lower on final exams。</div></div>
+<div class="a-item"><b>7. A</b><span class="tag">细节理解</span><div class="exp">第二段：the brain reviews what was learned during the day and moves it into long-term memory。</div></div>
+<div class="a-item"><b>8. B</b><span class="tag">句意理解</span><div class="exp">matters less than 意为“不如……重要”，即睡够比什么时候学更重要。</div></div>
+<div class="a-item"><b>9. D</b><span class="tag">细节理解</span><div class="exp">末段三条建议是固定作息、手机放门外、睡前复习十分钟；咖啡是作为反例出现的。</div></div>
+<div class="a-item"><b>10. A</b><span class="tag">主旨大意</span><div class="exp">全文用研究数据说明睡眠不足会拉低成绩，并给出改善睡眠的建议，主旨是“睡够有助于成绩”。</div></div>
+<div class="a-item"><b>11. A</b><span class="tag">主旨大意</span><div class="exp">首段讲增长、三段讲问题、末段讲就业影响，主干是“中国新能源汽车产业的增长与难题”。</div></div>
+<div class="a-item"><b>12. B</b><span class="tag">细节理解</span><div class="exp">首段：driven by government support, falling battery prices and a large charging network。</div></div>
+<div class="a-item"><b>13. B</b><span class="tag">细节理解</span><div class="exp">第二段：many buyers worried that an electric car could not travel far enough（续航焦虑）。</div></div>
+<div class="a-item"><b>14. A</b><span class="tag">细节理解</span><div class="exp">第三段列举三个问题：老小区充电难、寒冷天气电池衰减、品牌竞争激烈；A 是第一个。</div></div>
+<div class="a-item"><b>15. B</b><span class="tag">细节理解</span><div class="exp">末段：Engineers are needed not only for batteries but for software, charging systems and after-sales service。</div></div>
+<div class="a-item"><b>16. A</b><span class="tag">细节理解</span><div class="exp">首段：a person could learn a trade, work in it for forty years and retire. That pattern is disappearing。</div></div>
+<div class="a-item"><b>17. B</b><span class="tag">细节理解</span><div class="exp">第二段：Much of it happens in small pieces… What matters is habit, not length。</div></div>
+<div class="a-item"><b>18. C</b><span class="tag">细节理解</span><div class="exp">第三段：Employers increasingly look for people who can learn, not only people who already know。</div></div>
+<div class="a-item"><b>19. B</b><span class="tag">细节理解</span><div class="exp">末段：Adults often feel they are too old or too busy。研究同时指出成年人只是学得方式不同，并非记性差。</div></div>
+<div class="a-item"><b>20. B</b><span class="tag">主旨大意</span><div class="exp">全文围绕“终身学习”：为什么需要、是什么样、雇主怎么看、怎么开始。B 最贴切。</div></div>
+<h2 class="sec">Part II　完形填空　解析</h2>
+<div class="a-item"><b>21. B</b><span class="tag">连词</span><div class="exp">前后是“以为只是借还书”与“实际远不止”的转折，用 but。</div></div>
+<div class="a-item"><b>22. A</b><span class="tag">代词</span><div class="exp">找了十分钟没找到，found nothing；anything 多用于否定句和疑问句。</div></div>
+<div class="a-item"><b>23. C</b><span class="tag">介词</span><div class="exp">look through the shelves 逐个翻看书架；look after 照顾、look for 寻找、look up 查阅，均不合。</div></div>
+<div class="a-item"><b>24. B</b><span class="tag">定语从句</span><div class="exp">cover 与 book 是所属关系，用 whose cover（= the cover of which）。</div></div>
+<div class="a-item"><b>25. C</b><span class="tag">表语从句</span><div class="exp">is 后是表语从句，从句中 wanted 缺宾语，用 what。</div></div>
+<div class="a-item"><b>26. A</b><span class="tag">时态/并列</span><div class="exp">与前文 put、后文 placed 并列，三个动作同属过去，用过去式 decorated。</div></div>
+<div class="a-item"><b>27. A</b><span class="tag">动词辨析</span><div class="exp">reach 及物动词“够到、拿到”；arrive/get 需接 to，touch 是“触摸”。</div></div>
+<div class="a-item"><b>28. C</b><span class="tag">比较级</span><div class="exp">后有 than，需比较级；修饰动词 read 用副词，故 more clearly。</div></div>
+<div class="a-item"><b>29. B</b><span class="tag">定语从句</span><div class="exp">building 是地点，从句 books are stored 结构完整，用关系副词 where。</div></div>
+<div class="a-item"><b>30. B</b><span class="tag">代词</span><div class="exp">does not require 后接 something，句意“不需要做什么特别的事”；anything 在否定句中也可，但此处为肯定意义的“某种特别的东西”，用 something 更贴切。</div></div>
+<div class="a-item"><b>31. A</b><span class="tag">时态</span><div class="exp">叙述过去的事（gave 已用过去式），此处用一般过去时 wrote。</div></div>
+<div class="a-item"><b>32. B</b><span class="tag">数量词</span><div class="exp">weeks 可数复数，表“那几周”用 a few；few 表否定。</div></div>
+<div class="a-item"><b>33. B</b><span class="tag">虚拟语气</span><div class="exp">与将来/现在事实相反的假设，if 从句用过去式 had，主句 would choose。</div></div>
+<div class="a-item"><b>34. A</b><span class="tag">宾语从句</span><div class="exp">ask sb. what to do 问做什么；do 缺宾语，用 what。</div></div>
+<div class="a-item"><b>35. B</b><span class="tag">连词</span><div class="exp">“你去是为了帮忙，但回来时已学到东西”，前后转折，用 but。</div></div>
+<div class="a-item"><b>36. C</b><span class="tag">表语从句</span><div class="exp">is 后表语从句，about 缺宾语，用 what（= the thing that）。</div></div>
+<div class="a-item"><b>37. B</b><span class="tag">并列结构</span><div class="exp">not about A but about B 为固定搭配“不是……而是……”。</div></div>
+<div class="a-item"><b>38. A</b><span class="tag">动词搭配</span><div class="exp">take the chance 抓住机会；make/get/give 与 chance 搭配不合此处。</div></div>
+<div class="a-item"><b>39. C</b><span class="tag">情态动词</span><div class="exp">than any course could have taught me：虚拟/推测，表示“任何课程本可能教给我的”。</div></div>
+<div class="a-item"><b>40. A</b><span class="tag">固定搭配</span><div class="exp">have plenty of time 有大量时间；many 修饰可数名词复数。</div></div>
+<h2 class="sec">Part III　判断正误　解析</h2>
+<div class="a-item"><b>41. A</b><span class="tag">细节比对</span><div class="exp">首段：In 2019, Shanghai became the first city in China to require households to sort their rubbish。</div></div>
+<div class="a-item"><b>42. A</b><span class="tag">细节比对</span><div class="exp">第二段：86 percent said they now sort their rubbish without thinking about it，即已成习惯。</div></div>
+<div class="a-item"><b>43. B</b><span class="tag">数字核对</span><div class="exp">原文是 fallen by nearly a third（约三分之一），不是一半以上。</div></div>
+<div class="a-item"><b>44. B</b><span class="tag">推理判断</span><div class="exp">第三段明确说 The change did not come from rules alone，还建了处理厂、增加收运车、培训工人。</div></div>
+<div class="a-item"><b>45. A</b><span class="tag">细节比对</span><div class="exp">末段：more than 40 Chinese cities have sent teams to Shanghai to learn how the system works。</div></div>
+<h2 class="sec">Section A　英译汉选择　解析</h2>
+<div class="a-item"><b>46. A</b><span class="tag">比较级结构</span><div class="exp">the + 比较级, the + 比较级 = 越……越……；waste time 是“浪费时间”，不是“花费时间”。</div></div>
+<div class="a-item"><b>47. C</b><span class="tag">强调句</span><div class="exp">not until 的强调句 It was not until… that… 译作“直到……才……”。</div></div>
+<div class="a-item"><b>48. B</b><span class="tag">固定句型</span><div class="exp">would rather A than B = 宁愿 A 也不愿 B。</div></div>
+<div class="a-item"><b>49. D</b><span class="tag">固定表达</span><div class="exp">remain to be seen 意为“尚待分晓、有待观察”；it 指 the plan。</div></div>
+<div class="a-item"><b>50. A</b><span class="tag">否定比较</span><div class="exp">nothing is more… than… 用否定表最高级：没有什么比……更……</div></div>
+<h2 class="sec">Section B　选词填空　解析</h2>
+<div class="a-item"><b>51. B</b><span class="tag">名词</span><div class="exp">a way of communication 一种交流方式，与后文“坐下来一起喝茶聊天”呼应。</div></div>
+<div class="a-item"><b>52. D</b><span class="tag">非谓语</span><div class="exp">bring new ideas into…, making the old culture popular again，现在分词作结果状语。</div></div>
+<div class="a-item"><b>53. A</b><span class="tag">形容词</span><div class="exp">与 young people 的新做法相对，老茶客担心的是“传统”味道流失。</div></div>
+<div class="a-item"><b>54. C</b><span class="tag">被动/词义</span><div class="exp">may soon be forgotten 可能很快被遗忘，与 keeps a tradition alive 形成对照。</div></div>
+<div class="a-item"><b>55. E</b><span class="tag">非谓语</span><div class="exp">sit down together, sharing a cup of tea and talk 伴随状语，与 talk 并列。</div></div>
+<h2 class="sec">Section C　汉译英　解析</h2>
+<div class="a-item"><b>56.</b><div class="ref">参考译文：He spends half an hour reading English every day.</div><span class="tag">spend 句型</span><div class="exp">spend time (in) doing sth. 是固定搭配，reading 不能写成 read。</div></div>
+<div class="a-item"><b>57.</b><div class="ref">参考译文：The book is worth reading again.</div><span class="tag">be worth doing</span><div class="exp">be worth doing 用主动形式表被动含义；也可用 It is worth reading the book again。</div></div>
+<div class="a-item"><b>58.</b><div class="ref">参考译文：He didn&#x27;t come to school yesterday because he was ill.</div><span class="tag">原因状语从句</span><div class="exp">主句用过去时，从句同样用过去时 was ill，时态要一致。</div></div>
+<div class="a-item"><b>59.</b><div class="ref">参考译文：The number of students in our school increased by one thousand last year.</div><span class="tag">the number of / 增减幅度</span><div class="exp">the number of 表示“……的数量”，谓语用单数；increase by 表示增加了多少。</div></div>
+<div class="a-item"><b>60.</b><div class="ref">参考译文：Only by working hard can you pass the exam.</div><span class="tag">部分倒装</span><div class="exp">Only + 状语置于句首，主句要部分倒装：can you pass。</div></div>
+<h2 class="sec">Part V　改错　解析</h2>
+<div class="a-item"><b>61. A → rains</b><span class="tag">条件状语从句</span><div class="exp">if 引导的条件状语从句用一般现在时表将来，主句才用 will。</div></div>
+<div class="a-item"><b>62. A → students</b><span class="tag">名词数</span><div class="exp">one of the + 复数名词，故为 students。</div></div>
+<div class="a-item"><b>63. B → for</b><span class="tag">时间状语</span><div class="exp">since 后接时间点，for 后接时间段；three years 是时间段，用 for。</div></div>
+<div class="a-item"><b>64. A → not to</b><span class="tag">不定式否定</span><div class="exp">tell sb. not to do sth.，否定词 not 放在 to 之前。</div></div>
+<div class="a-item"><b>65. B → information</b><span class="tag">不可数名词</span><div class="exp">information 是不可数名词，没有复数形式。</div></div>
+<div class="a-item"><b>66. C → than</b><span class="tag">比较结构</span><div class="exp">better 是比较级，需与 than 搭配；as…as 用于原级比较。</div></div>
+<div class="a-item"><b>67. D → 去掉 last year</b><span class="tag">时态</span><div class="exp">This is the first time that… 从句用现在完成时，不能与表示过去的具体时间 last year 连用。</div></div>
+<div class="a-item"><b>68. B → was</b><span class="tag">主谓一致</span><div class="exp">news 是不可数名词，谓语用单数 was。</div></div>
+<div class="a-item"><b>69. B → to</b><span class="tag">固定搭配</span><div class="exp">prefer doing A to doing B，介词用 to，不用 than。</div></div>
+<div class="a-item"><b>70. D → 去掉 ago</b><span class="tag">时间状语</span><div class="exp">for two years 表持续，不能与 ago（过去某时间点）连用。</div></div>
+<h2 class="sec">写作　参考范文</h2>
+<div class="a-item"><b>The Value of Reading Classics</b><div class="exp">以下为本站编写的参考范文，不是考试院公布的范文，仅用于对照结构与用词。</div>
+<ul class="outline"><li>第一段：现象 + 观点（经典值得读，因为它经得起时间）。</li><li>第二段：两点理由——语言与思想经过检验；读经典能训练耐心与思考。</li><li>第三段：建议——每天 20 分钟、从短篇开始、读完写三句话。</li></ul>
+<div class="model">Many college students today prefer short videos to classic books. Short videos are easy and fast, while classics ask for time and patience. In my opinion, however, classics are exactly what young people need.
+
+First, a classic has survived the test of time. If a book is still read a hundred years after it was written, there must be something in it that speaks to human beings, not just to one generation. Second, reading classics trains the mind. A novel by Lu Xun or a play by Shakespeare cannot be understood in thirty seconds; the reader has to slow down, think and reread, and this habit of patience is valuable in every part of life.
+
+I still remember reading The Old Man and the Sea in my first year. I disliked it at first because nothing seemed to happen. When I finished it, I understood why my teacher called it a story about dignity.
+
+My suggestion is simple: read twenty minutes a day, start with short works, and write three sentences about what you have read. Classics do not need to be rushed; they only need to be opened.</div></div>
+</div>
+</div>
+
+<script>
+(function(){
+  var btns = [].slice.call(document.querySelectorAll('.tabbtn'));
+  var panes = { paper: document.getElementById('pane-paper'), ans: document.getElementById('pane-ans') };
+  function show(name){
+    btns.forEach(function(b){ b.classList.toggle('active', b.dataset.tab === name); });
+    Object.keys(panes).forEach(function(k){ panes[k].hidden = (k !== name); });
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.tab); }); });
+  var bp = document.getElementById('btnPrint');
+  if(bp) bp.addEventListener('click', function(){
+    show('paper');
+    setTimeout(function(){ window.print(); }, 60);
+  });
+  if(location.search.indexOf('tab=ans') > -1) show('ans');
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1941 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>错题本 · 专升本高数</title>
+<script>
+/* 公式引擎：优先用题库同目录的本地 MathJax（离线可用）；缺失时自动退回 KaTeX CDN */
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] },
+  startup: { typeset: false }
+};
+</script>
+<script id="MathJax-script" src="/mathjax/tex-svg-full.js" onerror="this.onerror=null;this.src='https://lib.baomitu.com/mathjax/3.2.2/es5/tex-svg-full.js';"></script>
+<style>
+  :root{
+    --bg:#f4f6fa; --card:#fff; --ink:#18212f; --muted:#6b7688;
+    --line:#e4e9f2; --accent:#2f6fed; --accent-soft:#eef3ff;
+    --red:#c62828; --red-soft:#fdecec; --amber:#a86400; --amber-soft:#fff4e0;
+    --green:#177245; --green-soft:#e8f7ee; --purple:#6b46c1; --purple-soft:#f1ecfd;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink); line-height:1.65;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+
+  /* ---------- 顶部 ---------- */
+  header.top{
+    background:linear-gradient(135deg,#17233d 0%,#27406e 60%,#2f6fed 140%);
+    color:#fff; padding:20px 26px; display:flex; gap:24px;
+    flex-wrap:wrap; align-items:center; justify-content:space-between;
+  }
+  .brand h1{margin:0; font-size:21px; letter-spacing:.5px}
+  .brand p{margin:5px 0 0; font-size:12px; opacity:.72}
+  .stats{display:flex; gap:9px; flex-wrap:wrap}
+  .stat{
+    background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.16);
+    border-radius:11px; padding:6px 13px; font-size:11px; min-width:76px;
+    text-align:center; cursor:pointer; transition:.15s; color:#fff;
+  }
+  .stat:hover{background:rgba(255,255,255,.18)}
+  .stat b{display:block; font-size:19px; line-height:1.25; font-weight:600}
+  .stat.on{background:rgba(255,255,255,.26); border-color:rgba(255,255,255,.55)}
+  /* 重难题入口：浅紫描边 + 加大字重，在深色头部里一眼能找到 */
+  .stat-hard{
+    border-color:rgba(221,214,254,.85); background:rgba(139,92,246,.34);
+    box-shadow:0 0 0 1px rgba(221,214,254,.25) inset;
+  }
+  .stat-hard:hover{background:rgba(139,92,246,.52)}
+  .stat-hard.on{background:rgba(139,92,246,.68); border-color:#ede9fe}
+  .stat-hard b{font-size:21px}
+
+  /* ---------- 工具条 ---------- */
+  .toolbar{
+    position:sticky; top:0; z-index:20; background:#fff; border-bottom:1px solid var(--line);
+    padding:10px 26px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;
+  }
+  .toolbar input[type=search],.toolbar select{
+    border:1px solid var(--line); border-radius:9px; padding:8px 11px;
+    background:#fff; font-size:13px; outline:none;
+  }
+  .toolbar input[type=search]{flex:1 1 200px; min-width:160px}
+  .toolbar input[type=search]:focus,.toolbar select:focus{border-color:#b9cdfa; box-shadow:0 0 0 3px rgba(47,111,237,.12)}
+  .btn{
+    border:1px solid var(--line); background:#fff; border-radius:9px;
+    padding:8px 14px; font-size:13px; transition:.15s; white-space:nowrap;
+  }
+  .btn:hover{background:#f7f9fd}
+  .btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+  .btn.primary:hover{background:#255ed6}
+  .btn.ghost{background:transparent; border-color:transparent; color:var(--muted)}
+  .btn.ghost:hover{background:#f2f5fb; color:var(--ink)}
+  .btn.danger{color:var(--red)}
+  .spacer{flex:1}
+
+  /* ---------- 视图切换 + 章节条 ---------- */
+  .viewbar{background:#fff; border-bottom:1px solid var(--line); padding:0 26px; display:flex; gap:6px; align-items:center; flex-wrap:wrap}
+  .vtab{border:0; background:none; padding:11px 4px; margin-right:16px; font-size:13.5px; color:var(--muted); border-bottom:2px solid transparent; font-weight:600}
+  .vtab.on{color:var(--accent); border-bottom-color:var(--accent)}
+  .chips{background:#fff; border-bottom:1px solid var(--line); padding:9px 26px; display:flex; gap:7px; overflow-x:auto; scrollbar-width:thin}
+  .chip{
+    border:1px solid var(--line); background:#fff; border-radius:999px;
+    padding:5px 13px; font-size:12.5px; white-space:nowrap; color:#44506a; transition:.15s;
+  }
+  .chip:hover{background:#f6f8fd}
+  .chip.on{background:var(--accent); border-color:var(--accent); color:#fff}
+  .chip i{font-style:normal; opacity:.65; margin-left:5px; font-size:11px}
+
+  /* ---------- 菜单 ---------- */
+  .menu{
+    position:absolute; right:26px; top:56px; z-index:30; background:#fff;
+    border:1px solid var(--line); border-radius:12px; padding:6px; min-width:220px;
+    box-shadow:0 12px 32px rgba(20,40,80,.16);
+  }
+  .menu button{
+    display:block; width:100%; text-align:left; border:0; background:none;
+    padding:9px 12px; border-radius:8px; font-size:13px;
+  }
+  .menu button:hover{background:#f3f6fc}
+  .menu hr{border:0; border-top:1px solid var(--line); margin:5px 3px}
+  .menu .tip{font-size:11px; color:var(--muted); padding:6px 12px; line-height:1.5}
+
+  /* ---------- 列表 ---------- */
+  main{max-width:960px; margin:20px auto 90px; padding:0 16px; display:flex; flex-direction:column; gap:14px}
+  .notice{
+    background:#fff; border:1px dashed #cfd9ea; border-radius:12px;
+    padding:12px 16px; font-size:13px; color:#44506a;
+  }
+  .notice b{color:var(--accent)}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:15px;
+    padding:17px 19px; box-shadow:0 1px 2px rgba(20,40,80,.045);
+    transition:box-shadow .15s, border-color .15s;
+  }
+  .card:hover{box-shadow:0 6px 20px rgba(20,40,80,.07); border-color:#d8e0ef}
+  .card-head{display:flex; gap:7px; flex-wrap:wrap; align-items:center; margin-bottom:9px}
+  .pill{
+    font-size:11px; padding:2px 9px; border-radius:999px; border:1px solid transparent;
+    white-space:nowrap;
+  }
+  .pill.no{background:#f0f3f9; color:#4a5568; border-color:#e4e9f2; font-weight:600}
+  .pill.chap{background:var(--accent-soft); color:#2458c4; border-color:#d8e3ff}
+  .pill.book{background:#f3f8f0; color:#3f6b2a; border-color:#d8e6cd;}
+  .pill.paper{background:var(--purple-soft); color:var(--purple); border-color:#ddd0fa; font-weight:600}
+  .pill.topic{background:#f5f7fb; color:#54607a; border-color:#e8ecf4}
+  .pill.diff{background:#fff; color:#b98900; border-color:#f3e2b3; letter-spacing:1px}
+  .pill.demo{background:#fff8e8; color:#9a6a00; border-color:#ffe6b0}
+  .status{font-size:11px; padding:2px 9px; border-radius:999px; margin-left:auto; font-weight:600}
+  .st-unmastered{background:var(--red-soft); color:var(--red)}
+  .st-reviewing{background:var(--amber-soft); color:var(--amber)}
+  .st-mastered{background:var(--green-soft); color:var(--green)}
+  /* 重难题徽章：与掌握度并排靠右显示（.status 本身已带 margin-left:auto） */
+  .st-hard{background:#f3e8ff; color:#7c3aed}
+  .st-hard + .status{margin-left:6px}
+  /* 掌握度下拉：外观做成和「标记」按钮一致的胶囊，点开可随时改 */
+  .status-pick{
+    font:inherit; font-size:12.5px; font-weight:600; cursor:pointer;
+    padding:7px 26px 7px 11px; border-radius:9px; border:1px solid transparent;
+    appearance:none; -webkit-appearance:none;
+    background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238a94a6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 9px center;
+  }
+  .status-pick.st-unmastered{border-color:#f0c4c4}
+  .status-pick.st-reviewing{border-color:#f0dcb4}
+  .status-pick.st-mastered{border-color:#bfe3cd}
+  .status-pick.st-hard{border-color:#d8b4fe}
+  .status-pick:hover{filter:brightness(.97)}
+  /* 重难题按钮：默认空心灰，标记后变实心紫 */
+  .hard-btn{color:#7c3aed; border-color:#d8b4fe; font-weight:600}
+  .hard-btn:hover{background:#f9f5ff}
+  .hard-btn.on{background:#7c3aed; border-color:#7c3aed; color:#fff}
+  .hard-btn.on:hover{background:#6d28d9}
+  .stem{font-size:15px; margin:2px 0 0}
+  .opts{margin:8px 0 0; padding-left:20px; font-size:14px; color:#3b475e}
+  .opts div{margin:2px 0}
+  .mistake{
+    margin-top:11px; background:#fff5f5; border-left:3px solid #f0a8a8;
+    padding:8px 12px; border-radius:0 8px 8px 0; font-size:13px; color:#8a2f2f;
+  }
+  .mistake b{font-weight:600}
+  .actions{display:flex; gap:6px; flex-wrap:wrap; margin-top:13px; align-items:center}
+  .answer-box{
+    margin-top:14px; border-top:1px dashed #dfe6f2; padding-top:13px;
+  }
+  .ans-line{font-size:14px; margin-bottom:10px}
+  .lbl{
+    display:inline-block; font-size:11px; font-weight:700; color:#fff;
+    background:#3b4a63; border-radius:5px; padding:1px 7px; margin-right:7px;
+    vertical-align:2px; letter-spacing:.5px;
+  }
+  .steps{margin:0; padding-left:22px; font-size:14px}
+  .steps li{margin:5px 0}
+  .sol{font-size:14px; color:#2c3648}
+  .formula{
+    margin-top:11px; background:#eef4ff; border:1px solid #cfe0ff;
+    border-left:4px solid #2f6fed; border-radius:9px; padding:9px 13px;
+    font-size:13px; color:#1d3f7d;
+  }
+  .formula b{display:block; font-size:11.5px; letter-spacing:.5px; margin-bottom:3px; color:#2f6fed;}
+  .formula div{line-height:1.9;}
+  .pitfall{
+    margin-top:11px; background:#fffbee; border:1px solid #f6e6bd;
+    border-radius:9px; padding:8px 12px; font-size:13px; color:#7a5a00;
+  }
+  .meta{margin-top:10px; font-size:11px; color:#9aa4b6; display:flex; gap:12px; align-items:center; flex-wrap:wrap}
+  .meta select{
+    font-size:11.5px; border:1px solid var(--line); border-radius:7px; padding:3px 7px;
+    background:#fff; color:#44506a;
+  }
+  .hidden{display:none!important}
+  .empty{
+    text-align:center; padding:70px 20px; color:var(--muted); font-size:14px;
+  }
+  .empty b{display:block; font-size:17px; color:var(--ink); margin-bottom:10px}
+
+  /* ---------- 练习 ---------- */
+  .practice{
+    position:fixed; inset:0; z-index:50; background:var(--bg);
+    overflow:auto; display:flex; flex-direction:column;
+  }
+  .p-head{
+    position:sticky; top:0; background:#fff; border-bottom:1px solid var(--line);
+    padding:11px 18px; display:flex; align-items:center; gap:14px; z-index:2;
+  }
+  .p-progress{font-size:13px; color:var(--muted)}
+  .p-progress b{color:var(--ink); font-size:15px}
+  .p-bar{flex:1; height:6px; background:#e9eef7; border-radius:3px; overflow:hidden; max-width:340px}
+  .p-bar i{display:block; height:100%; background:linear-gradient(90deg,#2f6fed,#6a9bff); width:0; transition:width .25s}
+  .p-body{max-width:820px; margin:0 auto; width:100%; padding:22px 16px 130px}
+  .p-card{background:#fff; border:1px solid var(--line); border-radius:16px; padding:22px}
+  .p-stem{font-size:16.5px; margin-top:6px}
+  .draft{
+    width:100%; margin-top:16px; min-height:72px; border:1px dashed #d5dfee;
+    border-radius:10px; padding:11px 13px; font-size:14px; resize:vertical;
+    background:#fbfcfe; outline:none;
+  }
+  .draft:focus{border-color:#b9cdfa; background:#fff}
+  .p-foot{
+    position:fixed; left:0; right:0; bottom:0; background:#fff;
+    border-top:1px solid var(--line); padding:13px 16px;
+    display:flex; gap:10px; justify-content:center; flex-wrap:wrap; z-index:2;
+  }
+  .p-foot .btn{padding:11px 22px; font-size:14px}
+  .btn.ok{background:var(--green); border-color:var(--green); color:#fff}
+  .btn.ok:hover{background:#12603a}
+  .btn.no{background:var(--red); border-color:var(--red); color:#fff}
+  .btn.no:hover{background:#a81f1f}
+  .summary{text-align:center; padding:50px 20px}
+  .summary h2{font-size:22px; margin:0 0 8px}
+  .summary .big{font-size:44px; font-weight:700; color:var(--accent); margin:14px 0}
+  .summary p{color:var(--muted); font-size:14px}
+
+  /* ---------- 弹窗 ---------- */
+  .modal{
+    position:fixed; inset:0; z-index:70; background:rgba(14,22,38,.5);
+    display:flex; align-items:center; justify-content:center; padding:16px;
+    backdrop-filter:blur(2px);
+  }
+  .modal-box{
+    background:#fff; border-radius:17px; width:100%; max-width:660px;
+    max-height:88vh; overflow:auto; padding:22px 24px;
+    box-shadow:0 24px 60px rgba(10,20,40,.3);
+  }
+  .modal-box h3{margin:0 0 4px; font-size:17px}
+  .modal-box .hint{margin:0 0 16px; font-size:12px; color:var(--muted)}
+  .form-row{margin-bottom:11px; display:flex; flex-direction:column; gap:4px}
+  .form-row label{font-size:12px; color:#5a6577; font-weight:600}
+  .form-row input,.form-row select,.form-row textarea{
+    border:1px solid var(--line); border-radius:9px; padding:9px 11px;
+    font-size:13.5px; outline:none; background:#fff; width:100%;
+  }
+  .form-row input:focus,.form-row select:focus,.form-row textarea:focus{
+    border-color:#b9cdfa; box-shadow:0 0 0 3px rgba(47,111,237,.12);
+  }
+  .form-row textarea{resize:vertical; min-height:64px; line-height:1.6}
+  .form-grid{display:grid; grid-template-columns:1fr 1fr; gap:0 14px}
+  .modal-foot{display:flex; gap:8px; justify-content:flex-end; margin-top:18px}
+  .radio-row{display:flex; gap:8px; flex-wrap:wrap}
+  .radio-row label{
+    display:flex; align-items:center; gap:6px; border:1px solid var(--line);
+    border-radius:9px; padding:8px 13px; font-size:13px; cursor:pointer; font-weight:400; color:var(--ink);
+  }
+  .radio-row input{width:auto}
+
+  /* ---------- 提示条 ---------- */
+  .toast{
+    position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(12px);
+    background:#1f2328; color:#fff; font-size:13.5px; padding:11px 20px;
+    border-radius:11px; opacity:0; pointer-events:none; transition:.22s; z-index:99999;
+    box-shadow:0 10px 30px rgba(0,0,0,.25); max-width:88vw;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+
+  /* ---------- 窄屏 ---------- */
+  @media (max-width:640px){
+    header.top{padding:16px}
+    .brand h1{font-size:18px}
+    .stats{width:100%; justify-content:space-between}
+    .stat{flex:1; min-width:0; padding:6px 4px}
+    .toolbar{padding:8px 12px}
+    .chips{padding:8px 12px}
+    .viewbar{padding:0 12px}
+    main{padding:0 12px}
+    .form-grid{grid-template-columns:1fr}
+  }
+
+  /* ---------- 打印 ---------- */
+  @media print{
+    body{background:#fff}
+    header.top,.toolbar,.viewbar,.chips,.menu,.actions,.notice,.p-foot,.modal{display:none!important}
+    main{margin:0; max-width:none; padding:0}
+    .card{border:1px solid #ccc; box-shadow:none; break-inside:avoid; page-break-inside:avoid; margin-bottom:10px}
+    .answer-box{display:none}
+    body.printing .answer-box{display:block!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <h1>错题本</h1>
+    <p>专升本高等数学 · 章节错题 + 卷子错题</p>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<nav class="toolbar">
+  <input type="search" id="search" placeholder="搜索：题干 / 知识点 / 卷子名 / 题号">
+  <select id="fStatus">
+    <option value="">全部状态</option>
+    <option value="due">今日待复习</option>
+    <option value="hard">★ 重难题</option>
+    <option value="unmastered">未掌握</option>
+    <option value="reviewing">复习中</option>
+    <option value="mastered">已掌握</option>
+  </select>
+  <select id="fErr"><option value="">全部错因</option></select>
+  <button class="btn primary" id="btnPractice">开始练习</button>
+  <button class="btn" id="btnAdd">+ 添加错题</button>
+  <button class="btn ghost" id="btnMore" aria-label="更多">⋯</button>
+</nav>
+
+<div class="viewbar">
+  <button class="vtab on" data-view="chapter">按章节</button>
+  <button class="vtab" data-view="paper">按卷子</button>
+</div>
+<div class="chips" id="chips"></div>
+
+<div class="menu hidden" id="menu">
+  <button data-menu="pull">从卷子拉取新错题</button>
+  <button data-menu="export">导出备份（.json）</button>
+  <button data-menu="import">导入备份</button>
+  <button data-menu="print">打印当前错题卷</button>
+  <button data-menu="printans">打印（含解析）</button>
+  <hr>
+  <button data-menu="reset" class="danger">清空全部练习进度</button>
+  <div class="tip">错题来自「高数题库」网页：点题目下的「＋ 加入错题集」，这边会自动收到。数据只存在本机浏览器，建议每周导出一次备份。</div>
+</div>
+
+<main id="list"></main>
+<div class="empty hidden" id="empty">
+  <b>还没有收录错题</b>
+  方式一：打开「高数题库」→ 任意卷子 → 答案与解析 → 点题目下的「＋ 加入错题集」，回到本页刷新即可；<br>
+  方式二：把书上做错的题拍照发我，我录入；<br>
+  方式三：点右上角「+ 添加错题」自己先记一道。
+</div>
+
+<!-- ============ 练习模式 ============ -->
+<section class="practice hidden" id="practice">
+  <div class="p-head">
+    <div class="p-progress" id="pProgress">第 <b>1</b> / 1 题</div>
+    <div class="p-bar"><i id="pBar"></i></div>
+    <div class="spacer"></div>
+    <button class="btn ghost" id="pClose">退出练习</button>
+  </div>
+  <div class="p-body" id="pBody"></div>
+  <div class="p-foot" id="pFoot"></div>
+</section>
+
+<!-- ============ 练习设置 ============ -->
+<div class="modal hidden" id="setupModal">
+  <div class="modal-box" style="max-width:520px">
+    <h3>开始练习</h3>
+    <p class="hint">按当前筛选条件或指定范围抽题，答完自动记录掌握程度。</p>
+    <div class="form-row">
+      <label>范围</label>
+      <select id="setScope">
+        <option value="current">当前筛选结果</option>
+        <option value="hard">★ 只练重难题</option>
+        <option value="chapter">指定章节…</option>
+        <option value="paper">指定卷子…</option>
+        <option value="unmastered">全部未掌握</option>
+        <option value="due">今日待复习</option>
+        <option value="all">全部错题</option>
+      </select>
+    </div>
+    <div class="form-row hidden" id="setChapterRow">
+      <label>章节</label>
+      <select id="setChapter"></select>
+    </div>
+    <div class="form-row hidden" id="setPaperRow">
+      <label>卷子</label>
+      <select id="setPaper"></select>
+    </div>
+    <div class="form-row">
+      <label>题量</label>
+      <div class="radio-row">
+        <label><input type="radio" name="setN" value="5">5 题</label>
+        <label><input type="radio" name="setN" value="10" checked>10 题</label>
+        <label><input type="radio" name="setN" value="20">20 题</label>
+        <label><input type="radio" name="setN" value="0">全部</label>
+      </div>
+    </div>
+    <div class="form-row">
+      <label>顺序</label>
+      <div class="radio-row">
+        <label><input type="radio" name="setOrder" value="random" checked>随机</label>
+        <label><input type="radio" name="setOrder" value="seq">按题号</label>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn ghost" data-close>取消</button>
+      <button class="btn primary" id="setStart">开始</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 添加错题 ============ -->
+<div class="modal hidden" id="addModal">
+  <div class="modal-box">
+    <h3>添加错题</h3>
+    <p class="hint">公式用 LaTeX 写，行内 $...$，独立成行 $$...$$。</p>
+    <div class="form-row">
+      <label>题干 *</label>
+      <textarea id="aStem" placeholder="例如：求极限 $\lim_{x\to 0}\dfrac{\sin 3x}{\tan 5x}$"></textarea>
+    </div>
+    <div class="form-row">
+      <label>我当时怎么错的</label>
+      <textarea id="aMistake" placeholder="例如：直接代 x=0，得到 0/0 就卡住了"></textarea>
+    </div>
+    <div class="form-grid">
+      <div class="form-row">
+        <label>章节</label>
+        <select id="aChapter"></select>
+      </div>
+      <div class="form-row">
+        <label>知识点（逗号分隔）</label>
+        <input id="aTopics" placeholder="极限计算, 等价无穷小">
+      </div>
+      <div class="form-row">
+        <label>来自哪张卷子（可空）</label>
+        <input id="aPaper" placeholder="例如：基础卷一">
+      </div>
+      <div class="form-row">
+        <label>卷内题号（可空）</label>
+        <input id="aBookNo" type="number" min="1" max="200" placeholder="12">
+      </div>
+      <div class="form-row">
+        <label>错因</label>
+        <select id="aErr"></select>
+      </div>
+      <div class="form-row">
+        <label>难度</label>
+        <select id="aDiff">
+          <option value="1">★ 基础</option>
+          <option value="2" selected>★★ 常规</option>
+          <option value="3">★★★ 较难</option>
+          <option value="4">★★★★ 难</option>
+          <option value="5">★★★★★ 压轴</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <label>答案</label>
+      <input id="aAnswer" placeholder="例如：$\dfrac{3}{5}$">
+    </div>
+    <div class="form-row">
+      <label>解析（每行一步）</label>
+      <textarea id="aSolution" placeholder="当 x→0 时，sin3x ~ 3x，tan5x ~ 5x&#10;原式 = lim 3x/5x = 3/5"></textarea>
+    </div>
+    <div class="form-row">
+      <label>易错点</label>
+      <input id="aPitfall" placeholder="等价无穷小只能在乘除中替换">
+    </div>
+    <div class="modal-foot">
+      <button class="btn ghost" data-close>取消</button>
+      <button class="btn primary" id="aSave">保存</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<input type="file" id="fileInput" accept=".json,application/json" class="hidden">
+
+<script>
+/* =====================================================================
+   错题本（独立网页）
+   - 数据来源：① 本书/手动录入  ② 「高数题库」网页点「加入错题集」自动同步
+   - 存储：localStorage（同一浏览器、同一台电脑有效）
+   ===================================================================== */
+(function () {
+  'use strict';
+
+  var KEYVER = 'b4';
+  var LS_P = 'wb_progress_' + KEYVER, LS_Q = 'wb_user_' + KEYVER, LS_D = 'wb_deleted_' + KEYVER;
+  var LS_OUT = 'wb_outbox_v1';   // 与「高数题库」共用的信箱
+  var LS_OUT_DEL = 'wb_outbox_del_v1';   // 题库「移出错题集」时写入的墓碑，这边照单删除
+  var STATUS = { unmastered: '未掌握', reviewing: '复习中', mastered: '已掌握', hard: '重难题' };
+  var ERRS = ['概念不清', '公式记错', '计算失误', '思路缺失', '审题失误', '步骤不规范'];
+
+  /* ===== 章节体系 ===== */
+  var CHAPTERS = [
+    '函数、极限与连续',
+    '导数与微分',
+    '中值定理及导数的应用',
+    '不定积分',
+    '定积分及应用',
+    '常微分方程',
+    '多元函数微分学及其应用',
+    '二重积分',
+    '无穷级数'
+  ];
+  var NO_CHAPTER = '未分类';
+
+  /* ===== 自动归类规则（按考点/大题名猜章节，可手动改） ===== */
+  var CHAP_RULES = [
+    [/二重积分|重积分|极坐标|累次积分|积分区域/, '二重积分'],
+    [/级数|幂级数|收敛半径|收敛域|傅里叶/, '无穷级数'],
+    [/微分方程|通解|特解|特征方程|齐次方程|可分离变量/, '常微分方程'],
+    [/多元|偏导|全微分|方向导数|梯度|空间|向量|平面方程|直线方程|曲面|切平面|法线/, '多元函数微分学及其应用'],
+    [/中值定理|罗尔|拉格朗日|柯西中值|单调|极值|最值|凹凸|拐点|渐近线|曲率|不等式|方程根|零点/, '中值定理及导数的应用'],
+    [/定积分|变限积分|面积|体积|旋转体|广义积分|反常积分|瑕点|弧长/, '定积分及应用'],
+    [/不定积分|原函数|凑微分|分部积分|换元积分|有理函数/, '不定积分'],
+    [/导数|微分|求导|高阶导|隐函数|参数方程|对数求导/, '导数与微分'],
+    [/极限|连续|间断|无穷小|无穷大|等价|洛必达|定义域|函数/, '函数、极限与连续']
+  ];
+
+  /* ================= 错题目录（本书错题 + 示例题） =================
+     ★ 解析写作规范（以后新增题目一律遵守）：
+       1. solution 里每一步都要能独立看懂：先说“为什么这么做”，再写“怎么做”；
+       2. 凡是用到课本上的公式/定理，必须在该步里当场推出或说明来源，
+          不允许出现“由公式得”这种跳步（例如 ∫du/(u²-1) 要写出部分分式拆解）；
+       3. 开头一步固定写“判断题型/为什么选这个方法”，结尾一步写最终答案；
+       4. formula 字段填本题用到的公式清单（含一句话推导），会单独显示成蓝色框。
+     ================================================================ */
+  function bookQ(id, no, chapter, topics, diff, err, stem, answer, solution, pitfall, formula) {
+    return {
+      id: id, bookNo: no, book: '专升本数学严选800题',
+      chapter: chapter, topics: topics, difficulty: diff, errorType: err,
+      stem: stem, answer: answer, solution: solution, pitfall: pitfall,
+      formula: formula || ''
+    };
+  }
+
+  var QUESTIONS = [
+    /* ================= 第一章 函数、极限与连续 ================= */
+    bookQ('book:329', 329, '函数、极限与连续', ['复合函数定义域', '指数函数'], 2, '概念不清',
+      String.raw`已知函数 $f(x)$ 的定义域是 $[0,1]$，则函数 $f(e^{x})$ 的定义域为 ______。`,
+      String.raw`$(-\infty,\,0]$`,
+      [String.raw`**先弄清“定义域”指的是谁**：$f(x)$ 的定义域是 $[0,1]$，意思是“$f$ 括号里装进去的那个整体，只能取 $[0,1]$ 之间的数”。它约束的不是字母 $x$，而是括号里的东西。`,
+       String.raw`现在括号里装的是 $e^{x}$，所以必须满足 $0\leqslant e^{x}\leqslant 1$。`,
+       String.raw`**解这个不等式**。左边 $0\leqslant e^{x}$：指数函数的值域是 $(0,+\infty)$，$e^{x}$ 永远为正，所以这条自动成立，不用管。`,
+       String.raw`右边 $e^{x}\leqslant 1$：把 1 写成 $e^{0}$，得 $e^{x}\leqslant e^{0}$。因为 $y=e^{x}$ 在 $\mathbb{R}$ 上单调递增（底数 $e>1$），函数值的大小关系与自变量的大小关系一致，所以 $x\leqslant 0$。`,
+       String.raw`**答案**：定义域为 $(-\infty,0]$。`],
+      String.raw`最常见的错法是直接把 $[0,1]$ 当成 $x$ 的范围，答成 $[0,1]$。判断复合函数定义域，永远是“**让内层的值落进外层的定义域**”，再解出 $x$。另外别漏了“$e^x>0$ 自动成立”这一步，否则会写成空集。`,
+      String.raw`指数函数单调性：$e^{x}\leqslant e^{0}\iff x\leqslant 0$（底数 $e>1$ 时递增）。`),
+
+    bookQ('book:330', 330, '函数、极限与连续', ['复合函数', '二倍角公式'], 1, '公式记错',
+      String.raw`设 $f(\sin x)=1-\cos 2x$，则 $f(x^{3})=$ ______。`,
+      String.raw`$2x^{6}$`,
+      [String.raw`**思路**：已知的是“$f$ 作用在 $\sin x$ 上的结果”，要算 $f(x^{3})$，必须先把 $f$ 的“加工规则”单独写出来，也就是求 $f(t)$ 的解析式。所以第一步是把右边 $1-\cos2x$ 化成只含 $\sin x$ 的式子。`,
+       String.raw`**二倍角公式的来源**：由 $\cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta$，令 $\alpha=\beta=x$，得 $\cos2x=\cos^{2}x-\sin^{2}x$。再用 $\cos^{2}x=1-\sin^{2}x$ 替换，得 $\cos2x=1-2\sin^{2}x$。`,
+       String.raw`由上式反解：$2\sin^{2}x=1-\cos2x$，即 $1-\cos2x=2\sin^{2}x$。`,
+       String.raw`**换元**：现在 $f(\sin x)=2\sin^{2}x$。令 $t=\sin x$，则 $f(t)=2t^{2}$——这就是 $f$ 的加工规则：不管塞进去什么，都把它平方再乘 2。`,
+       String.raw`**代入**：$f(x^{3})=2\cdot(x^{3})^{2}=2x^{6}$。`],
+      String.raw`顺序反了就会错：如果直接把 $x^{3}$ 塞进原式，会得到 $1-\cos(2x^{3})$，那是 $f(\sin x^{3})$，不是 $f(x^{3})$。必须先降幂求出 $f(t)$，再代。`,
+      String.raw`二倍角：$\cos2x=1-2\sin^{2}x\iff 1-\cos2x=2\sin^{2}x$（由 $\cos2x=\cos^{2}x-\sin^{2}x$ 推得）。`),
+
+    bookQ('book:331', 331, '函数、极限与连续', ['复合函数解析式', '完全平方公式'], 2, '思路缺失',
+      String.raw`设 $f\!\left(x+\dfrac{1}{x}\right)=x^{2}+\dfrac{1}{x^{2}}$，则 $\displaystyle\lim_{x\to 0}f(x)=$ ______。`,
+      String.raw`$-2$`,
+      [String.raw`**思路**：题目给的还是“$f$ 作用在某个整体上”的结果，第一步同样是求 $f(t)$ 的解析式；然后题目问的 $\lim\limits_{x\to0}f(x)$ 里的 $x$ 是 $f$ 的自变量，跟括号里那个 $x$ 不是一回事。`,
+       String.raw`**找关系**：观察右边 $x^{2}+\dfrac{1}{x^{2}}$ 与括号里 $x+\dfrac{1}{x}$ 的联系，用完全平方公式 $(a+b)^{2}=a^{2}+2ab+b^{2}$。`,
+       String.raw`把 $a=x,\ b=\dfrac1x$ 代入：$\left(x+\dfrac1x\right)^{2}=x^{2}+2\cdot x\cdot\dfrac1x+\dfrac{1}{x^{2}}=x^{2}+2+\dfrac{1}{x^{2}}$。注意中间项 $2x\cdot\frac1x=2$ 是常数。`,
+       String.raw`移项得 $x^{2}+\dfrac{1}{x^{2}}=\left(x+\dfrac{1}{x}\right)^{2}-2$。`,
+       String.raw`**换元**：令 $t=x+\dfrac1x$，则 $f(t)=t^{2}-2$。也就是说 $f$ 的规则是“平方再减 2”。`,
+       String.raw`**求极限**：把自变量记作 $x$，则 $f(x)=x^{2}-2$。当 $x\to0$ 时，$x^{2}\to0$，所以 $f(x)\to 0-2=-2$。`,
+       String.raw`**答案**：$-2$。`],
+      String.raw`三个坑：① 忘记减 2，答成 0；② 把括号里的 $x$ 和 $f$ 的自变量混为一谈；③ 严格说 $t=x+\frac1x$ 只能取 $|t|\geqslant2$，但本题问的是按解析式 $f(x)=x^{2}-2$ 在 $x\to0$ 时的极限，答案书口径为 $-2$。`,
+      String.raw`完全平方：$(a+b)^{2}=a^{2}+2ab+b^{2}$，取 $a=x,b=\frac1x$ 时中间项恒为 2。`),
+
+    bookQ('book:334', 334, '函数、极限与连续', ['复合函数分解', '对数函数'], 2, '审题失误',
+      String.raw`函数 $y=\ln^{2}\sin\sqrt{x+1}$ 的复合过程是 ______。`,
+      String.raw`$y=u^{2},\ u=\ln v,\ v=\sin w,\ w=\sqrt{t},\ t=x+1$`,
+      [String.raw`**先读懂记号**：$\ln^{2}\theta$ 是 $(\ln\theta)^{2}$ 的简写，不是 $\ln(\theta^{2})$。所以整个函数其实是 $y=\left[\ln\left(\sin\sqrt{x+1}\right)\right]^{2}$。`,
+       String.raw`**分解方法**：从最外层开始，问自己“这个式子最后一步做的是什么运算”，那一步就是最外层的函数；剥掉它，再对剩下的部分重复。`,
+       String.raw`第 1 层：整体是一个平方，所以 $y=u^{2}$，其中 $u=\ln\left(\sin\sqrt{x+1}\right)$。`,
+       String.raw`第 2 层：$u$ 是一个对数，所以 $u=\ln v$，其中 $v=\sin\sqrt{x+1}$。`,
+       String.raw`第 3 层：$v$ 是一个正弦，所以 $v=\sin w$，其中 $w=\sqrt{x+1}$。`,
+       String.raw`第 4 层：$w$ 是一个根号，所以 $w=\sqrt{t}$，其中 $t=x+1$。$t=x+1$ 是最内层，分解结束。`,
+       String.raw`**答案**：$y=u^{2},\ u=\ln v,\ v=\sin w,\ w=\sqrt{t},\ t=x+1$。`],
+      String.raw`把 $\ln^{2}\theta$ 读成 $\ln(\theta^{2})$ 是最常见的错误，会导致少一层分解。另外分解顺序必须“由外向内”，写反了（从 $x+1$ 开始）也不符合“复合过程”的习惯写法。`,
+      String.raw`记号约定：$\ln^{2}\theta=(\ln\theta)^{2}$，$\sin^{2}\theta=(\sin\theta)^{2}$，上标写在函数名右上角表示“函数值的幂”。`),
+
+    bookQ('book:335', 335, '函数、极限与连续', ['奇偶性', '有理化', '反双曲正弦'], 3, '概念不清',
+      String.raw`函数 $y=\ln\!\left(x+\sqrt{1+x^{2}}\right)$ 是 ______。（奇函数还是偶函数）`,
+      '奇函数',
+      [String.raw`**判断奇偶性的两步**：先看定义域是否关于原点对称（不对称就直接“非奇非偶”，不用算）；再比较 $f(-x)$ 与 $f(x)$。`,
+       String.raw`**第一步，定义域**：对任意实数 $x$，都有 $\sqrt{1+x^{2}}>|x|\geqslant -x$，所以 $x+\sqrt{1+x^{2}}>0$ 恒成立，对数有意义。定义域是 $\mathbb{R}$，关于原点对称，可以继续判断。`,
+       String.raw`**第二步，算 $f(-x)$**：$f(-x)=\ln\!\left(-x+\sqrt{1+x^{2}}\right)$。这个式子和 $f(x)$ 看不出直接关系，需要用**有理化**把“减”变成“除”。`,
+       String.raw`**有理化的原理**：平方差公式 $(a-b)(a+b)=a^{2}-b^{2}$。取 $a=\sqrt{1+x^{2}},\ b=x$，则 $\left(\sqrt{1+x^{2}}-x\right)\left(\sqrt{1+x^{2}}+x\right)=\left(1+x^{2}\right)-x^{2}=1$。`,
+       String.raw`所以 $\sqrt{1+x^{2}}-x=\dfrac{1}{\sqrt{1+x^{2}}+x}$——分母恰好就是 $f$ 括号里的那个整体。`,
+       String.raw`代回：$f(-x)=\ln\dfrac{1}{x+\sqrt{1+x^{2}}}$。再用对数性质 $\ln\dfrac1A=-\ln A$，得 $f(-x)=-\ln\!\left(x+\sqrt{1+x^{2}}\right)=-f(x)$。`,
+       String.raw`**结论**：$f(-x)=-f(x)$ 且定义域对称，所以是**奇函数**。`],
+      String.raw`不会有理化就卡死。记住这个函数就是反双曲正弦 $\operatorname{arsinh}x$，它的标准性质是奇函数；考试里遇到 $\ln\left(x+\sqrt{1+x^{2}}\right)$ 直接判定为奇函数即可。`,
+      String.raw`有理化：$\left(\sqrt{1+x^{2}}-x\right)\left(\sqrt{1+x^{2}}+x\right)=1$，故 $\sqrt{1+x^{2}}-x=\dfrac{1}{\sqrt{1+x^{2}}+x}$；对数性质 $\ln\frac1A=-\ln A$。`),
+
+    bookQ('book:341', 341, '函数、极限与连续', ['极限计算', '通分', '立方差公式'], 2, '计算失误',
+      String.raw`$\displaystyle\lim_{x\to 1}\left(\dfrac{1}{1-x}-\dfrac{3}{1-x^{3}}\right)=$ ______。`,
+      String.raw`$-1$`,
+      [String.raw`**先判型**：$x\to1$ 时 $\dfrac{1}{1-x}\to\infty$，$\dfrac{3}{1-x^{3}}\to\infty$，所以是 $\infty-\infty$ 型。这种型不能直接洛必达，**固定套路是先通分**，把它变成 $\dfrac00$ 或 $\dfrac{\infty}{\infty}$。`,
+       String.raw`**通分前先分解分母**：用立方差公式 $a^{3}-b^{3}=(a-b)\left(a^{2}+ab+b^{2}\right)$，取 $a=1,\ b=x$，得 $1-x^{3}=(1-x)\left(1+x+x^{2}\right)$。`,
+       String.raw`**通分**（公分母取 $(1-x)\left(1+x+x^{2}\right)$）：$\dfrac{1}{1-x}-\dfrac{3}{1-x^{3}}=\dfrac{\left(1+x+x^{2}\right)-3}{(1-x)\left(1+x+x^{2}\right)}$。`,
+       String.raw`**化简分子**：$x^{2}+x-2$。十字相乘：找两数积为 $-2$、和为 $1$，即 $2$ 与 $-1$，所以 $x^{2}+x-2=(x-1)(x+2)$。`,
+       String.raw`**约分**：原式 $=\dfrac{(x-1)(x+2)}{(1-x)\left(1+x+x^{2}\right)}$。注意 $(x-1)=-(1-x)$，与分母的 $(1-x)$ 约掉后**留下一个负号**：$=-\dfrac{x+2}{1+x+x^{2}}$。`,
+       String.raw`**代值**：$x\to1$ 时分子 $\to 1+2=3$，分母 $\to 1+1+1=3$，故极限 $=-\dfrac{3}{3}=-1$。`],
+      String.raw`两个失分点：① 不会把 $1-x^{3}$ 分解成 $(1-x)(1+x+x^{2})$，导致通分失败；② 约分时把 $(x-1)$ 与 $(1-x)$ 当同一个东西直接约掉，丢了负号，答案变成 $+1$。`,
+      String.raw`立方差：$1-x^{3}=(1-x)(1+x+x^{2})$；十字相乘：$x^{2}+x-2=(x-1)(x+2)$。`),
+
+    bookQ('book:345', 345, '函数、极限与连续', ['极限计算', '泰勒展开', '等价无穷小'], 3, '方法选择错误',
+      String.raw`$\displaystyle\lim_{x\to 0}\frac{(x-\sin x)(\tan x-x)}{x^{2}\left(e^{x}+1\right)\ln\!\left(1-x^{4}\right)}=$ ______。`,
+      String.raw`$-\dfrac{1}{36}$`,
+      [String.raw`**先判型**：$x\to0$ 时 $x-\sin x\to0$、$\tan x-x\to0$、$\ln\left(1-x^{4}\right)\to0$，整体是 $\dfrac00$。但分子是两个“差”相乘、分母是四个因子相乘，直接洛必达会越求越乱，**正确策略是“拆因子、逐个换成等价无穷小”**。`,
+       String.raw`**第一步：把极限不为 0 的因子先算出来**。$e^{x}+1$ 在 $x\to0$ 时趋于 $2$，它是个乘积因子（不是加减项），可以直接用 2 替换。原式 $=\dfrac12\lim\limits_{x\to0}\dfrac{(x-\sin x)(\tan x-x)}{x^{2}\ln\left(1-x^{4}\right)}$。`,
+       String.raw`**第二步：分母的对数用等价无穷小**。标准结论是 $\ln(1+u)\sim u$（$u\to0$），来源是 $\ln(1+u)$ 在 $u=0$ 处的泰勒展开 $\ln(1+u)=u-\dfrac{u^{2}}{2}+\cdots$，一次项就是 $u$。这里 $u=-x^{4}\to0$，所以 $\ln\left(1-x^{4}\right)\sim -x^{4}$。`,
+       String.raw`代回分母：$x^{2}\cdot\left(-x^{4}\right)=-x^{6}$。原式 $=\dfrac12\lim\limits_{x\to0}\dfrac{(x-\sin x)(\tan x-x)}{-x^{6}}$。`,
+       String.raw`**第三步：两个“差”必须用泰勒，不能各自换等价无穷小**。原因：加减法里替换会丢掉同阶的主项。例如 $\sin x\sim x$、$x\sim x$，直接换得 $x-x=0$，把真正的 $x^{3}$ 阶信息弄丢了。`,
+       String.raw`**展开 $\sin x$**：$\sin x=x-\dfrac{x^{3}}{3!}+\dfrac{x^{5}}{5!}-\cdots=x-\dfrac{x^{3}}{6}+o\left(x^{3}\right)$。所以 $x-\sin x=\dfrac{x^{3}}{6}-o\left(x^{3}\right)\sim\dfrac{x^{3}}{6}$。`,
+       String.raw`**展开 $\tan x$**：$\tan x=x+\dfrac{x^{3}}{3}+\dfrac{2x^{5}}{15}+\cdots$（可由 $\tan x=\dfrac{\sin x}{\cos x}$ 逐项除得到）。所以 $\tan x-x\sim\dfrac{x^{3}}{3}$。`,
+       String.raw`**相乘**：分子 $\sim\dfrac{x^{3}}{6}\cdot\dfrac{x^{3}}{3}=\dfrac{x^{6}}{18}$。`,
+       String.raw`**代回**：原式 $=\dfrac12\cdot\dfrac{x^{6}/18}{-x^{6}}=\dfrac12\cdot\left(-\dfrac{1}{18}\right)=-\dfrac{1}{36}$。`],
+      String.raw`这题有两个必错点：① 把 $x-\sin x$ 或 $\tan x-x$ 直接换成 0 或 $x-x$，忽略 $x^{3}$ 阶；② 忘了 $e^{x}+1\to2$ 这个因子，或者把 $\ln(1-x^{4})\sim x^{4}$ 的负号漏掉。泰勒展开要展开到“第一个不为零的项”为止，这里正好都是 $x^{3}$ 阶。`,
+      String.raw`泰勒：$\sin x=x-\dfrac{x^{3}}{6}+o(x^{3})$，$\tan x=x+\dfrac{x^{3}}{3}+o(x^{3})$；等价无穷小：$\ln(1+u)\sim u\ (u\to0)$。`),
+
+    bookQ('book:349', 349, '函数、极限与连续', ['极限计算', '等价无穷小', '夹逼准则'], 1, '概念不清',
+      String.raw`$\displaystyle\lim_{x\to\infty}x^{2}\sin\dfrac{2x}{x^{3}+1}=$ ______。`,
+      String.raw`$2$`,
+      [String.raw`**先看 $\sin$ 的“输入”**：$x\to\infty$ 时，$\dfrac{2x}{x^{3}+1}$ 的分子是 1 次、分母是 3 次，分母增长更快，所以这个分式 $\to0$。`,
+       String.raw`**于是可以换等价无穷小**：$\sin u\sim u$（$u\to0$）的来源是 $\sin u=u-\dfrac{u^{3}}{6}+\cdots$，当 $u\to0$ 时一次项 $u$ 主导。这里 $u=\dfrac{2x}{x^{3}+1}\to0$，且 $\sin u$ 是一个**乘积因子**（与 $x^{2}$ 相乘），可以直接替换。`,
+       String.raw`原式 $=\lim\limits_{x\to\infty}x^{2}\cdot\dfrac{2x}{x^{3}+1}=\lim\limits_{x\to\infty}\dfrac{2x^{3}}{x^{3}+1}$。`,
+       String.raw`**求这个有理式的极限**：分子分母同除以 $x^{3}$，得 $\dfrac{2}{1+\frac{1}{x^{3}}}$。$x\to\infty$ 时 $\dfrac{1}{x^{3}}\to0$，所以极限为 $\dfrac{2}{1+0}=2$。`,
+       String.raw`**（另一种写法，夹逼）**：由 $|\sin u|\leqslant|u|$ 得 $\left|x^{2}\sin\dfrac{2x}{x^{3}+1}\right|\leqslant\dfrac{2x^{3}}{x^{3}+1}\to2$，由夹逼准则极限也是 2，结论一致。`],
+      String.raw`易错：看到 $\infty$ 就想洛必达，其实这里是“无穷小 × 有界量”的结构，等价无穷小一步到位。注意 $x^{2}$ 与分母的 $x^{3}$ 刚好配成 $x^{3}$，不要漏乘。`,
+      String.raw`$\sin u\sim u\ (u\to0)$；有理式在 $\infty$ 处看最高次项之比。`),
+
+    bookQ('book:351', 351, '函数、极限与连续', ['极限计算', '洛必达法则', '通分'], 3, '思路缺失',
+      String.raw`$\displaystyle\lim_{x\to 1}\left(\dfrac{1}{x-1}-\dfrac{1}{\ln x}\right)=$ ______。`,
+      String.raw`$-\dfrac{1}{2}$`,
+      [String.raw`**先判型**：$x\to1$ 时 $x-1\to0$，所以 $\dfrac{1}{x-1}\to\infty$；又 $\ln1=0$，所以 $\dfrac{1}{\ln x}\to\infty$。这是 $\infty-\infty$ 型，**先通分**化成 $\dfrac00$ 才能用洛必达。`,
+       String.raw`**通分**（公分母 $(x-1)\ln x$）：原式 $=\lim\limits_{x\to1}\dfrac{\ln x-(x-1)}{(x-1)\ln x}$。`,
+       String.raw`**验证型**：$x=1$ 时分子 $\ln1-0=0$，分母 $0\cdot0=0$，确为 $\dfrac00$ 型，可以用洛必达。`,
+       String.raw`**洛必达法则**：$\dfrac00$ 型时 $\lim\dfrac{F}{G}=\lim\dfrac{F'}{G'}$（前提是右边极限存在）。分子求导：$\left(\ln x-x+1\right)'=\dfrac1x-1$；分母用乘积法则：$\left[(x-1)\ln x\right]'=1\cdot\ln x+(x-1)\cdot\dfrac1x=\ln x+1-\dfrac1x$。`,
+       String.raw`**代 $x=1$ 看型**：分子 $\dfrac11-1=0$；分母 $\ln1+1-1=0$。还是 $\dfrac00$，需要**再洛一次**。`,
+       String.raw`**第二次洛必达**：分子再求导 $\left(\dfrac1x-1\right)'=-\dfrac{1}{x^{2}}$；分母再求导 $\left(\ln x+1-\dfrac1x\right)'=\dfrac1x+\dfrac{1}{x^{2}}$。`,
+       String.raw`**代值**：$x=1$ 时分子 $-\dfrac{1}{1}=-1$，分母 $\dfrac11+\dfrac11=2$，所以极限 $=\dfrac{-1}{2}=-\dfrac12$。`],
+      String.raw`三个坑：① 不判型直接洛必达（$\infty-\infty$ 不能直接用）；② 只洛一次就代值，得到 $\dfrac00$ 误答“不存在”；③ 符号：$\left(\dfrac1x-1\right)'=-\dfrac{1}{x^{2}}$ 的负号，漏了就变成 $+\dfrac12$。`,
+      String.raw`洛必达法则（$\dfrac00$ 或 $\dfrac{\infty}{\infty}$ 型）：$\lim\dfrac{F}{G}=\lim\dfrac{F'}{G'}$；乘积求导 $(uv)'=u'v+uv'$。`),
+
+    bookQ('book:354', 354, '函数、极限与连续', ['极限计算', '洛必达法则'], 2, '计算失误',
+      String.raw`$\displaystyle\lim_{x\to+\infty}x^{2}e^{-2x}=$ ______。`,
+      String.raw`$0$`,
+      [String.raw`**先改写成型**：$e^{-2x}=\dfrac{1}{e^{2x}}$，所以原式 $=\lim\limits_{x\to+\infty}\dfrac{x^{2}}{e^{2x}}$。此时分子 $\to\infty$、分母 $\to\infty$，是 $\dfrac{\infty}{\infty}$ 型。`,
+       String.raw`**为什么不能直接洛必达一次就完**：洛必达要求分子分母都可导且分母导数不为零，这里满足；但求一次后仍是 $\dfrac{\infty}{\infty}$，要接着求，直到不再是未定式。`,
+       String.raw`**第一次洛必达**：分子 $\left(x^{2}\right)'=2x$；分母 $\left(e^{2x}\right)'=2e^{2x}$（复合函数：$(e^{u})'=e^{u}u'$，$u=2x$）。得 $\lim\dfrac{2x}{2e^{2x}}=\lim\dfrac{x}{e^{2x}}$。`,
+       String.raw`**第二次洛必达**：$\dfrac{(x)'}{\left(e^{2x}\right)'}=\dfrac{1}{2e^{2x}}$。`,
+       String.raw`**代值**：$x\to+\infty$ 时 $e^{2x}\to+\infty$，故 $\dfrac{1}{2e^{2x}}\to0$。`,
+       String.raw`**答案**：$0$。直观理解：指数增长远快于任何多项式，$e^{2x}$ 最终会把 $x^{2}$ 压到 0。`],
+      String.raw`易错：① 求导时漏掉 $e^{2x}$ 内层的 2；② 只洛一次就停，得到 $\dfrac{\infty}{\infty}$ 不知所措；③ 把 $x\to+\infty$ 看成 $x\to-\infty$（那样 $e^{-2x}\to+\infty$，结果发散）。`,
+      String.raw`$(e^{u})'=e^{u}u'$，故 $\left(e^{2x}\right)'=2e^{2x}$；洛必达可连续使用，直到不是未定式。`),
+
+    bookQ('book:355', 355, '函数、极限与连续', ['极限计算', '诱导公式', '等价无穷小'], 3, '公式记错',
+      String.raw`$\displaystyle\lim_{x\to 1}(1-x)\tan\dfrac{\pi x}{2}=$ ______。`,
+      String.raw`$\dfrac{2}{\pi}$`,
+      [String.raw`**先判型**：$x\to1$ 时 $1-x\to0$，而 $\tan\dfrac{\pi x}{2}\to\tan\dfrac{\pi}{2}$ 是无穷大，所以是 $0\cdot\infty$ 型。`,
+       String.raw`**换元，把无穷大那部分变成 0**：令 $t=1-x$，则 $x=1-t$，$x\to1$ 对应 $t\to0$。这一步是把“趋向于 1”平移成“趋向于 0”，方便用等价无穷小。`,
+       String.raw`**用诱导公式化简**：$\dfrac{\pi x}{2}=\dfrac{\pi(1-t)}{2}=\dfrac{\pi}{2}-\dfrac{\pi t}{2}$。由诱导公式 $\tan\left(\dfrac{\pi}{2}-\theta\right)=\cot\theta$（来源：$\tan\left(\frac\pi2-\theta\right)=\dfrac{\sin(\frac\pi2-\theta)}{\cos(\frac\pi2-\theta)}=\dfrac{\cos\theta}{\sin\theta}=\cot\theta$），取 $\theta=\dfrac{\pi t}{2}$，得 $\tan\dfrac{\pi x}{2}=\cot\dfrac{\pi t}{2}$。`,
+       String.raw`代回：原式 $=\lim\limits_{t\to0}t\cdot\cot\dfrac{\pi t}{2}=\lim\limits_{t\to0}\dfrac{t}{\tan\frac{\pi t}{2}}$。现在变成 $\dfrac00$ 型了。`,
+       String.raw`**用等价无穷小**：$\tan u\sim u$（$u\to0$），来源是 $\tan u=u+\dfrac{u^{3}}{3}+\cdots$。取 $u=\dfrac{\pi t}{2}\to0$，得 $\tan\dfrac{\pi t}{2}\sim\dfrac{\pi t}{2}$。`,
+       String.raw`所以原式 $=\lim\limits_{t\to0}\dfrac{t}{\frac{\pi t}{2}}=\dfrac{2}{\pi}$。`],
+      String.raw`关键在诱导公式：$\tan\left(\frac\pi2-\theta\right)=\cot\theta$，把 $\tan$ 在 $\frac\pi2$ 附近的无穷大转成 $\cot$ 在 0 附近的无穷大，再倒过来就是 $\frac00$。直接对 $\tan\frac{\pi x}{2}$ 用等价无穷小是错的（它趋于无穷，不是无穷小）。`,
+      String.raw`诱导公式：$\tan\left(\dfrac{\pi}{2}-\theta\right)=\cot\theta$；等价无穷小：$\tan u\sim u\ (u\to0)$。`),
+
+    bookQ('book:362', 362, '函数、极限与连续', ['间断点分类', '单侧极限'], 2, '概念不清',
+      String.raw`$x=0$ 为函数 $f(x)=e^{\frac{2}{x}}$ 的 ______ 间断点。`,
+      '第二类（无穷间断点）',
+      [String.raw`**间断点分类的判据**（记住这张表就够）：左极限、右极限都存在且相等 → 可去间断点；都存在但**不相等** → 跳跃间断点；**至少有一个不存在**（包括趋于无穷）→ 第二类间断点。`,
+       String.raw`所以关键是分别算 $x\to0^{+}$ 和 $x\to0^{-}$ 两个单侧极限。注意 $x=0$ 是 $f$ 无定义的点（分母为 0），它天然是间断点。`,
+       String.raw`**右侧极限**：$x\to0^{+}$ 时 $x$ 是正的小量，$\dfrac{2}{x}\to+\infty$。于是 $e^{\frac2x}\to e^{+\infty}=+\infty$。`,
+       String.raw`**左侧极限**：$x\to0^{-}$ 时 $x$ 是负的小量，$\dfrac{2}{x}\to-\infty$。于是 $e^{\frac2x}\to e^{-\infty}=0$。`,
+       String.raw`**判型**：右侧极限是无穷大（不存在），按分类表属于**第二类间断点**，且因为趋于无穷，具体叫**无穷间断点**。`,
+       String.raw`补充：正因为左右极限一个是 $+\infty$、一个是 $0$，两侧行为完全不同，所以更不可能是可去或跳跃。`],
+      String.raw`最常错的是答“可去间断点”——看到 $e^{1/x}$ 型就以为极限是 0。必须分左右：$x\to0^{+}$ 时 $\frac{2}{x}\to+\infty$ 而不是 $-\infty$，这是正负号决定的。`,
+      String.raw`$\lim\limits_{x\to0^{+}}\dfrac1x=+\infty$，$\lim\limits_{x\to0^{-}}\dfrac1x=-\infty$；$e^{+\infty}=+\infty$，$e^{-\infty}=0$。`),
+
+    /* ================= 第二章 导数与微分 ================= */
+    bookQ('book:365', 365, '导数与微分', ['导数定义', '乘积求导'], 3, '思路缺失',
+      String.raw`设 $f(x)=\left(e^{x}-1\right)\left(e^{x}-2\right)\cdots\left(e^{x}-n\right)$，则 $f'(0)=$ ______。`,
+      String.raw`$(-1)^{n-1}(n-1)!$`,
+      [String.raw`**先观察 $x=0$ 处的特殊性**：$e^{0}=1$，所以第一个因子 $e^{0}-1=0$，而其余因子 $e^{0}-k=1-k\neq0$（$k=2,3,\dots,n$）。也就是说 $x=0$ 时整个乘积为 0，但**只有一个因子为零**。`,
+       String.raw`**策略**：如果硬把所有因子展开再求导，会有 $n$ 项、极其繁琐。利用“乘积中有一项为零”的结构，把它写成 $f(x)=\left(e^{x}-1\right)\cdot g(x)$，其中 $g(x)=\prod\limits_{k=2}^{n}\left(e^{x}-k\right)$。`,
+       String.raw`**先算 $g(0)$**：$g(0)=\prod\limits_{k=2}^{n}(1-k)=(1-2)(1-3)\cdots(1-n)$。这是 $n-1$ 个负数相乘：$-(1),-(2),\dots,-(n-1)$，即 $(-1)^{n-1}\cdot 1\cdot2\cdots(n-1)=(-1)^{n-1}(n-1)!$。`,
+       String.raw`**用乘积求导法则** $(uv)'=u'v+uv'$，取 $u=e^{x}-1,\ v=g(x)$：$f'(x)=e^{x}g(x)+\left(e^{x}-1\right)g'(x)$。`,
+       String.raw`**代 $x=0$**：第一项 $=e^{0}g(0)=1\cdot g(0)=(-1)^{n-1}(n-1)!$；第二项含因子 $\left(e^{0}-1\right)=0$，整项为 0（不需要知道 $g'(0)$ 是多少）。`,
+       String.raw`**答案**：$f'(0)=(-1)^{n-1}(n-1)!$。`,
+       String.raw`**验证 $n=3$**：$f(x)=\left(e^{x}-1\right)\left(e^{x}-2\right)\left(e^{x}-3\right)$，公式给 $(-1)^{2}\cdot2!=2$。直接算：$f'(0)=e^{0}\cdot(1-2)(1-3)=1\cdot(-1)(-2)=2$，一致。`],
+      String.raw`这题考的是“零项技巧”：只要乘积里有一项在 $x=0$ 处为 0，就把 $f$ 写成“零项 × 其余项”，求导后代值时含零项的那一项自动消失，只需算其余项在 0 处的值。别试图全部展开。`,
+      String.raw`乘积求导：$(uv)'=u'v+uv'$；$n-1$ 个负因子相乘的符号：$(-1)^{n-1}$。`),
+
+    bookQ('book:366', 366, '导数与微分', ['导数定义', '绝对值函数'], 2, '概念不清',
+      String.raw`设函数 $f(x)=x|x|$，则 $f'(0)=$ ______。`,
+      String.raw`$0$`,
+      [String.raw`**为什么必须用定义**：$|x|$ 在 $x=0$ 处不可导，而 $x|x|$ 恰好在这个“坏点”上求导，所以不能套求导公式（分段函数在分界点处一律用定义）。`,
+       String.raw`**导数定义**：$f'(x_{0})=\lim\limits_{x\to x_{0}}\dfrac{f(x)-f(x_{0})}{x-x_{0}}$。这里 $x_{0}=0$，$f(0)=0\cdot|0|=0$。`,
+       String.raw`代入：$f'(0)=\lim\limits_{x\to0}\dfrac{x|x|-0}{x-0}=\lim\limits_{x\to0}\dfrac{x|x|}{x}$。`,
+       String.raw`**约分**：$x\neq0$ 时 $\dfrac{x|x|}{x}=|x|$，所以 $f'(0)=\lim\limits_{x\to0}|x|$。`,
+       String.raw`$|x|\to0$（无论从左还是从右），故 $f'(0)=0$。`,
+       String.raw`**答案**：$0$。直观解释：$x|x|$ 的图像在原点两侧分别是 $x^{2}$ 与 $-x^{2}$，两段在原点都以水平方向相接，切线斜率为 0。`],
+      String.raw`两个误区：① 以为含 $|x|$ 就一定不可导——$x|x|$ 在 0 处是可导的（因为 $|x|$ 被 $x$ 的因子“压平”了）；② 分段求导后取极限，容易漏掉 0 这个点，必须回到定义。`,
+      String.raw`导数定义：$f'(x_{0})=\lim\limits_{x\to x_{0}}\dfrac{f(x)-f(x_{0})}{x-x_{0}}$；$x|x|=\begin{cases}x^{2},&x\geqslant0\\-x^{2},&x<0\end{cases}$。`),
+
+    bookQ('book:369', 369, '导数与微分', ['导数计算', '复合函数求导', '根式求导'], 3, '计算失误',
+      String.raw`$y=\ln\!\left(x+\sqrt{a^{2}+x^{2}}\right)$，则 $y'=$ ______。`,
+      String.raw`$\dfrac{1}{\sqrt{a^{2}+x^{2}}}$`,
+      [String.raw`**拆结构**：这是三层复合——最外层 $\ln(\cdot)$，中间是“$x+$ 根号”，最内层是根号里的 $a^{2}+x^{2}$。用链式法则由外向内逐层求。`,
+       String.raw`**第一层（对数）**：$(\ln u)'=\dfrac{u'}{u}$，其中 $u=x+\sqrt{a^{2}+x^{2}}$。所以 $y'=\dfrac{u'}{x+\sqrt{a^{2}+x^{2}}}$。`,
+       String.raw`**第二层（求 $u'$）**：$u=x+\sqrt{a^{2}+x^{2}}$，其中 $x$ 的导数是 1；根号部分用 $(\sqrt{v})'=\dfrac{v'}{2\sqrt{v}}$（来源：$\sqrt v=v^{1/2}$，$(v^{1/2})'=\frac12v^{-1/2}v'$）。`,
+       String.raw`取 $v=a^{2}+x^{2}$，则 $v'=2x$（$a$ 是常数，导数为 0）。所以 $\left(\sqrt{a^{2}+x^{2}}\right)'=\dfrac{2x}{2\sqrt{a^{2}+x^{2}}}=\dfrac{x}{\sqrt{a^{2}+x^{2}}}$。`,
+       String.raw`于是 $u'=1+\dfrac{x}{\sqrt{a^{2}+x^{2}}}$。**通分**：$=\dfrac{\sqrt{a^{2}+x^{2}}+x}{\sqrt{a^{2}+x^{2}}}$。`,
+       String.raw`**代回**：$y'=\dfrac{1}{x+\sqrt{a^{2}+x^{2}}}\cdot\dfrac{x+\sqrt{a^{2}+x^{2}}}{\sqrt{a^{2}+x^{2}}}$。`,
+       String.raw`**约分**：分子分母中的 $x+\sqrt{a^{2}+x^{2}}$ 完全相同，约掉，得 $y'=\dfrac{1}{\sqrt{a^{2}+x^{2}}}$。`],
+      String.raw`这题的美感在于“分子分母恰好约掉”，但前提是先把 $1+\frac{x}{\sqrt{a^{2}+x^{2}}}$ 通分成 $\frac{x+\sqrt{a^{2}+x^{2}}}{\sqrt{a^{2}+x^{2}}}$。不观察结构、硬算到底，很容易算错或算不完。另外 $a^{2}$ 是常数，求导为 0。`,
+      String.raw`链式法则：$(\ln u)'=\dfrac{u'}{u}$；$(\sqrt v)'=\dfrac{v'}{2\sqrt v}$；$(v^{n})'=nv^{n-1}v'$。`),
+
+    bookQ('book:372', 372, '导数与微分', ['微分', '指数函数求导', '乘积求导'], 3, '公式记错',
+      String.raw`设 $y=3^{x\sin 2x}$，则 $dy=$ ______。`,
+      String.raw`$dy=3^{x\sin 2x}\ln 3\left(\sin 2x+2x\cos 2x\right)dx$`,
+      [String.raw`**先认型**：底数 3 是常数、指数 $x\sin2x$ 是变量，这是**指数型函数** $a^{u(x)}$，不是幂函数，不能用 $(x^{n})'=nx^{n-1}$。`,
+       String.raw`**公式来源**：$a^{u}=e^{u\ln a}$，两边求导用链式法则：$\left(e^{u\ln a}\right)'=e^{u\ln a}\cdot(u\ln a)'=a^{u}\ln a\cdot u'$。这就是 $(a^{u})'=a^{u}\ln a\cdot u'$。`,
+       String.raw`**求 $u'$**：$u=x\sin2x$，是两个函数的乘积，用 $(uv)'=u'v+uv'$，取 $u_{1}=x,\ v_{1}=\sin2x$：$u'=1\cdot\sin2x+x\cdot(\sin2x)'$。`,
+       String.raw`**求 $(\sin2x)'$**：复合函数，$(\sin\theta)'=\cos\theta\cdot\theta'$，取 $\theta=2x$，$\theta'=2$，得 $(\sin2x)'=2\cos2x$。`,
+       String.raw`所以 $u'=\sin2x+x\cdot2\cos2x=\sin2x+2x\cos2x$。`,
+       String.raw`**代回指数公式**：$y'=3^{x\sin2x}\ln3\left(\sin2x+2x\cos2x\right)$。`,
+       String.raw`**求微分**：微分的定义是 $dy=y'\,dx$（$dx$ 是自变量的微分，可任意取），所以 $dy=3^{x\sin2x}\ln3\left(\sin2x+2x\cos2x\right)dx$。`],
+      String.raw`三个坑：① 漏掉 $\ln3$；② 把 $x\sin2x$ 的导数算成 $\sin2x+x\cos2x$（漏了内层 2）；③ 题目问的是 $dy$ 不是 $y'$，答案必须带 $dx$。`,
+      String.raw`$(a^{u})'=a^{u}\ln a\cdot u'$（由 $a^u=e^{u\ln a}$ 推出）；$(uv)'=u'v+uv'$；$(\sin2x)'=2\cos2x$；$dy=y'dx$。`),
+
+    /* ================= 第三章 定积分及应用 ================= */
+    bookQ('book:375', 375, '定积分及应用', ['变限积分求导', '积分对参数求导'], 3, '思路缺失',
+      String.raw`设 $f(x)$ 连续且 $F(x)=\displaystyle\int_{0}^{x}(x-t)f(t)\,dt$，则 $F''(x)=$ ______。`,
+      String.raw`$f(x)$`,
+      [String.raw`**为什么不能直接用变限积分求导公式**：公式 $\dfrac{d}{dx}\displaystyle\int_{a}^{x}\varphi(t)\,dt=\varphi(x)$ 要求**被积函数里不含 $x$**。这里被积函数 $(x-t)f(t)$ 里既有积分变量 $t$，又有上限 $x$，$x$ 混在里面，必须先把它“请出去”。`,
+       String.raw`**拆开**：把 $(x-t)f(t)$ 展开成 $xf(t)-tf(t)$，其中 $x$ 对 $t$ 来说是常数，可以提到积分号外：$F(x)=x\displaystyle\int_{0}^{x}f(t)\,dt-\int_{0}^{x}tf(t)\,dt$。`,
+       String.raw`**对第一项求导**（两个函数相乘，用乘积法则）：$\left[x\displaystyle\int_{0}^{x}f(t)dt\right]'=1\cdot\int_{0}^{x}f(t)dt+x\cdot f(x)$。`,
+       String.raw`**对第二项求导**（直接套变限公式，被积函数 $tf(t)$ 不含 $x$）：$\left[\displaystyle\int_{0}^{x}tf(t)dt\right]'=xf(x)$。`,
+       String.raw`**合并**：$F'(x)=\displaystyle\int_{0}^{x}f(t)\,dt+xf(x)-xf(x)=\int_{0}^{x}f(t)\,dt$。两项 $xf(x)$ 恰好抵消——这就是这道题的设计。`,
+       String.raw`**再求一次导**：$\displaystyle\int_{0}^{x}f(t)dt$ 的被积函数不含 $x$，可直接套变限公式，得 $F''(x)=f(x)$。`],
+      String.raw`关键一步是“把 $x$ 提到积分号外”，拆成 $x\int f-\int tf$。很多人直接对被积函数求导，得到 $(x-x)f(x)=0$，是错的。另外 $F'$ 求出来后要记得还有第二问：再求一次导。`,
+      String.raw`变限积分求导：$\dfrac{d}{dx}\displaystyle\int_{a}^{x}\varphi(t)dt=\varphi(x)$（被积函数不含 $x$ 时）；乘积求导 $(uv)'=u'v+uv'$。`),
+
+    bookQ('book:376', 376, '定积分及应用', ['变限积分求导', '积分换元'], 3, '思路缺失',
+      String.raw`设 $f(x)$ 连续且 $F(x)=\displaystyle\int_{0}^{x}f(x-t)\,dt$，则 $F'(x)=$ ______。`,
+      String.raw`$f(x)$`,
+      [String.raw`**问题在哪**：积分变量是 $t$，但被积函数里出现的是 $x-t$，上限又是 $x$。$x$ 同时出现在上限和被积函数里，不能直接套变限积分求导公式。`,
+       String.raw`**换元，把 $x$ 从被积函数里赶出去**：令 $u=x-t$，则 $t=x-u$，$dt=-du$（$x$ 当常数）。`,
+       String.raw`**换上下限**（这一步最容易漏）：$t=0$ 时 $u=x$；$t=x$ 时 $u=0$。所以积分从 $\int_{t=0}^{t=x}$ 变成 $\int_{u=x}^{u=0}$。`,
+       String.raw`代入：$F(x)=\displaystyle\int_{x}^{0}f(u)\cdot(-du)$。负号与上下限互换抵消：$\displaystyle\int_{x}^{0}(-)\,du=\int_{0}^{x}du$，所以 $F(x)=\displaystyle\int_{0}^{x}f(u)\,du$。`,
+       String.raw`**现在可以套公式了**：被积函数 $f(u)$ 不含 $x$，上限是 $x$，由变限积分求导公式，$F'(x)=f(x)$。`,
+       String.raw`**答案**：$f(x)$。注意积分变量用什么字母都行（$u$ 或 $t$ 不影响结果），最终答案里不出现 $t$。`],
+      String.raw`两个坑：① 忘记换上下限（直接写成 $\int_0^x f(u)du$ 而漏掉负号）；② 换元后仍用 $t$ 当积分变量，导致和原来的 $t$ 混淆。这类“$f(x-t)$”型是标准套路：一律令 $u=x-t$。`,
+      String.raw`换元法：$u=x-t\Rightarrow dt=-du$，上下限随之互换；变限积分求导：$\dfrac{d}{dx}\displaystyle\int_{0}^{x}f(u)du=f(x)$。`),
+
+    /* ================= 第四章 不定积分 ================= */
+    bookQ('book:390', 390, '不定积分', ['不定积分', '多项式除法', '幂函数积分'], 2, '思路缺失',
+      String.raw`$\displaystyle\int\frac{(x-1)^{3}}{2x^{2}}\,dx=$ ______。`,
+      String.raw`$\dfrac{x^{2}}{4}-\dfrac{3}{2}x+\dfrac{3}{2}\ln|x|+\dfrac{1}{2x}+C$`,
+      [String.raw`**先看结构**：分子是 3 次、分母是 2 次，属于“假分式”（分子次数 ≥ 分母次数）。假分式的标准处理是**先除，化成多项式 + 真分式**，否则没有现成公式可用。`,
+       String.raw`**展开分子**：用 $(a-b)^{3}=a^{3}-3a^{2}b+3ab^{2}-b^{3}$，取 $a=x,\ b=1$，得 $(x-1)^{3}=x^{3}-3x^{2}+3x-1$。`,
+       String.raw`**逐项除以 $2x^{2}$**（把分母拆到每一项上）：$\dfrac{x^{3}}{2x^{2}}-\dfrac{3x^{2}}{2x^{2}}+\dfrac{3x}{2x^{2}}-\dfrac{1}{2x^{2}}$。`,
+       String.raw`**逐项约分**：第一项 $\dfrac{x}{2}$；第二项 $-\dfrac{3}{2}$（常数）；第三项 $\dfrac{3}{2x}$（注意是 $\frac{3}{2}\cdot\frac1x$，不是 $\frac{3}{x}$）；第四项 $-\dfrac{1}{2x^{2}}$。`,
+       String.raw`**逐项积分**，用幂函数公式 $\displaystyle\int x^{n}dx=\dfrac{x^{n+1}}{n+1}+C\ (n\neq-1)$ 和 $\displaystyle\int\dfrac{dx}{x}=\ln|x|+C$：`,
+       String.raw`$\displaystyle\int\dfrac{x}{2}dx=\dfrac{x^{2}}{4}$；$\displaystyle\int\left(-\dfrac32\right)dx=-\dfrac{3x}{2}$；$\displaystyle\int\dfrac{3}{2x}dx=\dfrac32\ln|x|$；$\displaystyle\int\left(-\dfrac{1}{2x^{2}}\right)dx=\displaystyle\int\left(-\dfrac12x^{-2}\right)dx=-\dfrac12\cdot\dfrac{x^{-1}}{-1}=\dfrac{1}{2x}$。`,
+       String.raw`**合并**：$\dfrac{x^{2}}{4}-\dfrac{3}{2}x+\dfrac{3}{2}\ln|x|+\dfrac{1}{2x}+C$。`],
+      String.raw`这题最大的坑是系数：$\dfrac{3x}{2x^{2}}=\dfrac{3}{2x}$，积分后是 $\dfrac32\ln|x|$ 而不是 $3\ln|x|$。另外最后一项 $-\frac{1}{2x^{2}}$ 积分是 $+\frac{1}{2x}$（两个负号抵消）。别忘 $+C$。`,
+      String.raw`$\displaystyle\int x^{n}dx=\dfrac{x^{n+1}}{n+1}+C\ (n\neq-1)$；$\displaystyle\int\dfrac{dx}{x}=\ln|x|+C$；立方展开 $(a-b)^{3}=a^{3}-3a^{2}b+3ab^{2}-b^{3}$。`),
+
+    bookQ('book:396', 396, '不定积分', ['不定积分', '换元积分', 'arctan 积分'], 2, '思路缺失',
+      String.raw`$\displaystyle\int\frac{1}{\sqrt{x}\,(1+x)}\,dx=$ ______。`,
+      String.raw`$2\arctan\sqrt{x}+C$`,
+      [String.raw`**为什么想到换元**：被积函数里同时出现 $\sqrt{x}$ 和 $x$，它们不是同次幂，直接积没有公式。观察到 $\left(\sqrt x\right)'=\dfrac{1}{2\sqrt x}$，而分母正好有 $\sqrt{x}$，这是“凑微分”的信号。`,
+       String.raw`**换元**：令 $t=\sqrt{x}$（要求 $x>0$），两边平方得 $x=t^{2}$。`,
+       String.raw`**求 $dx$**：对 $x=t^{2}$ 两边微分，$dx=2t\,dt$。`,
+       String.raw`**代换**：原式 $=\displaystyle\int\dfrac{1}{t\left(1+t^{2}\right)}\cdot 2t\,dt$。`,
+       String.raw`**约分**：分子分母的 $t$ 约掉（$t\neq0$），得 $=2\displaystyle\int\dfrac{dt}{1+t^{2}}$。`,
+       String.raw`**用基本积分公式**：$\displaystyle\int\dfrac{dt}{1+t^{2}}=\arctan t+C$。这个公式的来源是 $(\arctan t)'=\dfrac{1}{1+t^{2}}$，正好是导数公式反过来用。`,
+       String.raw`所以原式 $=2\arctan t+C=2\arctan\sqrt{x}+C$（回代 $t=\sqrt x$）。`],
+      String.raw`换元后一定要把 $dx$ 也换掉（$dx=2t\,dt$），只换被积函数不换 $dx$ 是初学者最常见的错误。另外结果要回代成 $x$，不能留着 $t$。`,
+      String.raw`换元 $t=\sqrt x\Rightarrow x=t^{2},\ dx=2t\,dt$；$\displaystyle\int\dfrac{dt}{1+t^{2}}=\arctan t+C$（由 $(\arctan t)'=\dfrac{1}{1+t^{2}}$ 反推）。`),
+
+    bookQ('book:398', 398, '不定积分', ['不定积分', '换元积分', '部分分式', '对数化简'], 3, '思路缺失',
+      String.raw`$\displaystyle\int\frac{1}{\sqrt{1+e^{x}}}\,dx=$ ______。`,
+      String.raw`$x-2\ln\!\left(1+\sqrt{1+e^{x}}\right)+C$`,
+      [String.raw`**思路**：被积函数里根号套着 $e^{x}$，直接积没有公式。看到“整个根号”出现在分母，最自然的想法是把**根号整体换成新变量** $u$，这样根号就消失了。`,
+       String.raw`**换元**：令 $u=\sqrt{1+e^{x}}$（$u>1$）。两边平方：$u^{2}=1+e^{x}$。`,
+       String.raw`**求 $dx$（这是本题最关键的一步）**：对 $u^{2}=1+e^{x}$ 两边微分，左边 $2u\,du$，右边 $e^{x}dx$（1 是常数，微分为 0）。所以 $2u\,du=e^{x}dx$。`,
+       String.raw`**把 $e^{x}$ 也换成 $u$**：由 $u^{2}=1+e^{x}$ 得 $e^{x}=u^{2}-1$。代入上式：$2u\,du=\left(u^{2}-1\right)dx$，于是 $dx=\dfrac{2u\,du}{u^{2}-1}$。`,
+       String.raw`**代入原积分**：原式 $=\displaystyle\int\dfrac{1}{u}\cdot\dfrac{2u\,du}{u^{2}-1}=\int\dfrac{2\,du}{u^{2}-1}$（$u$ 约掉）。`,
+       String.raw`**关键：$\displaystyle\int\dfrac{du}{u^{2}-1}$ 这个公式怎么来的**。不能直接写答案，要用**部分分式**拆开。因为 $u^{2}-1=(u-1)(u+1)$，设 $\dfrac{1}{(u-1)(u+1)}=\dfrac{A}{u-1}+\dfrac{B}{u+1}$。`,
+       String.raw`通分比较分子：$A(u+1)+B(u-1)=1$。令 $u=1$ 得 $2A=1$，$A=\dfrac12$；令 $u=-1$ 得 $-2B=1$，$B=-\dfrac12$。所以 $\dfrac{1}{u^{2}-1}=\dfrac12\left(\dfrac{1}{u-1}-\dfrac{1}{u+1}\right)$。`,
+       String.raw`逐项积分：$\displaystyle\int\dfrac{du}{u^{2}-1}=\dfrac12\left(\ln|u-1|-\ln|u+1|\right)+C=\dfrac12\ln\left|\dfrac{u-1}{u+1}\right|+C$（用了 $\ln A-\ln B=\ln\frac AB$）。`,
+       String.raw`所以原式 $=2\cdot\dfrac12\ln\left|\dfrac{u-1}{u+1}\right|+C=\ln\left|\dfrac{u-1}{u+1}\right|+C$。`,
+       String.raw`**回代并化简**：$u=\sqrt{1+e^{x}}$，得 $\ln\dfrac{\sqrt{1+e^{x}}-1}{\sqrt{1+e^{x}}+1}+C$。这个形式虽然对，但答案书一般写成更简洁的样子，做法是**分子分母同乘 $\sqrt{1+e^{x}}+1$**：分子变成 $\left(\sqrt{1+e^{x}}\right)^{2}-1=e^{x}$，分母变成 $\left(\sqrt{1+e^{x}}+1\right)^{2}$。`,
+       String.raw`于是原式 $=\ln\dfrac{e^{x}}{\left(\sqrt{1+e^{x}}+1\right)^{2}}+C=\ln e^{x}-2\ln\left(\sqrt{1+e^{x}}+1\right)+C$（用 $\ln\frac{A}{B^{2}}=\ln A-2\ln B$）。`,
+       String.raw`$\ln e^{x}=x$，所以**最终答案**：$x-2\ln\left(1+\sqrt{1+e^{x}}\right)+C$。`],
+      String.raw`这题的难点不在换元，而在两处“课本默认你会”的地方：① $\displaystyle\int\dfrac{du}{u^{2}-1}$ 必须用部分分式拆成 $\frac12\left(\frac{1}{u-1}-\frac{1}{u+1}\right)$ 才能积出来；② 回代后要分子分母同乘 $\sqrt{1+e^{x}}+1$ 才能化成答案书的形式。少一步就会得到“看着不一样”的答案。`,
+      String.raw`换元：$u=\sqrt{1+e^{x}}\Rightarrow e^{x}=u^{2}-1,\ dx=\dfrac{2u\,du}{u^{2}-1}$；部分分式：$\dfrac{1}{u^{2}-1}=\dfrac12\left(\dfrac{1}{u-1}-\dfrac{1}{u+1}\right)$；$\displaystyle\int\dfrac{du}{u^{2}-1}=\dfrac12\ln\left|\dfrac{u-1}{u+1}\right|+C$。`),
+
+    bookQ('book:399', 399, '不定积分', ['不定积分', '三角换元', '根式积分'], 3, '计算失误',
+      String.raw`$\displaystyle\int\frac{1}{x^{2}\sqrt{x^{2}-1}}\,dx=$ ______。`,
+      String.raw`$\dfrac{\sqrt{x^{2}-1}}{x}+C$`,
+      [String.raw`**认型**：被积函数含 $\sqrt{x^{2}-1}$，这是 $\sqrt{x^{2}-a^{2}}$ 型（$a=1$），标准做法是**三角换元** $x=a\sec\theta$，因为 $\sec^{2}\theta-1=\tan^{2}\theta$ 能把根号开出来。`,
+       String.raw`**换元**：设 $x=\sec\theta$（取 $x>1$，则 $\theta\in\left(0,\frac\pi2\right)$）。`,
+       String.raw`**开根号**：$x^{2}-1=\sec^{2}\theta-1=\tan^{2}\theta$（由 $\sec^{2}\theta=1+\tan^{2}\theta$），所以 $\sqrt{x^{2}-1}=\tan\theta$（$\theta$ 在第一象限，$\tan\theta>0$，不用加绝对值）。`,
+       String.raw`**求 $dx$**：$(\sec\theta)'=\sec\theta\tan\theta$，所以 $dx=\sec\theta\tan\theta\,d\theta$。`,
+       String.raw`**代入**：原式 $=\displaystyle\int\dfrac{\sec\theta\tan\theta}{\sec^{2}\theta\cdot\tan\theta}\,d\theta$。`,
+       String.raw`**约分**：$\tan\theta$ 约掉；$\dfrac{\sec\theta}{\sec^{2}\theta}=\dfrac{1}{\sec\theta}=\cos\theta$。所以原式 $=\displaystyle\int\cos\theta\,d\theta=\sin\theta+C$。`,
+       String.raw`**回代**：由 $x=\sec\theta=\dfrac{1}{\cos\theta}$ 得 $\cos\theta=\dfrac1x$，再用 $\sin^{2}\theta=1-\cos^{2}\theta=1-\dfrac{1}{x^{2}}=\dfrac{x^{2}-1}{x^{2}}$，得 $\sin\theta=\dfrac{\sqrt{x^{2}-1}}{x}$。`,
+       String.raw`**答案**：$\dfrac{\sqrt{x^{2}-1}}{x}+C$。`,
+       String.raw`**验算**：对 $\dfrac{\sqrt{x^{2}-1}}{x}$ 求导（用商的求导法则）得 $\dfrac{\frac{x}{\sqrt{x^{2}-1}}\cdot x-\sqrt{x^{2}-1}\cdot1}{x^{2}}=\dfrac{x^{2}-\left(x^{2}-1\right)}{x^{2}\sqrt{x^{2}-1}}=\dfrac{1}{x^{2}\sqrt{x^{2}-1}}$，与原被积函数一致。`],
+      String.raw`本子上写的 $-\dfrac1x+C$ 是错的：对 $-\dfrac1x$ 求导只得 $\dfrac{1}{x^{2}}$，少了 $\sqrt{x^{2}-1}$ 这个因子，说明根号在换元时被漏掉了。三角换元后**必须**把 $\sqrt{x^{2}-1}$ 也换成 $\tan\theta$，不能只换 $x$。`,
+      String.raw`$\sec^{2}\theta-1=\tan^{2}\theta$；$(\sec\theta)'=\sec\theta\tan\theta$；回代用 $\cos\theta=\dfrac1x,\ \sin\theta=\dfrac{\sqrt{x^{2}-1}}{x}$。`),
+
+    bookQ('book:400', 400, '不定积分', ['不定积分', '换元积分', '分部积分'], 3, '计算失误',
+      String.raw`$\displaystyle\int\arctan\sqrt{x}\,dx=$ ______。`,
+      String.raw`$(x+1)\arctan\sqrt{x}-\sqrt{x}+C$`,
+      [String.raw`**思路**：被积函数是 $\arctan\sqrt x$，直接分部积分（把 $\arctan\sqrt x$ 当 $u$、$dx$ 当 $dv$）会得到一个很丑的 $\dfrac{1}{1+x}\cdot\dfrac{1}{2\sqrt x}$，不好处理。**先把根号换掉**，令 $t=\sqrt x$，式子会变得干净。`,
+       String.raw`**换元**：令 $t=\sqrt{x}$，则 $x=t^{2}$，$dx=2t\,dt$。原式 $=\displaystyle\int\arctan t\cdot 2t\,dt=2\int t\arctan t\,dt$。`,
+       String.raw`**分部积分**：公式 $\displaystyle\int u\,dv=uv-\int v\,du$。取 $u=\arctan t$，$dv=t\,dt$，则 $v=\dfrac{t^{2}}{2}$，$du=\dfrac{dt}{1+t^{2}}$。`,
+       String.raw`代入：$\displaystyle\int t\arctan t\,dt=\dfrac{t^{2}}{2}\arctan t-\int\dfrac{t^{2}}{2}\cdot\dfrac{1}{1+t^{2}}dt$。`,
+       String.raw`**处理剩下的积分** $\displaystyle\int\dfrac{t^{2}}{1+t^{2}}dt$：分子分母同次，用**凑项**（加 1 减 1）：$\dfrac{t^{2}}{1+t^{2}}=\dfrac{\left(1+t^{2}\right)-1}{1+t^{2}}=1-\dfrac{1}{1+t^{2}}$。`,
+       String.raw`逐项积分：$\displaystyle\int\left(1-\dfrac{1}{1+t^{2}}\right)dt=t-\arctan t$（用了 $\int\dfrac{dt}{1+t^{2}}=\arctan t$）。`,
+       String.raw`**合并**：$\displaystyle\int t\arctan t\,dt=\dfrac{t^{2}}{2}\arctan t-\dfrac12\left(t-\arctan t\right)=\dfrac{t^{2}+1}{2}\arctan t-\dfrac{t}{2}$。`,
+       String.raw`**乘回系数 2**：原式 $=2\cdot\left[\dfrac{t^{2}+1}{2}\arctan t-\dfrac{t}{2}\right]=\left(t^{2}+1\right)\arctan t-t+C$。`,
+       String.raw`**回代 $t=\sqrt x$**：$t^{2}=x$，得 $=(x+1)\arctan\sqrt{x}-\sqrt{x}+C$。`],
+      String.raw`本子上写的 $x\arctan\sqrt x-x+\ln|x+1|+C$ 求导回不去原式。正确顺序是：**先 $t=\sqrt x$ 换元**（去掉根号）→ **再分部积分** → 中途遇到 $\frac{t^{2}}{1+t^{2}}$ 要用“加 1 减 1”凑成 $1-\frac{1}{1+t^{2}}$。漏掉最后那个 $+1$（即 $t^{2}+1$ 而不是 $t^{2}$）也是常见错误。`,
+      String.raw`换元 $t=\sqrt x\Rightarrow dx=2t\,dt$；分部积分 $\displaystyle\int u\,dv=uv-\int v\,du$；凑项 $\dfrac{t^{2}}{1+t^{2}}=1-\dfrac{1}{1+t^{2}}$。`),
+
+    bookQ('book:401', 401, '不定积分', ['不定积分', '分部积分', '有理函数积分'], 3, '思路缺失',
+      String.raw`$\displaystyle\int\frac{\ln\left(1+x^{2}\right)}{x^{2}}\,dx=$ ______。`,
+      String.raw`$-\dfrac{\ln\left(1+x^{2}\right)}{x}+2\arctan x+C$`,
+      [String.raw`**为什么用分部积分**：被积函数是“对数 × 幂函数”的组合。对数函数没有简单的原函数，但它的**导数很简单**（$\left[\ln(1+x^{2})\right]'=\dfrac{2x}{1+x^{2}}$）；而 $x^{-2}$ 很容易积出来。这正是分部积分“把难求导的当 $u$、好积的当 $dv$”的典型场景。`,
+       String.raw`**选 $u$ 和 $dv$**：取 $u=\ln\left(1+x^{2}\right)$，$dv=\dfrac{dx}{x^{2}}=x^{-2}dx$。`,
+       String.raw`**分别求 $du$ 和 $v$**：$du=\dfrac{2x}{1+x^{2}}dx$（复合函数：$\left[\ln(1+x^{2})\right]'=\dfrac{1}{1+x^{2}}\cdot2x$）；$v=\displaystyle\int x^{-2}dx=\dfrac{x^{-1}}{-1}=-\dfrac1x$。`,
+       String.raw`**套分部积分公式** $\displaystyle\int u\,dv=uv-\int v\,du$：原式 $=-\dfrac{\ln\left(1+x^{2}\right)}{x}-\displaystyle\int\left(-\dfrac1x\right)\cdot\dfrac{2x}{1+x^{2}}dx$。`,
+       String.raw`**化简后面那个积分**：两个负号相乘变正号，且 $\dfrac1x\cdot2x=2$（$x$ 约掉），所以 $=\dfrac{\ln\left(1+x^{2}\right)}{x}$ 前面是负号，后面是 $+2\displaystyle\int\dfrac{dx}{1+x^{2}}$。`,
+       String.raw`**用基本公式**：$\displaystyle\int\dfrac{dx}{1+x^{2}}=\arctan x+C$（来源：$(\arctan x)'=\dfrac{1}{1+x^{2}}$）。`,
+       String.raw`**答案**：$-\dfrac{\ln\left(1+x^{2}\right)}{x}+2\arctan x+C$。`],
+      String.raw`两个易错点：① $v=\int x^{-2}dx=-\dfrac1x$ 的负号（幂函数公式 $\int x^{n}=\frac{x^{n+1}}{n+1}$，$n=-2$ 时 $n+1=-1$）；② 分部后 $\int v\,du$ 里的负号要和 $v$ 的负号相乘，容易多一个或少一个负号。`,
+      String.raw`分部积分：$\displaystyle\int u\,dv=uv-\int v\,du$；$\displaystyle\int x^{-2}dx=-\dfrac1x$；$\left[\ln(1+x^{2})\right]'=\dfrac{2x}{1+x^{2}}$；$\displaystyle\int\dfrac{dx}{1+x^{2}}=\arctan x+C$。`),
+
+    bookQ('book:402', 402, '不定积分', ['不定积分', '部分分式', '因式分解'], 2, '计算失误',
+      String.raw`$\displaystyle\int\frac{1}{x^{2}+4x-5}\,dx=$ ______。`,
+      String.raw`$\dfrac{1}{6}\ln\left|\dfrac{x-1}{x+5}\right|+C$`,
+      [String.raw`**认型**：分母是二次三项式、分子是常数，属于**有理函数积分**。标准做法是先把分母因式分解，再拆成部分分式。`,
+       String.raw`**因式分解**：$x^{2}+4x-5$，找两数积为 $-5$、和为 $4$，即 $5$ 与 $-1$。所以 $x^{2}+4x-5=(x-1)(x+5)$。`,
+       String.raw`**设部分分式**：$\dfrac{1}{(x-1)(x+5)}=\dfrac{A}{x-1}+\dfrac{B}{x+5}$，$A,B$ 待定。`,
+       String.raw`**通分求 $A,B$**：右边通分得 $\dfrac{A(x+5)+B(x-1)}{(x-1)(x+5)}$，比较分子：$A(x+5)+B(x-1)=1$。`,
+       String.raw`**代特殊值（比解方程组快）**：令 $x=1$，得 $A\cdot6+B\cdot0=1$，所以 $A=\dfrac16$；令 $x=-5$，得 $A\cdot0+B\cdot(-6)=1$，所以 $B=-\dfrac16$。`,
+       String.raw`所以 $\dfrac{1}{x^{2}+4x-5}=\dfrac16\cdot\dfrac{1}{x-1}-\dfrac16\cdot\dfrac{1}{x+5}$。`,
+       String.raw`**逐项积分**：$\displaystyle\int\dfrac{dx}{x-1}=\ln|x-1|$，$\displaystyle\int\dfrac{dx}{x+5}=\ln|x+5|$（都是 $\int\frac{du}{u}=\ln|u|$ 型）。`,
+       String.raw`合并：$\dfrac16\left(\ln|x-1|-\ln|x+5|\right)+C=\dfrac16\ln\left|\dfrac{x-1}{x+5}\right|+C$（用 $\ln A-\ln B=\ln\frac AB$）。`],
+      String.raw`系数最容易错：$A=\dfrac{1}{(x-1)\text{的系数差}}$，这里 $(x+5)-(x-1)=6$，所以是 $\dfrac16$ 而不是 $\dfrac14$。绝对值符号也别丢，$\ln|x-1|$ 中 $x<1$ 时也要有意义。`,
+      String.raw`部分分式：$\dfrac{1}{(x-1)(x+5)}=\dfrac16\left(\dfrac{1}{x-1}-\dfrac{1}{x+5}\right)$；$\displaystyle\int\dfrac{du}{u}=\ln|u|+C$；$\ln A-\ln B=\ln\dfrac AB$。`),
+
+    /* ================= 手写补充题 ================= */
+    bookQ('hand:1', null, '函数、极限与连续', ['极限计算', '洛必达法则', '通分'], 3, '思路缺失',
+      String.raw`$\displaystyle\lim_{x\to 1}\left(\dfrac{1}{x-1}-\dfrac{1}{\ln x}\right)=$ ______。`,
+      String.raw`$-\dfrac{1}{2}$`,
+      [String.raw`**判型**：$x\to1$ 时 $\dfrac{1}{x-1}\to\infty$，$\ln1=0$ 故 $\dfrac{1}{\ln x}\to\infty$，是 $\infty-\infty$ 型。处理办法：通分变成 $\dfrac00$。`,
+       String.raw`**通分**：原式 $=\lim\limits_{x\to1}\dfrac{\ln x-(x-1)}{(x-1)\ln x}$。代 $x=1$ 验证：分子 $0-0=0$，分母 $0\cdot0=0$，确为 $\dfrac00$。`,
+       String.raw`**第一次洛必达**：分子 $\left(\ln x-x+1\right)'=\dfrac1x-1$；分母 $\left[(x-1)\ln x\right]'=\ln x+(x-1)\cdot\dfrac1x=\ln x+1-\dfrac1x$。代 $x=1$ 仍为 $\dfrac00$。`,
+       String.raw`**第二次洛必达**：分子 $\left(\dfrac1x-1\right)'=-\dfrac{1}{x^{2}}$；分母 $\left(\ln x+1-\dfrac1x\right)'=\dfrac1x+\dfrac{1}{x^{2}}$。`,
+       String.raw`代 $x=1$：$\dfrac{-1}{1+1}=-\dfrac12$。**答案** $-\dfrac12$。`],
+      String.raw`本子上写的 0 是错的。原因：误以为 $\ln x\sim x-1$ 所以两项相减为 0——但“等价”只说明比值趋于 1，不代表差为 0，差是一个比 $x-1$ 更高阶的小量，必须展开到二阶或做两次洛必达。`,
+      String.raw`洛必达法则（$\dfrac00$ 型）；乘积求导 $(uv)'=u'v+uv'$。`),
+
+    bookQ('hand:2', null, '导数与微分', ['分段函数求导', '导数定义', '振荡'], 3, '概念不清',
+      String.raw`设 $f(x)=\begin{cases}x\cos\dfrac{1}{x}, & x\neq 0,\\[4pt] 0, & x=0,\end{cases}$ 则 $f'(x)=$ ______。`,
+      String.raw`$x\neq0$ 时 $f'(x)=\cos\dfrac1x+\dfrac1x\sin\dfrac1x$；$x=0$ 处不可导`,
+      [String.raw`**分段函数求导的规矩**：分界点以外用求导公式，分界点处**必须用导数定义**。所以这题要分两块做。`,
+       String.raw`**先做 $x\neq0$**：$f(x)=x\cos\dfrac1x$ 是乘积，用 $(uv)'=u'v+uv'$，取 $u=x,\ v=\cos\dfrac1x$。`,
+       String.raw`$u'=1$；$v'=\left(\cos\dfrac1x\right)'=-\sin\dfrac1x\cdot\left(\dfrac1x\right)'=-\sin\dfrac1x\cdot\left(-\dfrac{1}{x^{2}}\right)=\dfrac{1}{x^{2}}\sin\dfrac1x$（用了 $(\cos\theta)'=-\sin\theta\cdot\theta'$ 和 $\left(x^{-1}\right)'=-x^{-2}$）。`,
+       String.raw`所以 $f'(x)=1\cdot\cos\dfrac1x+x\cdot\dfrac{1}{x^{2}}\sin\dfrac1x=\cos\dfrac1x+\dfrac1x\sin\dfrac1x$。`,
+       String.raw`**再做 $x=0$**：用定义 $f'(0)=\lim\limits_{x\to0}\dfrac{f(x)-f(0)}{x-0}=\lim\limits_{x\to0}\dfrac{x\cos\frac1x-0}{x}$。`,
+       String.raw`约分（$x\neq0$）：$=\lim\limits_{x\to0}\cos\dfrac1x$。`,
+       String.raw`**这个极限不存在**：当 $x\to0$ 时 $\dfrac1x\to\infty$，$\cos$ 在 $-1$ 与 $1$ 之间无限次振荡，不趋于任何值（取 $x_n=\frac{1}{2n\pi}$ 得极限 1，取 $x_n=\frac{1}{(2n+1)\pi}$ 得极限 $-1$，两条子列极限不同）。`,
+       String.raw`**结论**：$f$ 在 $x=0$ 处**不可导**，即 $f'(0)$ 不存在。`],
+      String.raw`很多人凭“$x\cos\frac1x\to0$ 所以可导”直接答 $f'(0)=0$，这是把**连续性**当成了**可导性**。$x\cos\frac1x$ 在 0 处连续但不可导。对比：若换成 $x^{2}\cos\frac1x$，则 $f'(0)=\lim x\cos\frac1x=0$，就可导了——差一个 $x$ 的幂次，结论完全不同。`,
+      String.raw`导数定义：$f'(x_0)=\lim\limits_{x\to x_0}\dfrac{f(x)-f(x_0)}{x-x_0}$；$(\cos\theta)'=-\sin\theta\cdot\theta'$；$\left(\dfrac1x\right)'=-\dfrac{1}{x^{2}}$。`),
+
+    bookQ('hand:3', null, '导数与微分', ['高阶导数', '负幂求导'], 3, '思路缺失',
+      String.raw`设 $y=\dfrac{1}{3x+4}$，则 $y^{(n)}=$ ______。`,
+      String.raw`$y^{(n)}=\dfrac{(-1)^{n}\,3^{n}\,n!}{(3x+4)^{n+1}}$`,
+      [String.raw`**思路**：求 $n$ 阶导数不能真的求 $n$ 次，而是**先算前几阶、找出规律，再用归纳法写出通式**。第一步是把分式写成负幂，方便套幂函数公式。`,
+       String.raw`改写：$y=(3x+4)^{-1}$。用幂函数链式法则 $\left(v^{n}\right)'=nv^{n-1}v'$，其中 $v=3x+4,\ v'=3$。`,
+       String.raw`**一阶**：$y'=-1\cdot(3x+4)^{-2}\cdot3=-3(3x+4)^{-2}$。`,
+       String.raw`**二阶**：$y''=-3\cdot(-2)(3x+4)^{-3}\cdot3=(-1)^{2}\cdot3^{2}\cdot2\cdot(3x+4)^{-3}$。`,
+       String.raw`**三阶**：$y'''=(-1)^{2}3^{2}\cdot2\cdot(-3)(3x+4)^{-4}\cdot3=(-1)^{3}\cdot3^{3}\cdot3!\cdot(3x+4)^{-4}$。`,
+       String.raw`**归纳规律**：每求一次导，① 指数减 1；② 前面乘一个 $(-1)$；③ 乘一个 3（内层导数）；④ 乘一个逐渐增大的整数（$-1,-2,-3,\dots$ 即阶乘）。所以 $y^{(n)}=(-1)^{n}\cdot3^{n}\cdot n!\cdot(3x+4)^{-(n+1)}$。`,
+       String.raw`**写成标准形式**：$y^{(n)}=\dfrac{(-1)^{n}3^{n}n!}{(3x+4)^{n+1}}$。`,
+       String.raw`**验算 $n=1$**：$\dfrac{(-1)^{1}\cdot3^{1}\cdot1!}{(3x+4)^{2}}=-\dfrac{3}{(3x+4)^{2}}$，与直接求导一致。`],
+      String.raw`三个坑：① 漏掉每次内层求导产生的 3（$n$ 阶就有 $3^{n}$）；② 把 $n!$ 写成 $n$；③ 符号 $(-1)^{n}$ 写反。记住通用公式 $\left(\dfrac{1}{ax+b}\right)^{(n)}=\dfrac{(-1)^{n}a^{n}n!}{(ax+b)^{n+1}}$，$a=1$ 时就是 $\dfrac{(-1)^{n}n!}{(x+b)^{n+1}}$。`,
+      String.raw`$\left(v^{n}\right)'=nv^{n-1}v'$；$\left(\dfrac{1}{ax+b}\right)^{(n)}=\dfrac{(-1)^{n}a^{n}n!}{(ax+b)^{n+1}}$；归纳法：算前 3 阶找规律。`),
+
+    /* ================= 示例题（演示格式，可删） ================= */
+    {
+      id: 'demo-1', demo: true, bookNo: null,
+      chapter: '函数、极限与连续',
+      topics: ['极限计算', '等价无穷小'], difficulty: 2, errorType: '概念不清',
+      stem: String.raw`求极限 $\displaystyle\lim_{x\to 0}\frac{\sin 3x}{\tan 5x}$。`,
+      myMistake: '直接把 $x=0$ 代进去，得到 $\frac{0}{0}$ 就卡住了。',
+      answer: String.raw`$\dfrac{3}{5}$`,
+      solution: [
+        String.raw`**判型**：$x\to0$ 时分子 $\sin0=0$、分母 $\tan0=0$，是 $\dfrac00$ 型。`,
+        String.raw`**换等价无穷小**：$\sin u\sim u$、$\tan u\sim u$（$u\to0$），来源是各自的泰勒展开 $\sin u=u-\frac{u^{3}}{6}+\cdots$、$\tan u=u+\frac{u^{3}}{3}+\cdots$，一次项主导。`,
+        String.raw`取 $u=3x$ 得 $\sin3x\sim3x$；取 $u=5x$ 得 $\tan5x\sim5x$。注意这里 $\sin3x$、$\tan5x$ 都是**乘积因子**（整体相除），可以直接替换。`,
+        String.raw`原式 $=\lim\limits_{x\to0}\dfrac{3x}{5x}=\dfrac{3}{5}$。`
+      ],
+      pitfall: '等价无穷小只能在乘、除的因子中替换；加减法中替换会丢项。',
+      formula: String.raw`$\sin u\sim u$，$\tan u\sim u\ (u\to0)$；$\lim\limits_{x\to0}\dfrac{\sin x}{x}=1$。`
+    },
+    {
+      id: 'demo-2', demo: true, bookNo: null,
+      chapter: '函数、极限与连续',
+      topics: ['连续性', '分段函数'], difficulty: 2, errorType: '概念不清',
+      stem: String.raw`设 $f(x)=\begin{cases}\dfrac{x^{2}-1}{x-1}, & x\neq 1,\\[6pt] 2, & x=1,\end{cases}$ 判断 $f(x)$ 在 $x=1$ 处是否连续。`,
+      myMistake: '看到分段函数就以为一定不连续。',
+      answer: '连续',
+      solution: [
+        String.raw`**连续的定义**：$f$ 在 $x_{0}$ 连续 $\iff\lim\limits_{x\to x_{0}}f(x)=f(x_{0})$（三要素：极限存在、函数值存在、两者相等）。`,
+        String.raw`**先算极限**：$x\neq1$ 时 $\dfrac{x^{2}-1}{x-1}=\dfrac{(x-1)(x+1)}{x-1}=x+1$（平方差公式），所以 $\lim\limits_{x\to1}f(x)=\lim\limits_{x\to1}(x+1)=2$。`,
+        String.raw`**再读函数值**：题给 $f(1)=2$。`,
+        String.raw`**比较**：$\lim\limits_{x\to1}f(x)=2=f(1)$，两者相等，所以 $f$ 在 $x=1$ 处连续。`
+      ],
+      pitfall: '判断连续看“极限值 = 函数值”，分段点处必须单独算极限，不能凭“分段”就下结论。',
+      formula: String.raw`连续定义：$\lim\limits_{x\to x_0}f(x)=f(x_0)$；平方差：$x^{2}-1=(x-1)(x+1)$。`
+    },
+    {
+      id: 'demo-3', demo: true, bookNo: null,
+      chapter: '导数与微分',
+      topics: ['导数计算', '幂指函数'], difficulty: 3, errorType: '公式记错',
+      stem: String.raw`设 $y=x^{x}\ (x>0)$，求 $y'$。`,
+      myMistake: '把它当成幂函数，直接套 $nx^{n-1}$。',
+      answer: String.raw`$y'=x^{x}(\ln x+1)$`,
+      solution: [
+        String.raw`**认型**：底数 $x$ 和指数 $x$ 都是变量，这是**幂指函数**，既不是幂函数（底变指常）也不是指数函数（底常指变），两个公式都不能用。`,
+        String.raw`**取对数求导法**：两边取自然对数，$\ln y=\ln\left(x^{x}\right)=x\ln x$（用了 $\ln a^{b}=b\ln a$）。这一步把指数上的 $x$ 拉下来变成乘积。`,
+        String.raw`**两边对 $x$ 求导**。左边用复合函数：$(\ln y)'=\dfrac{y'}{y}$；右边用乘积法则：$(x\ln x)'=1\cdot\ln x+x\cdot\dfrac1x=\ln x+1$。`,
+        String.raw`所以 $\dfrac{y'}{y}=\ln x+1$，即 $y'=y(\ln x+1)$。`,
+        String.raw`**回代 $y=x^{x}$**：$y'=x^{x}(\ln x+1)$。`
+      ],
+      pitfall: '幂指函数的标准做法是取对数求导，或写成 $y=e^{x\ln x}$ 再求导，两者结果相同。',
+      formula: String.raw`$\ln a^{b}=b\ln a$；$(\ln y)'=\dfrac{y'}{y}$；乘积求导 $(uv)'=u'v+uv'$。`
+    }
+  ];
+
+  /* ---------- 存储 ---------- */
+  function load(key, dflt) {
+    try { var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : dflt; }
+    catch (e) { return dflt; }
+  }
+  var progress = load(LS_P, {});
+  var userQs = load(LS_Q, []);
+  var deleted = load(LS_D, []);
+  function persist() {
+    try {
+      localStorage.setItem(LS_P, JSON.stringify(progress));
+      localStorage.setItem(LS_Q, JSON.stringify(userQs));
+      localStorage.setItem(LS_D, JSON.stringify(deleted));
+    } catch (e) { console.warn('保存失败', e); }
+  }
+
+  /* ---------- 数据访问 ---------- */
+  function allQuestions() {
+    return QUESTIONS.concat(userQs).filter(function (q) { return deleted.indexOf(q.id) < 0; });
+  }
+  function byId(id) {
+    var arr = allQuestions();
+    for (var i = 0; i < arr.length; i++) if (arr[i].id === id) return arr[i];
+    return null;
+  }
+  function statusOf(id) {
+    var p = progress[id];
+    if (!p) return 'unmastered';
+    if (p.level >= 3) return 'mastered';
+    if (p.level >= 1) return 'reviewing';
+    return 'unmastered';
+  }
+  /* 重难题：独立标记，不覆盖 level，取消后回到原来的掌握度 */
+  function isHard(id) {
+    var p = progress[id];
+    return !!(p && p.hard);
+  }
+  function isDue(id) {
+    var p = progress[id];
+    if (!p) return true;
+    if (!p.nextAt) return true;
+    return p.nextAt <= Date.now();
+  }
+  function chapterOf(q) {
+    return q.chapter && q.chapter !== '' ? q.chapter : NO_CHAPTER;
+  }
+  function papersOf() {
+    var map = {}, out = [];
+    allQuestions().forEach(function (q) {
+      if (!q.paper || !q.paper.id) return;
+      if (!map[q.paper.id]) {
+        map[q.paper.id] = {
+          id: q.paper.id,
+          title: q.paper.title || '未命名卷',
+          catOrder: (q.paper.catOrder || 0),
+          paperOrder: (q.paper.paperOrder || 0),
+          count: 0
+        };
+        out.push(map[q.paper.id]);
+      }
+      map[q.paper.id].count++;
+    });
+    out.sort(function (a, b) {
+      if (a.catOrder !== b.catOrder) return a.catOrder - b.catOrder;
+      if (a.paperOrder !== b.paperOrder) return a.paperOrder - b.paperOrder;
+      return a.title < b.title ? -1 : (a.title > b.title ? 1 : 0);
+    });
+    return out;
+  }
+
+  /* ---------- 小工具 ---------- */
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  /* 富文本：先整体转义（防止题目里的 < 被当成标签吞字），再把允许的
+     <b>/<strong>/<br> 还原成真标签，最后把换行变成 <br>。
+     题库里的「老师解法」用 <b> 标重点，转义后会显示成字面 "<b>"，必须还原。 */
+  function rich(s) {
+    var t = esc(s);
+    t = t.replace(/&lt;(\/?)(b|strong|br)\s*\/?&gt;/gi, '<$1$2>');
+    return t.replace(/\n/g, '<br>');
+  }
+  function stars(n) {
+    n = Math.max(1, Math.min(5, parseInt(n, 10) || 1));
+    return new Array(n + 1).join('★') + new Array(6 - n).join('☆');
+  }
+  /* ---------- 公式排版 ---------- */
+  var pendingTypeset = [], flushBusy = false, flushTries = 0;
+
+  function katexFallback() {
+    if (window.__katexLoading) return;
+    window.__katexLoading = true;
+    var css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = 'https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css';
+    document.head.appendChild(css);
+    var s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js';
+    s.onload = function () {
+      var a = document.createElement('script');
+      a.src = 'https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js';
+      a.onload = function () { flushBusy = false; flushTypeset(); };
+      document.head.appendChild(a);
+    };
+    document.head.appendChild(s);
+  }
+
+  function typeset(el) {
+    if (!el) return;
+    if (pendingTypeset.indexOf(el) < 0) pendingTypeset.push(el);
+    flushTypeset();
+  }
+
+  function flushTypeset() {
+    if (flushBusy || !pendingTypeset.length) return;
+
+    if (window.MathJax && MathJax.typesetPromise) {
+      flushBusy = true;
+      var els = pendingTypeset.slice();
+      pendingTypeset.length = 0;
+      try {
+        MathJax.typesetPromise(els).catch(function () {}).then(function () {
+          flushBusy = false;
+          flushTypeset();
+        });
+      } catch (e) { flushBusy = false; }
+      return;
+    }
+
+    if (window.renderMathInElement) {
+      var els2 = pendingTypeset.slice();
+      pendingTypeset.length = 0;
+      els2.forEach(function (e) {
+        try {
+          renderMathInElement(e, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        } catch (err) { /* 忽略 */ }
+      });
+      return;
+    }
+
+    // 引擎还没就绪：先等一会儿；等太久或本地 MathJax 加载失败，就退到 KaTeX CDN
+    if (window.__MJ_FAILED__ && !window.__katexLoading) katexFallback();
+    if (flushTries === 10) katexFallback();
+    if (flushTries++ < 60) setTimeout(flushTypeset, 300);
+  }
+  function uid() { return 'q' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function $(sel) { return document.querySelector(sel); }
+
+  function solutionLines(q) {
+    var s = q.solution;
+    if (Array.isArray(s)) return s.filter(Boolean);
+    if (!s) return [];
+    return String(s).split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+  }
+
+  /* ---------- 状态 ---------- */
+  var state = {
+    view: 'chapter',
+    f: { q: '', chapter: '', paper: '', status: '', err: '' },
+    practice: null
+  };
+
+  /* ---------- 提示 ---------- */
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }
+
+  /* ---------- 从题库信箱收错题 ---------- */
+  function guessChapter(point, section) {
+    var src = String(point || '') + ' ' + String(section || '');
+    for (var i = 0; i < CHAP_RULES.length; i++) {
+      if (CHAP_RULES[i][0].test(src)) return CHAP_RULES[i][1];
+    }
+    return NO_CHAPTER;
+  }
+  function mapIncoming(it) {
+    return {
+      id: it.id,
+      chapter: guessChapter(it.point, it.section),
+      topics: it.point ? [it.point] : [],
+      difficulty: 2,
+      errorType: '',
+      paper: {
+        id: it.paperId,
+        title: it.paperTitle || '未命名卷',
+        cat: it.cat || '',
+        catOrder: (it.catOrder == null ? 0 : it.catOrder),
+        paperOrder: (it.paperOrder == null ? 0 : it.paperOrder)
+      },
+      no: it.no || null,
+      section: it.section || '',
+      score: it.score || 0,
+      stem: it.stem || '',
+      options: it.options || null,
+      answer: it.answer || '',
+      solution: it.solution || '',
+      teacherSolution: it.teacherSolution || '',
+      myMistake: '',
+      pitfall: '',
+      imported: true
+    };
+  }
+  /* 题库那边点了「移出错题集」→ 按墓碑把这道题从错题本里删掉 */
+  function applyTombstones() {
+    var raw;
+    try { raw = localStorage.getItem(LS_OUT_DEL); } catch (e) { return 0; }
+    if (!raw) return 0;
+    var tomb;
+    try { tomb = JSON.parse(raw); } catch (e) { return 0; }
+    if (!Array.isArray(tomb) || !tomb.length) return 0;
+    var n = userQs.length;
+    userQs = userQs.filter(function (q) { return tomb.indexOf(q.id) < 0; });
+    var removed = n - userQs.length;
+    if (removed) {
+      tomb.forEach(function (id) { delete progress[id]; });
+      persist();
+      renderChips();
+      render();
+    }
+    return removed;
+  }
+  function importOutbox(silent) {
+    applyTombstones();
+    var raw;
+    try { raw = localStorage.getItem(LS_OUT); } catch (e) { return 0; }
+    if (!raw) return 0;
+    var items;
+    try { items = JSON.parse(raw); } catch (e) { return 0; }
+    if (!Array.isArray(items)) return 0;
+
+    var index = {};
+    userQs.forEach(function (q, i) { index[q.id] = i; });
+    var added = 0, updated = 0;
+
+    items.forEach(function (it) {
+      if (!it || !it.id) return;
+      if (deleted.indexOf(it.id) >= 0) return;
+      if (typeof index[it.id] === 'number') {
+        var old = userQs[index[it.id]];
+        var fresh = mapIncoming(it);
+        fresh.chapter = old.chapter || fresh.chapter;
+        userQs[index[it.id]] = fresh;
+        updated++;
+      } else {
+        userQs.push(mapIncoming(it));
+        index[it.id] = userQs.length - 1;
+        added++;
+      }
+    });
+    if (added || updated) {
+      persist();
+      renderChips();
+      render();
+      if (!silent) toast('已从卷子同步 ' + added + ' 道新错题' + (updated ? '（更新 ' + updated + ' 道）' : ''));
+    }
+    return added;
+  }
+
+  /* ---------- 统计 ---------- */
+  function renderStats() {
+    var arr = allQuestions(), due = 0, un = 0, rv = 0, ms = 0, hd = 0;
+    arr.forEach(function (q) {
+      /* 重难题是「额外标记」，不是第四种掌握度：照常计入掌握度与待复习，
+         只额外累计重难题数量，这样标了重难题也不会从复习计划里消失。 */
+      if (isHard(q.id)) hd++;
+      var s = statusOf(q.id);
+      if (s === 'unmastered') un++;
+      else if (s === 'reviewing') rv++;
+      else if (s === 'mastered') ms++;
+      if (isDue(q.id)) due++;
+    });
+    var items = [
+      { k: '', label: '总错题', v: arr.length },
+      { k: 'due', label: '今日待复习', v: due },
+      { k: 'unmastered', label: '未掌握', v: un },
+      { k: 'reviewing', label: '复习中', v: rv },
+      { k: 'mastered', label: '已掌握', v: ms },
+      { k: 'hard', label: '重难题', v: hd }
+    ];
+    $('#stats').innerHTML = items.map(function (it) {
+      return '<div class="stat' + (it.k === 'hard' ? ' stat-hard' : '') +
+        (state.f.status === it.k ? ' on' : '') +
+        '" data-stat="' + it.k + '"><b>' + it.v + '</b>' + it.label + '</div>';
+    }).join('');
+  }
+
+  /* ---------- 章节 / 卷子 选择条 ---------- */
+  function renderChips() {
+    var arr = allQuestions();
+    var box = $('#chips'), html = '';
+    if (state.view === 'chapter') {
+      var chips = [{ key: '', name: '全部章节', n: arr.length }];
+      CHAPTERS.forEach(function (c) {
+        var n = arr.filter(function (q) { return chapterOf(q) === c; }).length;
+        chips.push({ key: c, name: c, n: n });
+      });
+      var other = arr.filter(function (q) { return CHAPTERS.indexOf(chapterOf(q)) < 0; }).length;
+      if (other) chips.push({ key: NO_CHAPTER, name: NO_CHAPTER, n: other });
+      html = chips.map(function (c) {
+        return '<button class="chip' + (state.f.chapter === c.key ? ' on' : '') +
+          '" data-chap="' + esc(c.key) + '">' + esc(c.name) + '<i>' + c.n + '</i></button>';
+      }).join('');
+    } else {
+      var ps = papersOf();
+      if (!ps.length) {
+        html = '<span style="font-size:12.5px;color:#8892a4;padding:3px 2px">还没有来自卷子的错题。去「高数题库」里点「＋ 加入错题集」，这边就会有。</span>';
+      } else {
+        html = '<button class="chip' + (state.f.paper === '' ? ' on' : '') + '" data-paper="">全部卷子<i>' + arr.filter(function (q) { return q.paper; }).length + '</i></button>' +
+          ps.map(function (p) {
+            return '<button class="chip' + (state.f.paper === p.id ? ' on' : '') +
+              '" data-paper="' + esc(p.id) + '">' + esc(p.title) + '<i>' + p.count + '</i></button>';
+          }).join('');
+      }
+    }
+    box.innerHTML = html;
+  }
+
+  function setView(v) {
+    state.view = v;
+    $('.vtab[data-view="chapter"]').classList.toggle('on', v === 'chapter');
+    $('.vtab[data-view="paper"]').classList.toggle('on', v === 'paper');
+    if (v === 'paper') { state.f.chapter = ''; }
+    else { state.f.paper = ''; }
+    renderChips();
+    renderList();
+  }
+
+  /* ---------- 筛选 ---------- */
+  function filtered() {
+    var f = state.f, kw = f.q.trim().toLowerCase();
+    var arr = allQuestions().filter(function (q) {
+      if (state.view === 'paper' && !q.paper) return false;   // 按卷子看时只显示有来源卷的题
+      if (f.chapter && chapterOf(q) !== f.chapter) return false;
+      if (f.paper && (!q.paper || q.paper.id !== f.paper)) return false;
+      if (f.err && q.errorType !== f.err) return false;
+      if (f.status) {
+        if (f.status === 'due') { if (!isDue(q.id)) return false; }
+        else if (f.status === 'hard') { if (!isHard(q.id)) return false; }
+        else if (f.status === 'unmastered') { if (statusOf(q.id) !== 'unmastered') return false; }
+        else if (f.status === 'reviewing') { if (statusOf(q.id) !== 'reviewing') return false; }
+        else if (f.status === 'mastered') { if (statusOf(q.id) !== 'mastered') return false; }
+      }
+      if (kw) {
+        var hay = [q.stem, chapterOf(q), (q.topics || []).join(' '),
+          q.bookNo, q.no, q.errorType,
+          q.paper ? q.paper.title : '', q.section || '']
+          .join(' ').toLowerCase();
+        if (hay.indexOf(kw) < 0) return false;
+      }
+      return true;
+    });
+    arr.sort(function (a, b) {
+      var pa = a.paper || {}, pb = b.paper || {};
+      // 「按卷子」视图：严格按卷子次序 + 卷内题号 1、2、3…
+      if (state.view === 'paper') {
+        if ((pa.catOrder || 0) !== (pb.catOrder || 0)) return (pa.catOrder || 0) - (pb.catOrder || 0);
+        if ((pa.paperOrder || 0) !== (pb.paperOrder || 0)) return (pa.paperOrder || 0) - (pb.paperOrder || 0);
+        if ((pa.title || '') !== (pb.title || '')) return (pa.title || '') < (pb.title || '') ? -1 : 1;
+        return (a.no || a.bookNo || 9999) - (b.no || b.bookNo || 9999);
+      }
+      // 「按章节」视图：先章节，再卷子次序，再题号
+      var ca = CHAPTERS.indexOf(chapterOf(a)), cb = CHAPTERS.indexOf(chapterOf(b));
+      if (ca !== cb) return ca - cb;
+      if ((pa.catOrder || 0) !== (pb.catOrder || 0)) return (pa.catOrder || 0) - (pb.catOrder || 0);
+      if ((pa.paperOrder || 0) !== (pb.paperOrder || 0)) return (pa.paperOrder || 0) - (pb.paperOrder || 0);
+      if ((pa.title || '') !== (pb.title || '')) return (pa.title || '') < (pb.title || '') ? -1 : 1;
+      return (a.no || a.bookNo || 9999) - (b.no || b.bookNo || 9999);
+    });
+    return arr;
+  }
+
+  /* ---------- 卡片 ---------- */
+  /* 掌握度选择器：三个状态随时可改（替代原来一点就锁死的「标记已掌握」）。
+     误点后可以立刻改回「未掌握」/「复习中」，不会卡在已掌握。 */
+  function statusPickerHTML(id, cur) {
+    var opts = [
+      ['unmastered', '未掌握'],
+      ['reviewing', '复习中'],
+      ['mastered', '已掌握']
+    ];
+    var hard = isHard(id);
+    return '<select class="status-pick st-' + cur + '" data-act="setstatus" data-id="' + esc(id) + '" title="改掌握度">' +
+      opts.map(function (o) {
+        return '<option value="' + o[0] + '"' + (o[0] === cur ? ' selected' : '') + '>' + o[1] + '</option>';
+      }).join('') +
+      '</select>' +
+      /* 重难题：独立按钮，不与掌握度互斥，可随时切换 */
+      '<button class="btn hard-btn' + (hard ? ' on' : '') + '" data-act="hard" data-id="' + esc(id) + '"' +
+      ' title="' + (hard ? '取消重难题标记' : '标记为重难题，之后可在顶部「重难题」里集中复习') + '">' +
+      (hard ? '★ 重难题' : '☆ 标记重难') + '</button>';
+  }
+  function chapterSelectHTML(q) {
+    var cur = chapterOf(q);
+    var opts = CHAPTERS.map(function (c) {
+      return '<option value="' + esc(c) + '"' + (c === cur ? ' selected' : '') + '>' + esc(c) + '</option>';
+    }).join('');
+    if (CHAPTERS.indexOf(cur) < 0) {
+      opts = '<option value="' + esc(cur) + '" selected>' + esc(cur) + '</option>' + opts;
+    }
+    return '<select data-act="chap" title="改章节">' + opts + '</select>';
+  }
+
+  function cardHTML(q) {
+    var st = statusOf(q.id);
+    var topics = (q.topics || []).map(function (t) {
+      return '<span class="pill topic">' + esc(t) + '</span>';
+    }).join('');
+    var steps = solutionLines(q).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
+    var optsHTML = '';
+    if (q.options && q.options.length) {
+      var letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+      optsHTML = '<div class="opts">' + q.options.map(function (o, i) {
+        return '<div>' + (letters[i] || '') + '. ' + esc(o) + '</div>';
+      }).join('') + '</div>';
+    }
+    var paperBadge = q.paper
+      ? '<span class="pill paper">📄 ' + esc(q.paper.title) + (q.no ? ' · 第' + q.no + '题' : '') + '</span>'
+      : '';
+    var del = (q.demo || q.user)
+      ? '<button class="btn ghost danger" data-act="del">删除</button>' : '';
+    var teach = q.teacherSolution
+      ? '<div class="pitfall" style="background:#eef3ff;border-color:#cfe0ff;color:#2458c4"><b>老师解法：</b>' +
+        rich(q.teacherSolution) + '</div>'
+      : '';
+
+    return '' +
+      '<article class="card" data-id="' + esc(q.id) + '">' +
+        '<div class="card-head">' +
+          /* 来自卷子的题：右边「📄 卷名 · 第N题」已经写明题号，这里就不再重复一个 #N题 */
+          (q.bookNo ? '<span class="pill no">#' + esc(q.bookNo) + '题</span>'
+                    : ((q.no && !q.paper) ? '<span class="pill no">#' + esc(q.no) + '题</span>' : '')) +
+          (q.book ? '<span class="pill book">📕 ' + esc(q.book) + '</span>' : '') +
+          paperBadge +
+          '<span class="pill chap">' + esc(chapterOf(q)) + '</span>' +
+          topics +
+          '<span class="pill diff">' + stars(q.difficulty) + '</span>' +
+          (q.demo ? '<span class="pill demo">示例</span>' : '') +
+          (isHard(q.id) ? '<span class="status st-hard">★ 重难题</span>' : '') +
+          '<span class="status st-' + st + '">' + STATUS[st] + '</span>' +
+        '</div>' +
+        '<div class="stem">' + esc(q.stem) + '</div>' +
+        optsHTML +
+        (q.myMistake ? '<div class="mistake"><b>我当时怎么错的：</b>' + esc(q.myMistake) + '</div>' : '') +
+        '<div class="actions">' +
+          '<button class="btn" data-act="toggle">查看解析</button>' +
+          '<button class="btn" data-act="practice">单独练这题</button>' +
+          statusPickerHTML(q.id, st) +
+          del +
+        '</div>' +
+        '<div class="answer-box hidden">' +
+          (q.answer ? '<div class="ans-line"><span class="lbl">答案</span>' + esc(q.answer) + '</div>' : '') +
+          (steps ? '<ol class="steps">' + steps + '</ol>' : '') +
+          teach +
+          (q.formula ? '<div class="formula"><b>用到的公式</b><div>' + esc(q.formula) + '</div></div>' : '') +
+          (q.pitfall ? '<div class="pitfall"><b>易错点：</b>' + esc(q.pitfall) + '</div>' : '') +
+          '<div class="meta">' +
+            (q.errorType ? '错因：' + esc(q.errorType) + ' · ' : '') +
+            (q.paper ? '来源：' + esc(q.paper.title) + (q.no ? ' 第' + esc(q.no) + '题' : '') + ' · ' : '') +
+            '练习：对 ' + ((progress[q.id] || {}).correct || 0) +
+            ' / 错 ' + ((progress[q.id] || {}).wrong || 0) +
+            ' <span>归类：' + chapterSelectHTML(q) + '</span>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+  }
+
+  function renderList() {
+    var arr = filtered();
+    var list = $('#list');
+    /* 重渲染（如改掌握度）后保留已经展开的解析，别把用户正在看的解析收起来 */
+    var opened = {};
+    Array.prototype.forEach.call(list.querySelectorAll('.card'), function (c) {
+      var box = c.querySelector('.answer-box');
+      if (box && !box.classList.contains('hidden')) opened[c.getAttribute('data-id')] = true;
+    });
+    list.innerHTML = arr.map(cardHTML).join('');
+    Array.prototype.forEach.call(list.querySelectorAll('.card'), function (c) {
+      if (!opened[c.getAttribute('data-id')]) return;
+      var box = c.querySelector('.answer-box');
+      if (!box) return;
+      box.classList.remove('hidden');
+      var b = c.querySelector('[data-act="toggle"]');
+      if (b) b.textContent = '收起解析';
+    });
+    $('#empty').classList.toggle('hidden', arr.length > 0);
+
+    if (list.firstChild && !sessionStorage.getItem('wb_notice') && !userQs.length) {
+      sessionStorage.setItem('wb_notice', '1');
+      var n = document.createElement('div');
+      n.className = 'notice';
+      n.innerHTML = '下面是 3 道<b>示例题</b>，演示格式用，看完可以删。错题可以从「高数题库」同步，也可以拍照发我录入。';
+      list.insertBefore(n, list.firstChild);
+    }
+    typeset(list);
+  }
+
+  function render() {
+    renderStats();
+    renderList();
+  }
+
+  /* ---------- 下拉初始化 ---------- */
+  function initFilters() {
+    $('#fErr').innerHTML = '<option value="">全部错因</option>' +
+      ERRS.map(function (e) { return '<option value="' + esc(e) + '">' + esc(e) + '</option>'; }).join('');
+    $('#setChapter').innerHTML = CHAPTERS.map(function (c) {
+      return '<option value="' + esc(c) + '">' + esc(c) + '</option>';
+    }).join('');
+    $('#aChapter').innerHTML = CHAPTERS.concat([NO_CHAPTER]).map(function (c) {
+      return '<option value="' + esc(c) + '">' + esc(c) + '</option>';
+    }).join('');
+    $('#aErr').innerHTML = ERRS.map(function (e) {
+      return '<option value="' + esc(e) + '">' + esc(e) + '</option>';
+    }).join('');
+  }
+  function refreshPaperSelect() {
+    var ps = papersOf();
+    $('#setPaper').innerHTML = ps.length
+      ? ps.map(function (p) { return '<option value="' + esc(p.id) + '">' + esc(p.title) + '（' + p.count + '）</option>'; }).join('')
+      : '<option value="">（暂无卷子错题）</option>';
+  }
+
+  /* ---------- 掌握度 ---------- */
+  function grade(id, ok) {
+    var p = progress[id] || { level: 0, correct: 0, wrong: 0 };
+    if (ok) { p.correct++; p.level = Math.min(p.level + 1, 5); }
+    else { p.wrong++; p.level = 0; }
+    p.lastAt = Date.now();
+    var days = [0, 1, 3, 7, 15, 30][p.level] || 0;
+    p.nextAt = Date.now() + days * 86400000;
+    progress[id] = p;
+    persist();
+  }
+  /* 手动设定掌握度：0=未掌握 1=复习中 3=已掌握（随时可改，误点也能改回来） */
+  function setStatus(id, level) {
+    var p = progress[id] || { level: 0, correct: 0, wrong: 0 };
+    p.level = level;
+    p.lastAt = Date.now();
+    var days = [0, 1, 3, 7, 15, 30][level] || 0;
+    p.nextAt = Date.now() + days * 86400000;
+    progress[id] = p;
+    persist();
+  }
+  /* 切换「重难题」标记：不动 level，取消后自动回到原来的掌握度 */
+  function toggleHard(id) {
+    var p = progress[id] || { level: 0, correct: 0, wrong: 0 };
+    if (p.hard) delete p.hard; else p.hard = 1;
+    p.lastAt = Date.now();
+    progress[id] = p;
+    persist();
+    toast(p.hard ? '已标为重难题，可在顶部「重难题」集中复习' : '已取消重难题标记');
+  }
+
+  /* ---------- 练习 ---------- */
+  function openSetup() {
+    refreshPaperSelect();
+    $('#setupModal').classList.remove('hidden');
+  }
+  function closeSetup() { $('#setupModal').classList.add('hidden'); }
+
+  function startPractice() {
+    var scope = $('#setScope').value;
+    var n = parseInt(document.querySelector('input[name="setN"]:checked').value, 10);
+    var order = document.querySelector('input[name="setOrder"]:checked').value;
+    var pool;
+    if (scope === 'current') pool = filtered();
+    else if (scope === 'all') pool = allQuestions();
+    else if (scope === 'unmastered') pool = allQuestions().filter(function (q) { return statusOf(q.id) === 'unmastered'; });
+    else if (scope === 'hard') pool = allQuestions().filter(function (q) { return isHard(q.id); });
+    else if (scope === 'due') pool = allQuestions().filter(function (q) { return isDue(q.id); });
+    else if (scope === 'chapter') {
+      var ch = $('#setChapter').value;
+      pool = allQuestions().filter(function (q) { return chapterOf(q) === ch; });
+    } else {
+      var pid = $('#setPaper').value;
+      pool = allQuestions().filter(function (q) { return q.paper && q.paper.id === pid; });
+    }
+    if (!pool.length) { toast('这个范围里没有题，换个范围试试'); return; }
+    pool = pool.slice();
+    if (order === 'random') {
+      for (var i = pool.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+      }
+    }
+    if (n > 0) pool = pool.slice(0, n);
+    state.practice = { queue: pool.map(function (q) { return q.id; }), idx: 0, revealed: false, correct: 0, wrong: 0 };
+    closeSetup();
+    $('#practice').classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    renderPractice();
+  }
+  function exitPractice() {
+    state.practice = null;
+    $('#practice').classList.add('hidden');
+    document.body.style.overflow = '';
+    render();
+  }
+
+  function renderPractice() {
+    var s = state.practice;
+    if (!s) return;
+    var total = s.queue.length;
+
+    if (s.idx >= total) {
+      $('#pProgress').innerHTML = '已完成';
+      $('#pBar').style.width = '100%';
+      $('#pBody').innerHTML =
+        '<div class="p-card summary">' +
+          '<h2>这一组做完了</h2>' +
+          '<div class="big">' + s.correct + ' / ' + total + '</div>' +
+          '<p>做对 ' + s.correct + ' 题，做错 ' + s.wrong + ' 题。错题回到「未掌握」，明天出现在「今日待复习」。</p>' +
+        '</div>';
+      $('#pFoot').innerHTML = '<button class="btn primary" id="pAgain">再来一组</button>' +
+        '<button class="btn" id="pExit2">回到错题本</button>';
+      return;
+    }
+
+    var q = byId(s.queue[s.idx]);
+    if (!q) { s.idx++; renderPractice(); return; }
+
+    $('#pProgress').innerHTML = '第 <b>' + (s.idx + 1) + '</b> / ' + total + ' 题';
+    $('#pBar').style.width = Math.round((s.idx / total) * 100) + '%';
+
+    var topics = (q.topics || []).map(function (t) {
+      return '<span class="pill topic">' + esc(t) + '</span>';
+    }).join('');
+    var optsHTML = '';
+    if (q.options && q.options.length) {
+      var letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+      optsHTML = '<div class="opts">' + q.options.map(function (o, i) {
+        return '<div>' + (letters[i] || '') + '. ' + esc(o) + '</div>';
+      }).join('') + '</div>';
+    }
+
+    var reveal = '';
+    if (s.revealed) {
+      var steps = solutionLines(q).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+      reveal =
+        '<div class="answer-box" style="margin-top:18px">' +
+          (q.myMistake ? '<div class="mistake" style="margin-bottom:12px"><b>上次错在：</b>' + esc(q.myMistake) + '</div>' : '') +
+          (q.answer ? '<div class="ans-line"><span class="lbl">答案</span>' + esc(q.answer) + '</div>' : '') +
+          (steps ? '<ol class="steps">' + steps + '</ol>' : '') +
+          (q.formula ? '<div class="formula"><b>用到的公式</b><div>' + esc(q.formula) + '</div></div>' : '') +
+          (q.pitfall ? '<div class="pitfall"><b>易错点：</b>' + esc(q.pitfall) + '</div>' : '') +
+          '<div class="meta">' + esc(chapterOf(q)) +
+            (q.paper ? ' · ' + esc(q.paper.title) + (q.no ? ' 第' + esc(q.no) + '题' : '') : '') + '</div>' +
+        '</div>';
+    }
+
+    $('#pBody').innerHTML =
+      '<div class="p-card">' +
+        '<div class="card-head">' +
+          (q.paper ? '<span class="pill paper">📄 ' + esc(q.paper.title) + (q.no ? ' · 第' + q.no + '题' : '') + '</span>' : '') +
+          '<span class="pill chap">' + esc(chapterOf(q)) + '</span>' + topics +
+          '<span class="pill diff">' + stars(q.difficulty) + '</span>' +
+        '</div>' +
+        '<div class="p-stem">' + esc(q.stem) + '</div>' +
+        optsHTML +
+        '<textarea class="draft" placeholder="草稿区（不保存，随便写）"></textarea>' +
+        reveal +
+      '</div>';
+
+    $('#pFoot').innerHTML = s.revealed
+      ? '<button class="btn ok" id="pOk">✓ 做对了</button>' +
+        '<button class="btn no" id="pNo">✗ 还是错</button>' +
+        '<button class="btn ghost" id="pNext">跳过</button>'
+      : '<button class="btn primary" id="pShow">看答案</button>' +
+        '<button class="btn ghost" id="pSkip">跳过</button>';
+
+    typeset($('#pBody'));
+  }
+
+  function advance(ok) {
+    var s = state.practice;
+    if (!s) return;
+    var id = s.queue[s.idx];
+    if (ok === true) s.correct++;
+    if (ok === false) s.wrong++;
+    grade(id, ok === true);
+    s.idx++;
+    s.revealed = false;
+    renderPractice();
+  }
+
+  /* ---------- 新增 ---------- */
+  function saveNew() {
+    var stem = $('#aStem').value.trim();
+    if (!stem) { toast('题干不能为空'); return; }
+    var paperTitle = $('#aPaper').value.trim();
+    var noVal = $('#aBookNo').value;
+    var q = {
+      id: uid(), user: true,
+      chapter: $('#aChapter').value || NO_CHAPTER,
+      topics: $('#aTopics').value.split(/[,，、]/).map(function (s) { return s.trim(); }).filter(Boolean),
+      bookNo: noVal ? parseInt(noVal, 10) : null,
+      difficulty: parseInt($('#aDiff').value, 10) || 2,
+      errorType: $('#aErr').value,
+      stem: stem,
+      myMistake: $('#aMistake').value.trim(),
+      answer: $('#aAnswer').value.trim(),
+      solution: $('#aSolution').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean),
+      pitfall: $('#aPitfall').value.trim(),
+      paper: paperTitle ? { id: 'manual:' + paperTitle, title: paperTitle } : null,
+      no: noVal ? parseInt(noVal, 10) : null
+    };
+    userQs.push(q);
+    persist();
+    $('#addModal').classList.add('hidden');
+    renderChips();
+    render();
+    toast('已添加');
+  }
+
+  /* ---------- 导出 / 导入 ---------- */
+  function exportJSON() {
+    var data = {
+      app: 'wrongbook', version: 2, exportedAt: new Date().toISOString(),
+      questions: userQs, progress: progress, deleted: deleted
+    };
+    var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    var d = new Date();
+    var stamp = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+    a.href = URL.createObjectURL(blob);
+    a.download = '错题本备份-' + stamp + '.json';
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  }
+  function importJSON(file) {
+    var reader = new FileReader();
+    reader.onload = function (e) {
+      try {
+        var data = JSON.parse(e.target.result);
+        if (!data || !Array.isArray(data.questions)) throw new Error('格式不对');
+        var known = {};
+        userQs.forEach(function (q) { known[q.id] = true; });
+        var added = 0;
+        data.questions.forEach(function (q) { if (q && q.id && !known[q.id]) { userQs.push(q); added++; } });
+        if (data.progress) Object.keys(data.progress).forEach(function (k) { progress[k] = data.progress[k]; });
+        if (Array.isArray(data.deleted)) data.deleted.forEach(function (d) { if (deleted.indexOf(d) < 0) deleted.push(d); });
+        persist(); renderChips(); render();
+        toast('导入完成，新增 ' + added + ' 道题');
+      } catch (err) { toast('导入失败：' + err.message); }
+    };
+    reader.readAsText(file, 'utf-8');
+  }
+
+  /* ---------- 事件 ---------- */
+  function bind() {
+    $('#search').addEventListener('input', function (e) { state.f.q = e.target.value; renderList(); });
+    $('#fStatus').addEventListener('change', function (e) { state.f.status = e.target.value; renderStats(); renderList(); });
+    $('#fErr').addEventListener('change', function (e) { state.f.err = e.target.value; renderList(); });
+
+    $('#stats').addEventListener('click', function (e) {
+      var el = e.target.closest('[data-stat]');
+      if (!el) return;
+      state.f.status = el.getAttribute('data-stat');
+      $('#fStatus').value = state.f.status;
+      renderStats();
+      renderList();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.querySelector('.viewbar').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-view]');
+      if (b) setView(b.getAttribute('data-view'));
+    });
+
+    $('#chips').addEventListener('click', function (e) {
+      var c = e.target.closest('[data-chap]');
+      if (c) {
+        state.f.chapter = c.getAttribute('data-chap');
+        renderChips(); renderList();
+        return;
+      }
+      var p = e.target.closest('[data-paper]');
+      if (p) {
+        state.f.paper = p.getAttribute('data-paper');
+        renderChips(); renderList();
+      }
+    });
+
+    $('#btnPractice').addEventListener('click', openSetup);
+    $('#btnAdd').addEventListener('click', function () { $('#addModal').classList.remove('hidden'); });
+    $('#btnMore').addEventListener('click', function (e) {
+      e.stopPropagation();
+      $('#menu').classList.toggle('hidden');
+    });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('#menu') && !e.target.closest('#btnMore')) $('#menu').classList.add('hidden');
+    });
+
+    $('#menu').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-menu]');
+      if (!b) return;
+      var act = b.getAttribute('data-menu');
+      $('#menu').classList.add('hidden');
+      if (act === 'export') exportJSON();
+      else if (act === 'import') $('#fileInput').click();
+      else if (act === 'pull') { importOutbox(false); }
+      else if (act === 'print') { document.body.classList.remove('printing'); window.print(); }
+      else if (act === 'printans') { document.body.classList.add('printing'); window.print(); }
+      else if (act === 'reset') {
+        if (confirm('确定清空所有练习题记录？（题目不会删）')) { progress = {}; persist(); render(); }
+      }
+    });
+    $('#fileInput').addEventListener('change', function (e) {
+      if (e.target.files[0]) importJSON(e.target.files[0]);
+      e.target.value = '';
+    });
+
+    $('#setScope').addEventListener('change', function (e) {
+      var v = e.target.value;
+      $('#setChapterRow').classList.toggle('hidden', v !== 'chapter');
+      $('#setPaperRow').classList.toggle('hidden', v !== 'paper');
+    });
+    $('#setStart').addEventListener('click', startPractice);
+
+    $('#setupModal').addEventListener('click', function (e) {
+      if (e.target === this || e.target.closest('[data-close]')) closeSetup();
+    });
+    $('#addModal').addEventListener('click', function (e) {
+      if (e.target === this || e.target.closest('[data-close]')) $('#addModal').classList.add('hidden');
+    });
+    $('#aSave').addEventListener('click', saveNew);
+
+    /* 列表事件 */
+    $('#list').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-act]');
+      if (!btn) return;
+      var card = btn.closest('.card');
+      if (!card) return;
+      var id = card.getAttribute('data-id');
+      var act = btn.getAttribute('data-act');
+
+      if (act === 'toggle') {
+        var box = card.querySelector('.answer-box');
+        var open = !box.classList.contains('hidden');
+        box.classList.toggle('hidden', open);
+        btn.textContent = open ? '查看解析' : '收起解析';
+        if (!open) typeset(box);
+      } else if (act === 'master') {
+        var p = progress[id] || { level: 0, correct: 0, wrong: 0 };
+        p.level = 3; p.lastAt = Date.now(); p.nextAt = Date.now() + 7 * 86400000;
+        progress[id] = p; persist(); render();
+      } else if (act === 'setstatus') {
+        var lv = btn.value === 'mastered' ? 3 : (btn.value === 'reviewing' ? 1 : 0);
+        setStatus(id, lv);
+        render();
+      } else if (act === 'hard') {
+        toggleHard(id);
+        render();
+      } else if (act === 'practice') {
+        state.practice = { queue: [id], idx: 0, revealed: false, correct: 0, wrong: 0 };
+        $('#practice').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        renderPractice();
+      } else if (act === 'del') {
+        if (!confirm('从错题本里删掉这道题？')) return;
+        userQs = userQs.filter(function (q) { return q.id !== id; });
+        if (deleted.indexOf(id) < 0) deleted.push(id);
+        delete progress[id];
+        persist(); renderChips(); render();
+      }
+    });
+
+    /* 改章节 */
+    $('#list').addEventListener('change', function (e) {
+      var sel = e.target.closest('[data-act="chap"]');
+      if (!sel) return;
+      var card = sel.closest('.card');
+      if (!card) return;
+      var id = card.getAttribute('data-id');
+      var q = null;
+      for (var i = 0; i < userQs.length; i++) if (userQs[i].id === id) q = userQs[i];
+      if (!q) return;
+      q.chapter = sel.value;
+      persist(); renderChips(); render();
+    });
+
+    /* 改掌握度（下拉，随时可改回） */
+    $('#list').addEventListener('change', function (e) {
+      var sel = e.target.closest('[data-act="setstatus"]');
+      if (!sel) return;
+      setStatus(sel.getAttribute('data-id'), sel.value === 'mastered' ? 3 : (sel.value === 'reviewing' ? 1 : 0));
+      render();
+    });
+
+    /* 练习区 */
+    $('#practice').addEventListener('click', function (e) {
+      var t = e.target;
+      if (t.id === 'pClose' || t.id === 'pExit2') return exitPractice();
+      if (t.id === 'pShow') { state.practice.revealed = true; renderPractice(); return; }
+      if (t.id === 'pSkip' || t.id === 'pNext') {
+        state.practice.idx++; state.practice.revealed = false; renderPractice(); return;
+      }
+      if (t.id === 'pOk') return advance(true);
+      if (t.id === 'pNo') return advance(false);
+      if (t.id === 'pAgain') { exitPractice(); openSetup(); return; }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        if (!$('#practice').classList.contains('hidden')) exitPractice();
+        else { closeSetup(); $('#addModal').classList.add('hidden'); $('#menu').classList.add('hidden'); }
+      }
+    });
+
+    /* 与题库联动：storage + BroadcastChannel + 回到页面 */
+    window.addEventListener('storage', function (e) {
+      if (e.key === LS_OUT || e.key === LS_OUT_DEL) importOutbox(false);
+    });
+    try {
+      if (window.BroadcastChannel) {
+        var bc = new BroadcastChannel('wb_sync');
+        bc.onmessage = function () { importOutbox(false); };
+      }
+    } catch (e) { /* 忽略 */ }
+    window.addEventListener('focus', function () { importOutbox(true); });
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) importOutbox(true);
+    });
+  }
+
+  /* ---------- 启动 ---------- */
+  function boot() {
+    initFilters();
+    bind();
+    importOutbox(true);
+    renderChips();
+    render();
+
+    var storageOK = true;
+    try { localStorage.setItem('__wb_test__', '1'); localStorage.removeItem('__wb_test__'); }
+    catch (e) { storageOK = false; }
+    if (!storageOK) {
+      var w = document.createElement('div');
+      w.className = 'notice';
+      w.style.borderColor = '#f0c0c0';
+      w.innerHTML = '⚠️ 浏览器禁止了本地存储：练习记录存不下来，题库的错题也同步不过来。请用 Chrome / Edge 打开，或放到本地服务器访问。';
+      $('#list').insertBefore(w, $('#list').firstChild);
+    }
+
+    setTimeout(function () {
+      if (!window.MathJax && !window.renderMathInElement) {
+        katexFallback();
+        var n = document.createElement('div');
+        n.className = 'notice';
+        n.style.borderColor = '#f0c0c0';
+        n.innerHTML = '⚠️ 公式引擎没加载出来（本地 mathjax 文件夹不在、外网 CDN 也连不上）。把本题库文件夹里的 <b>mathjax</b> 目录和错题本放在一起即可离线显示公式。';
+        $('#list').insertBefore(n, $('#list').firstChild);
+      }
+    }, 2500);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+</body>
+</html>

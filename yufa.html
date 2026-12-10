@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英语 · 认识句子成分</title>
+<style>
+  :root{
+    --paper:#fffdf9;
+    --ink:#22262e;
+    --sub:#6f7683;
+    --line:#e8e2d8;
+    --accent:#e2673a;
+    --accent-soft:#fdf1eb;
+    --blue:#3b6ea5;
+    --rule:#d9d2c6;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;padding:22px 14px 60px;
+    background:#f2efe9;color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.7;-webkit-font-smoothing:antialiased;
+  }
+  .sheet{
+    max-width:820px;margin:0 auto;background:var(--paper);
+    border:1px solid #e3ddd2;border-radius:6px;
+    box-shadow:0 2px 14px rgba(80,60,40,.07);
+    padding:30px 36px 40px;
+  }
+
+  .toolbar{
+    max-width:820px;margin:0 auto 12px;display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap;
+  }
+  .toolbar button{
+    font:inherit;font-size:13px;padding:6px 14px;border-radius:999px;cursor:pointer;
+    border:1px solid #d9d2c6;background:#fff;color:#5a5448;transition:.15s;
+  }
+  .toolbar button:hover{border-color:var(--accent);color:var(--accent);}
+  .toolbar button.on{background:var(--accent);border-color:var(--accent);color:#fff;}
+
+  .head{text-align:center;border-bottom:2px solid var(--accent);padding-bottom:12px;margin-bottom:18px;}
+  .head h1{
+    font-family:"Kaiti SC","KaiTi","STKaiti",serif;
+    font-size:26px;letter-spacing:4px;margin:0 0 5px;font-weight:700;
+  }
+  .head p{margin:0;font-size:12px;color:var(--sub);letter-spacing:.3px;}
+
+  .toc{
+    background:#faf7f1;border:1px solid var(--line);border-radius:8px;
+    padding:10px 14px;margin-bottom:24px;
+  }
+  .toc .links{display:flex;flex-wrap:wrap;gap:6px;}
+  .toc a{
+    font-size:12.5px;padding:3px 10px;border-radius:999px;text-decoration:none;
+    background:#fff;border:1px solid var(--line);color:#5a5448;transition:.15s;
+  }
+  .toc a:hover{background:var(--accent-soft);border-color:transparent;color:var(--accent);}
+  .toc a.empty{opacity:.45;}
+
+  section{margin-bottom:30px;scroll-margin-top:12px;}
+  .sec-head{display:flex;align-items:baseline;gap:10px;border-bottom:1.5px solid var(--accent);padding-bottom:6px;margin-bottom:12px;}
+  .sec-head .no{
+    font-family:"Kaiti SC","KaiTi","STKaiti",serif;
+    font-size:19px;color:var(--accent);font-weight:700;line-height:1;
+  }
+  .sec-head h2{
+    font-family:"Kaiti SC","KaiTi","STKaiti",serif;
+    font-size:22px;letter-spacing:5px;margin:0;font-weight:700;
+  }
+  .sec-head .tag{
+    margin-left:auto;font-size:11px;color:var(--accent);
+    background:var(--accent-soft);border-radius:999px;padding:2px 9px;
+  }
+
+  /* 定义 / 成分：压成两行 */
+  .def{font-size:15px;margin:0 0 5px;}
+  .def b{color:var(--accent);}
+  .parts{font-size:14px;color:#4a5058;margin:0 0 14px;line-height:1.9;}
+  .parts b{color:var(--blue);}
+  .note{font-size:12.5px;color:#8a6a52;background:#fdf6ef;border-left:3px solid #e0b48f;border-radius:0 5px 5px 0;padding:7px 11px;margin:0 0 14px;line-height:1.65;}
+
+  .ex-title{
+    font-size:12.5px;font-weight:600;color:var(--sub);letter-spacing:.5px;
+    margin:16px 0 10px;padding-left:8px;border-left:3px solid #d9d2c6;
+  }
+
+  .item{
+    background:#fff;border:1px solid var(--line);border-radius:7px;
+    padding:11px 14px;margin-bottom:9px;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .item .cn{font-size:15px;margin:0 0 2px;}
+  .item .cn .n{display:inline-block;min-width:22px;color:var(--accent);font-weight:700;}
+  .item .en{
+    font-family:Georgia,"Times New Roman",serif;font-size:14.8px;color:#1f4e79;
+    margin:0 0 4px;padding-left:22px;
+  }
+  .item .en .alt{color:#6b8fb5;font-size:13.5px;}
+  .item .why{
+    font-size:12.5px;color:var(--sub);line-height:1.6;
+    padding-left:22px;padding-top:4px;margin:0;border-top:1px dashed var(--line);
+  }
+  .item .why b{color:var(--ink);}
+  .item .why .warn{color:#c2410c;}
+
+  body.hide-en .item .en{visibility:hidden;}
+  body.hide-en .item .why{display:none;}
+  body.hide-en .item{border-style:dashed;}
+
+  .todo{
+    border:1.5px dashed #d9d2c6;border-radius:7px;background:#faf7f1;
+    padding:13px 15px;font-size:13.5px;color:var(--sub);
+  }
+  .todo b{color:var(--ink);}
+
+  .foot{font-size:12px;color:var(--sub);border-top:1px solid var(--line);padding-top:10px;margin-top:8px;line-height:1.75;}
+  .foot b{color:var(--ink);}
+
+  @media(max-width:640px){
+    body{padding:12px 8px 40px;}
+    .sheet{padding:18px 15px 28px;}
+    .head h1{font-size:21px;letter-spacing:2px;}
+    .sec-head h2{font-size:19px;letter-spacing:3px;}
+    .item .en,.item .why{padding-left:0;}
+  }
+
+  @media print{
+    @page{size:A4;margin:14mm 12mm;}
+    body{background:#fff;padding:0;font-size:12.5px;}
+    .sheet{box-shadow:none;border:none;border-radius:0;max-width:none;padding:0;}
+    .toolbar,.toc{display:none !important;}
+    section{margin-bottom:18px;}
+    .sec-head{page-break-after:avoid;}
+    .item{page-break-inside:avoid;}
+    body.hide-en .item .en{visibility:visible;}
+    body.hide-en .item .why{display:none;}
+  }
+
+  /* 站内返回链接 */
+  .backlink{
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:12.5px;color:#8a6a52;text-decoration:none;
+    background:#fdf6ef;border:1px solid #e8d9c9;border-radius:999px;
+    padding:4px 12px;margin-right:auto;
+  }
+  .backlink:hover{background:#f8ebdd;color:#b4471f;}
+  .toolbar{align-items:center;}
+  @media print{.backlink{display:none;}}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <a class="backlink" href="/english">← 返回英语</a>
+  <button id="btnHide" onclick="toggleEn()">默写模式</button>
+  <button onclick="window.print()">打印</button>
+</div>
+
+<div class="sheet">
+
+  <div class="head">
+    <h1>句子成分 · 八节</h1>
+    <p>晓艳英语语法 第二章 ｜ 随堂小练 1—6 原题 · 共 39 句 · 答案以书后 P217—P219 为准</p>
+  </div>
+
+  <div class="toc">
+    <div class="links">
+      <a href="#s1">一 谓语</a>
+      <a href="#s2">二 主语</a>
+      <a href="#s3">三 宾语</a>
+      <a href="#s4">四 补足语</a>
+      <a href="#s5">五 表语</a>
+      <a href="#s6">六 定语</a>
+      <a href="#s7">七 状语</a>
+      <a href="#s8">八 同位语</a>
+    </div>
+  </div>
+
+  <!-- 一 谓语 -->
+  <section id="s1">
+    <div class="sec-head"><span class="no">一</span><h2>谓 语</h2><span class="tag">分类 + 例句 + 小练 1</span></div>
+
+    <p class="def">谓语说明主语<b>做什么</b>或<b>是什么</b>，只能由<b>动词（词组）</b>充当，所以又叫<b>谓语动词</b>。</p>
+
+    <p class="parts"><b>谓语分两种：</b><br>
+      <b>实义动词</b>——有实际动作，能单独作谓语：He <b>runs</b> fast. / I <b>saw</b> her.<br>
+      <b>系动词</b>——意义不完整，后面必须接表语：She <b>looks</b> tired. / It <b>is</b> cold.
+    </p>
+    <p class="parts"><b>谓语也可以是动词词组：</b>助动词或情态动词 + 动词 → will come / has finished / must be</p>
+
+    <p class="parts"><b>三条铁律：</b><br>
+      <b>①</b> 有时态（现在/过去/将来）　<b>②</b> 有语态（主动/被动）　<b>③</b> 一个简单句只有一个谓语
+    </p>
+
+    <div class="ex-title">例句 ① 谓语有时态</div>
+
+    <div class="item">
+      <p class="cn"><span class="n">1.</span>我昨天见到了晓艳。</p>
+      <p class="en">I <b>saw</b> Xiaoyan yesterday.</p>
+      <p class="why"><b>yesterday → 一般过去时</b>，谓语用 saw，不用 see。</p>
+    </div>
+
+    <div class="ex-title">例句 ② 谓语有语态</div>
+
+    <div class="item">
+      <p class="cn"><span class="n">2.</span>2008 年的奥运会在北京举行。</p>
+      <p class="en">The 2008 Olympic Games <b>were held</b> in Beijing.</p>
+      <p class="why"><b>奥运会不能自己“举行” → 被动</b>。过去 + 被动 = were held。</p>
+    </div>
+
+    <div class="ex-title">例句 ③ 一句话只能有一个谓语</div>
+
+    <div class="item">
+      <p class="cn"><span class="n">3.</span>打游戏是我的爱好。</p>
+      <p class="en"><b>Playing</b> games is my hobby.</p>
+      <p class="why"><b>Play 要变非谓语</b>。is 已是谓语，play 只能变成 playing 才能当主语。</p>
+    </div>
+
+    <p class="note">情态动词不能单独作谓语：must <b>be</b> beautiful。系动词后接形容词要补 be：My dream is <b>to become</b> a lawyer。</p>
+
+    <div class="ex-title">随堂小练 1 · 改错</div>
+
+    <div class="item">
+      <p class="cn"><span class="n">1.</span>They <b>are agree</b> to lend her money.</p>
+      <p class="en">They agree to lend her money.</p>
+      <p class="why"><b>删 are：</b>agree 本身是动词，能独立作谓语，两个动词撞在一起。</p>
+    </div>
+
+    <div class="item">
+      <p class="cn"><span class="n">2.</span>Tom <b>watch</b> TV every day, which makes his parents very angry.</p>
+      <p class="en">Tom watches TV every day, which makes his parents very angry.</p>
+      <p class="why"><b>watch → watches：</b>every day 提示一般现在时，主语 Tom 三单，谓语加 -es。</p>
+    </div>
+
+    <p class="note">书上小练 1 还有第 3、4 题（答案涉及 tidying up → tidy up、sent 前加 was），题干没拍到，先空着。</p>
+
+    <div class="ex-title">动词变非谓语的四种方式</div>
+
+    <p class="parts">
+      <b>①</b> <b>动名词</b>：加 -ing，起名词作用（主语/宾语/表语）→ <b>Playing</b> games is my hobby.<br>
+      <b>②</b> <b>现在分词</b>：加 -ing，表<b>主动或进行</b> → <b>Smiling</b>, Dayan said, "I'm tired."<br>
+      <b>③</b> <b>过去分词</b>：加 -ed，表<b>被动或完成</b> → <b>Frightened</b> by the noise, she started crying.<br>
+      <b>④</b> <b>动词不定式</b>：前加 to，表<b>目的或将来</b> → My dream is <b>to become</b> a lawyer.
+    </p>
+    <p class="note"><b>一句话总结：</b>一句话里，除了作谓语的动词，其余动词全部以非谓语形式存在。</p>
+  </section>
+
+  <!-- 二 主语 -->
+  <section id="s2">
+    <div class="sec-head"><span class="no">二</span><h2>主 语</h2><span class="tag">小练 2 · 6 句</span></div>
+
+    <p class="def">主语是句子所叙述的<b>主体</b>，一般位于<b>句首</b>。</p>
+    <p class="parts"><b>①</b> 代词　<b>②</b> 名词（短语）　<b>③</b> 非谓语动词　<b>④</b> 从句（引导词 + 句子）</p>
+
+    <div class="ex-title">随堂小练 2 · 翻译</div>
+
+    <div class="item">
+      <p class="cn"><span class="n">1.</span>未来会有更多的工作机会。</p>
+      <p class="en">There will be more job opportunities in the future.</p>
+      <p class="why"><b>there be：</b>“有”表存在，无主语。opportunity 可数，用复数。</p>
+    </div>
+
+    <div class="item">
+      <p class="cn"><span class="n">2.</span>冬天时，下午五点半就天黑了。</p>
+      <p class="en">It gets dark at 5 p.m. in winter.</p>
+      <p class="why"><b>it：</b>描述自然现象用 it 作主语。<span class="warn">严格按“五点半”可写 at half past five</span>。</p>
+    </div>
+
+    <div class="item">
+      <p class="cn"><span class="n">3.</span>夜间突然发生了火灾。</p>
+      <p class="en">Fire broke out during the night.</p>
+      <p class="why"><b>Fire 作主语：</b>“夜间”是时间状语，不是主语。<b>break out</b> = 突然开始，无被动。</p>
+    </div>
+
+    <div class="item">
+      <p class="cn"><span class="n">4.</span>这面墙上贴满了他的画。</p>
+      <p class="en">The wall was covered with his paintings. <span class="alt">／ His paintings were posted all over the wall.</span></p>
+      <p class="why"><b>被动语态：</b>墙/画都不会自己“贴”，两种主语都可用，都用 be + done。</p>
+    </div>
+
+    <div class="item">
+      <p class="cn"><span class="n">5.</span>建议学生每天复习笔记。</p>
+      <p class="en">Students should be advised to review their notes daily.</p>
+      <p class="why"><b>无主语 → 被动：</b>把“学生”提到主语位。advise sb. to do → sb. be advised to do。</p>
+    </div>
+
+    <div class="item">
+      <p class="cn"><span class="n">6.</span>美丽是我的特点。</p>
+      <p class="en">Beauty is my character.</p>
+      <p class="why"><b>Beauty 作主语：</b>不可数名词。<span class="warn">书上答案用 character</span>；写 characteristic 也对，更贴“特点”。</p>
+    </div>
+  </section>
+
+  <!-- 三 宾语 -->
+  <section id="s3">
+    <div class="sec-head"><span class="no">三</span><h2>宾 语</h2><span class="tag">小练 3 · 4 句</span></div>
+
+    <p class="def">宾语是<b>动作的对象</b>或<b>承受者</b>，分直接宾语、间接宾语、动词宾语、介词宾语。</p>
+    <p class="parts"><b>①</b> 代词　<b>②</b> 名词（短语）　<b>③</b> 非谓语动词（短语）　<b>④</b> 从句（宾语从句）</p>
+
+    <div class="ex-title">随堂小练 3 · 翻译</div>
+
+    <div class="item">
+      <p class="cn"><span class="n">1.</span>他正站在桌子上。</p>
+      <p class="en">He is standing on the table.</p>
+      <p class="why"><b>the table 是介词 on 的宾语</b>（介词宾语），不是动词宾语；整句 on the table 作地点状语。</p>
+    </div>
+
+    <div class="item">
+      <p class="cn"><span class="n">2.</span>我喜欢待在重庆。</p>
+      <p class="en">I like staying / being in Chongqing.</p>
+      <p class="why"><b>动名词短语作宾语：</b>like doing 表长期爱好。地名首字母大写。</p>
+    </div>
+
+    <div class="item">
+      <p class="cn"><span class="n">3.</span>虽然我儿子才三岁，但是他已懂得了诚实和善良。</p>
+      <p class="en">My son is only three years old, but he already knows honesty and kindness.</p>
+      <p class="why"><b>honesty and kindness 作宾语：</b>不可数，不加 s。<span class="warn">although 和 but 只能留一个</span>。</p>
+    </div>
+
+    <div class="item">
+      <p class="cn"><span class="n">4.</span>我在思考机器人能否真正理解人类情感。</p>
+      <p class="en">I am wondering whether robots can truly understand human emotions.</p>
+      <p class="why"><b>宾语从句：</b>robot 可数须加 s；从句用<b>陈述语序</b>；“能否”用 whether。</p>
+    </div>
+  </section>
+
+  <!-- 四 补足语 -->
+  <section id="s4">
+    <div class="sec-head"><span class="no">四</span><h2>补 足 语</h2><span class="tag">书上例句 · 4 句</span></div>
+
+    <p class="def">补足语分<b>主补</b>和<b>宾补</b>，对主语或宾语作补充说明。</p>
+    <p class="parts"><b>①</b> 名词（短语）　<b>②</b> 形容词　<b>③</b> 副词　<b>④</b> 介词短语　<b>⑤</b> 非谓语动词（短语）</p>
+    <p class="note">判断法：去掉它，句子意思就不完整或变了 —— We made him <b>our monitor</b>，去掉就不知道“选他当什么”。</p>
+
+    <div class="ex-title">书上例句</div>
+
+    <div class="item">
+      <p class="cn"><span class="n">1.</span>我们选他当了班长。</p>
+      <p class="en">We made him our monitor.</p>
+      <p class="why"><b>名词短语作宾补：</b>make + 宾语 + 名词。</p>
+    </div>
+
+    <div class="item">
+      <p class="cn"><span class="n">2.</span>铁锤发现这本书很有趣。</p>
+      <p class="en">Tiechui finds the book interesting.</p>
+      <p class="why"><b>形容词作宾补：</b>find + 宾语 + 形容词。</p>
+    </div>
+
+    <div class="item">
+      <p class="cn"><span class="n">3.</span>我看到他出去了。</p>
+      <p class="en">I saw him out.</p>
+      <p class="why"><b>副词作宾补：</b>see + 宾语 + 副词。</p>
+    </div>
+
+    <div class="item">
+      <p class="cn"><span class="n">4.</span>老师要求莉莉上交她的试卷。</p>
+      <p class="en">The teacher asked Lily to hand in her paper.</p>
+      <p class="why"><b>不定式作宾补：</b>ask sb. to do sth.。</p>
+    </div>
+  </section>
+
+  <!-- 五 表语 -->
+  <section id="s5">
+    <div class="sec-head"><span class="no">五</span><h2>表 语</h2><span class="tag">小练 4 · 4 句</span></div>
+
+    <p class="def">表语说明主语的<b>特征、属性、状态或身份</b>，<b>位于系动词之后</b>。</p>
+    <p class="parts"><b>①</b> 名词　<b>②</b> 代词　<b>③</b> 形容词　<b>④</b> 数词　<b>⑤</b> 非谓语动词　<b>⑥</b> 介词短语　<b>⑦</b> 从句</p>
+    <p class="note">系动词：be / become / seem / look / feel / taste / sound / get / turn / stay / remain。<b>系动词后永远没有宾语。</b></p>
+
+    <div class="ex-title">随堂小练 4 · 翻译</div>
+
+    <div class="item">
+      <p class="cn"><span class="n">1.</span>她看起来很消极。</p>
+      <p class="en">She looks negative.</p>
+      <p class="why"><b>形容词作表语：</b>look 是系动词，后接形容词。</p>
+    </div>
+
+    <div class="item">
+      <p class="cn"><span class="n">2.</span>我的愿望是成功通过这次考试。</p>
+      <p class="en">My dream is to pass the exam successfully.</p>
+      <p class="why"><b>不定式作表语：</b>“成功”修饰动词，用副词 successfully。</p>
+    </div>
+
+    <div class="item">
+      <p class="cn"><span class="n">3.</span>我的观点是，努力是成功的关键。</p>
+      <p class="en">My argument / view is that hard work is the key to success.</p>
+      <p class="why"><b>表语从句：</b>从句不缺成分用 that；the key <b>to</b> success（to 是介词）。</p>
+    </div>
+
+    <div class="item">
+      <p class="cn"><span class="n">4.</span>他们的目标是清除所有垃圾。</p>
+      <p class="en">Their goal is to remove all the trash.</p>
+      <p class="why"><b>不定式作表语：</b>goal / aim 后接 to do。</p>
+    </div>
+  </section>
+
+  <!-- 六 定语 -->
+  <section id="s6">
+    <div class="sec-head"><span class="no">六</span><h2>定 语</h2><span class="tag">小练 5 · 5 句</span></div>
+
+    <p class="def">定语用来<b>修饰或限定名词、代词</b>，汉语常译成“<b>……的</b>”。</p>
+    <p class="parts"><b>①</b> 形容词　<b>②</b> 名词/所有格　<b>③</b> 介词短语　<b>④</b> 代词　<b>⑤</b> 数词　<b>⑥</b> 非谓语动词　<b>⑦</b> 定语从句</p>
+    <p class="note">单个词放名词<b>前</b>（a warm dream）；短语/从句放名词<b>后</b>（a story about a little match girl）。这是中英语序最大差别。</p>
+
+    <div class="ex-title">随堂小练 5 · 翻译</div>
+
+    <div class="item">
+      <p class="cn"><span class="n">1.</span>我做了一道简单的菜。</p>
+      <p class="en">I made a simple dish.</p>
+      <p class="why"><b>形容词作定语：</b>simple 修饰 dish；dish 作“菜肴”讲时可数。</p>
+    </div>
+
+    <div class="item">
+      <p class="cn"><span class="n">2.</span>那位穿红裙子的女士是大雁。</p>
+      <p class="en">The lady wearing a red dress is Dayan.</p>
+      <p class="why"><b>现在分词短语作后置定语：</b>wearing… 放 lady 后。</p>
+    </div>
+
+    <div class="item">
+      <p class="cn"><span class="n">3.</span>我想去看看那个英雄的孩子。</p>
+      <p class="en">I want to see the child of the hero. <span class="alt">／ the hero's child</span></p>
+      <p class="why"><b>名词所有格作定语：</b>“英雄的孩子”，hero 用所有格修饰 child。</p>
+    </div>
+
+    <div class="item">
+      <p class="cn"><span class="n">4.</span>她收到了一封用铅笔写的信。</p>
+      <p class="en">She received a letter written in pencil.</p>
+      <p class="why"><b>过去分词短语作后置定语：</b>信是“被写”的，用 written。</p>
+    </div>
+
+    <div class="item">
+      <p class="cn"><span class="n">5.</span>在空中的那个飞机模型是他做的。</p>
+      <p class="en">The model plane flying in the sky is made by him.</p>
+      <p class="why"><b>现在分词短语作后置定语：</b>飞机“自己飞”，用 flying。</p>
+    </div>
+  </section>
+
+  <!-- 七 状语 -->
+  <section id="s7">
+    <div class="sec-head"><span class="no">七</span><h2>状 语</h2><span class="tag">小练 6 · 5 句</span></div>
+
+    <p class="def">状语修饰<b>实义动词、形容词、副词或整个句子</b>。</p>
+    <p class="note"><b>状语唯一不能修饰的是名词</b>——名词只能由定语修饰。<br>
+      能修饰：实义动词 / 形容词 / 副词 / 整个句子　｜　不能修饰：<b>名词</b><br>
+      → 修饰名词 → 是<b>定语</b>；修饰其余四类 → 是<b>状语</b>。</p>
+    <p class="parts"><b>①</b> 副词（短语）　<b>②</b> 介词短语　<b>③</b> 非谓语动词（短语）　<b>④</b> 从句（状语从句）</p>
+    <p class="note">位置最灵活，可放句首、句中、句尾。放句首常用逗号隔开。</p>
+
+    <div class="ex-title">随堂小练 6 · 翻译</div>
+
+    <div class="item">
+      <p class="cn"><span class="n">1.</span>事实上，我妈妈是个平和的女人。</p>
+      <p class="en">In fact, my mother is a peaceful woman.</p>
+      <p class="why"><b>介词短语作状语：</b>In fact 修饰整个句子；peaceful 修饰 woman。</p>
+    </div>
+
+    <div class="item">
+      <p class="cn"><span class="n">2.</span>除夕夜，我女儿迫切希望拿到压岁钱。</p>
+      <p class="en">My daughter is eager to get her lucky money on New Year's Eve.</p>
+      <p class="why"><b>介词短语作时间状语：</b>be eager to do = 渴望做某事。</p>
+    </div>
+
+    <div class="item">
+      <p class="cn"><span class="n">3.</span>铁锤的画真的很棒。</p>
+      <p class="en">Tiechui's painting is really awesome.</p>
+      <p class="why"><b>副词作状语：</b>really 修饰形容词 awesome。<span class="warn">本句没有宾语</span>。</p>
+    </div>
+
+    <div class="item">
+      <p class="cn"><span class="n">4.</span>由于下大雨，运动会取消了。</p>
+      <p class="en">The sports meeting was canceled because of the heavy rain.</p>
+      <p class="why"><b>介词短语作原因状语：</b>because of + 名词；cancel 用被动。</p>
+    </div>
+
+    <div class="item">
+      <p class="cn"><span class="n">5.</span>有了晓艳的帮助，我决定参加这次考试。</p>
+      <p class="en">I decide to take the examination with the help of Xiaoyan.</p>
+      <p class="why"><b>介词短语作方式状语：</b>with the help of = 在……帮助下；decide 后接 to do。</p>
+    </div>
+  </section>
+
+  <!-- 八 同位语 -->
+  <section id="s8">
+    <div class="sec-head"><span class="no">八</span><h2>同 位 语</h2><span class="tag">书上例句 · 6 句</span></div>
+
+    <p class="def">同位语对句中某一成分作<b>进一步解释、说明</b>，与前面的名词或代词在语法上处于<b>同等地位</b>。</p>
+    <p class="parts"><b>①</b> 名词（短语）　<b>②</b> 代词　<b>③</b> 数词　<b>④</b> 非谓语动词（短语）　<b>⑤</b> 从句</p>
+    <p class="note">判断法：同位语和它说明的那个词<b>指的是同一个东西</b>，删掉后句子依然完整 —— My aunt <b>Lucy</b> is a nurse，Lucy 就是 my aunt。</p>
+
+    <div class="ex-title">书上例句 · 五种同位语</div>
+
+    <div class="item">
+      <p class="cn"><span class="n">1.</span>我姑姑露西是一名护士。</p>
+      <p class="en">My aunt <b>Lucy</b> is a nurse.</p>
+      <p class="why"><b>名词作同位语：</b>Lucy 就是 my aunt，同一个人的两种叫法。</p>
+    </div>
+
+    <div class="item">
+      <p class="cn"><span class="n">2.</span>我妈妈是一位善良的女性，她总是帮助别人。</p>
+      <p class="en">My mother, <b>a kind-hearted woman</b>, always helps others.</p>
+      <p class="why"><b>名词短语作同位语：</b>用<b>两个逗号</b>隔开，说明 my mother 是什么样的人。</p>
+    </div>
+
+    <div class="item">
+      <p class="cn"><span class="n">3.</span>事情本身并不重要。</p>
+      <p class="en">The thing <b>itself</b> is not important.</p>
+      <p class="why"><b>代词作同位语：</b>itself 紧跟在 the thing 后，起强调作用。</p>
+    </div>
+
+    <div class="item">
+      <p class="cn"><span class="n">4.</span>他们仨都是学生。</p>
+      <p class="en">They <b>three</b> are students.</p>
+      <p class="why"><b>数词作同位语：</b>three 说明 they 是几个人。也可写 The three of them。</p>
+    </div>
+
+    <div class="item">
+      <p class="cn"><span class="n">5.</span>我喜欢踢足球这项运动。</p>
+      <p class="en">I enjoy the sport, <b>playing soccer</b>.</p>
+      <p class="why"><b>非谓语动词短语作同位语：</b>playing soccer 就是 the sport，用逗号隔开。</p>
+    </div>
+
+    <div class="item">
+      <p class="cn"><span class="n">6.</span>他通过考试的事实让大家惊讶。</p>
+      <p class="en">The fact <b>that he passed the exam</b> surprised everyone.</p>
+      <p class="why"><b>从句作同位语（同位语从句）：</b>that 引导，说明 the fact 的具体内容。<span class="warn">that 不作成分，只起连接作用</span>，这是它和定语从句的区别。</p>
+    </div>
+  </section>
+
+  <p class="foot">
+    <b>答案来源：</b>书后 P217—P219。我按官方答案校正过，个别地方保留了更贴切的写法，已在句末用浅色标出。<br>
+    <b>用法：</b>点“默写模式”遮住英文 → 看中文写 → 写完点开对照。
+  </p>
+
+</div>
+
+<script>
+function toggleEn(){
+  var b = document.body;
+  b.classList.toggle('hide-en');
+  var btn = document.getElementById('btnHide');
+  var on = b.classList.contains('hide-en');
+  btn.classList.toggle('on', on);
+  btn.textContent = on ? '显示英文' : '默写模式';
+}
+</script>
+</body>
+</html>

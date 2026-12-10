@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2f6fed">
+<title>公共英语基础卷一 · 基础过关（原创命题）</title>
+<style>
+  :root{
+    --bg:#eef1f6; --paper:#fff; --ink:#1a1f29; --sub:#6b7688; --line:#dfe4ec;
+    --brand:#2f6fed; --accent:#e2673a; --shadow:0 2px 10px rgba(16,24,40,.07),0 18px 40px rgba(16,24,40,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Times New Roman","Songti SC",SimSun,"PingFang SC","Microsoft YaHei",serif;
+    line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--brand); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+
+  /* 顶部导航（只在屏幕显示） */
+  .topbar{
+    max-width:860px; margin:0 auto; padding:14px 18px 0;
+    display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:13px; color:var(--sub);
+  }
+  .topbar .back{color:var(--sub);}
+  .topbar .back:hover{color:var(--brand);}
+  .topbar .grow{flex:1;}
+  .topbar button, .topbar .dl{
+    font-family:inherit; font-size:12.5px; cursor:pointer; color:#fff; background:var(--brand);
+    border:none; border-radius:8px; padding:6px 13px;
+  }
+  .topbar button:hover{background:#2559c9;}
+  .topbar .to-ans{background:#fff; color:var(--brand); border:1px solid #cfdcff;}
+  .topbar .to-ans:hover{background:#eef3ff; color:var(--brand);}
+
+  /* A4 纸面 */
+  .sheet{
+    max-width:860px; margin:14px auto 40px; background:var(--paper);
+    padding:46px 54px 56px; border:1px solid var(--line); border-radius:6px;
+    box-shadow:var(--shadow);
+  }
+  .p-head{text-align:center; margin-bottom:18px;}
+  .p-head h1{
+    font-size:20px; margin:0 0 6px; font-weight:700; letter-spacing:.4px;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  .p-head .sp{margin:0 8px; color:#9aa3b2;}
+  .p-meta{margin:0; font-size:12.5px; color:#44505f;}
+  .p-fields{
+    display:flex; gap:26px; flex-wrap:wrap; font-size:12.5px; color:#44505f;
+    border-top:1px solid #e7ebf2; border-bottom:1px solid #e7ebf2;
+    padding:9px 0; margin-bottom:12px;
+  }
+  .p-fields .blank-line{display:inline-block; width:96px; border-bottom:1px solid #9aa3b2;}
+  .p-fields .w2{width:130px;}
+  .p-notes{font-size:11.5px; color:#6b7688; line-height:1.7; margin-bottom:22px;}
+  .p-notes p{margin:0 0 2px;}
+
+  h2.sec{
+    font-size:15px; margin:26px 0 6px; padding-bottom:4px;
+    border-bottom:1px solid #d8dee9; font-weight:700; display:flex; align-items:baseline; gap:10px;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  h2.sec .pt, h3.sub .pt{margin-left:auto; font-size:11.5px; font-weight:400; color:#7b8697;}
+  h3.sub{
+    font-size:13.5px; margin:18px 0 4px; font-weight:700; display:flex; gap:10px;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  .dir{font-size:11.8px; color:#5b6676; margin:4px 0 12px; font-style:italic;}
+  .hint{font-size:11.8px; color:#5b6676; margin:6px 0 8px;}
+
+  .psg{margin:10px 0 14px;}
+  .psg .pname{font-weight:700; font-size:12.5px; margin:0 0 6px; color:#334;}
+  .psg p{font-size:13.2px; margin:0 0 9px; text-align:justify; line-height:1.72;}
+  .psg p:last-child{margin-bottom:0;}
+
+  .q{margin:0 0 12px;}
+  .qline{font-size:13.2px; margin:0 0 4px; line-height:1.62;}
+  .no{font-weight:700; margin-right:5px;}
+  .opts{display:grid; gap:3px 22px; margin:2px 0 0 0;}
+  .opts.c1{grid-template-columns:1fr;}
+  .opts.c2{grid-template-columns:1fr 1fr;}
+  .opts.c4{grid-template-columns:repeat(4,1fr);}
+  .o{font-size:12.8px; line-height:1.55;}
+  .o i{font-style:normal; font-weight:700; margin-right:4px; color:#334;}
+  .ul{border-bottom:1px solid #333; padding-bottom:1px;}
+  .q.cloze{display:flex; align-items:flex-start; gap:2px;}
+  .q.cloze .no{min-width:26px; font-size:12.8px;}
+  .q.cloze .opts{flex:1;}
+  .q.cloze{margin-bottom:5px;}
+  .tfopt{font-size:12.8px; margin:2px 0 0 22px; color:#334;}
+
+  /* 完形选项：A/B/C/D 四列等宽对齐，一行一个空 */
+  .cloze-opts{
+    margin:6px 0 6px; padding:9px 12px 7px; background:#fbfcfe;
+    border:1px solid #eef1f6; border-radius:8px;
+  }
+  .cl{display:grid; grid-template-columns:26px repeat(4, 1fr);
+    align-items:baseline; font-size:12.6px; line-height:1.72; margin:0 0 1px;}
+  .cl:last-child{margin-bottom:0;}
+  .cl .no{font-weight:700; color:#1a1f29;}
+  .cl .co{white-space:nowrap;}
+  .cl .co i{font-style:normal; font-weight:700; margin-right:3px; color:#334;}
+
+  .gap{
+    display:inline-block; min-width:38px; border-bottom:1px solid #333;
+    text-align:center; font-size:11.5px; color:#555; margin:0 2px; vertical-align:baseline;
+  }
+  .wordbox{display:flex; flex-wrap:wrap; gap:6px 16px; margin:8px 0 12px; font-size:12.5px;}
+  .wordbox .w b{margin-right:4px; color:var(--accent);}
+
+  .lines{
+    height:calc(var(--n) * 30px);
+    background-image:repeating-linear-gradient(to bottom, transparent 0, transparent 29px, #cfd6e2 29px, #cfd6e2 30px);
+    margin:4px 0 10px;
+  }
+
+  .q.err u.seg{text-decoration:none; border-bottom:1px solid #333; position:relative;}
+  .q.err .lbl{
+    font-size:9px; vertical-align:super; margin-left:1px; color:var(--accent); font-weight:700;
+  }
+  .q.err .tagmk{color:var(--accent); font-size:10px; margin:0 1px;}
+
+  .writing{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;}
+  .wtitle{font-size:13.5px; font-weight:700; margin:6px 0;}
+  .wmat{font-size:12.5px; color:#3d4757; margin:0 0 4px; line-height:1.75;}
+  .whint{font-size:11.8px; color:#6b7688; margin:0 0 4px;}
+
+  /* 答案页 */
+  .ans .p-head h1{font-size:19px;}
+  .qk{margin:6px 0 12px;}
+  .qkname{font-size:12px; font-weight:700; color:#b4471f; margin:0 0 3px;}
+  .qkt{width:100%; border-collapse:collapse; font-size:11.8px; table-layout:fixed;}
+  .qkt th,.qkt td{border:1px solid #e2e7f0; padding:3px 2px; text-align:center;}
+  .qkt th{background:#fafbfd; color:#7b8697; font-weight:600;}
+  .a-item{font-size:12.4px; margin:0 0 9px; padding-left:2px; line-height:1.68;}
+  .a-item b{color:#b4471f;}
+  .a-item .tag{
+    font-size:10.5px; color:#6b7688; background:#f5f7fb; border:1px solid #e6eaf2;
+    border-radius:20px; padding:0 7px; margin-left:6px; white-space:nowrap;
+  }
+  .a-item .exp{margin:2px 0 0; color:#39424f;}
+  .ref{margin:2px 0 2px; color:#1d4ed8;}
+  .outline{font-size:12px; color:#46505f; margin:4px 0; padding-left:18px;}
+  .model{
+    font-size:12.6px; white-space:pre-wrap; line-height:1.8; color:#26303e;
+    background:#fbfcfe; border:1px solid #eef1f6; border-radius:8px; padding:10px 12px; margin-top:6px;
+  }
+
+  /* ===== 真题逐句精讲 ===== */
+  .i-tip{font-size:12px; color:#6b7688; margin:2px 0 12px; line-height:1.75;}
+  .i-passage{margin:0 0 18px;}
+  .i-pname{font-size:13px; font-weight:700; color:#b4471f; margin:8px 0 8px;
+    padding-bottom:4px; border-bottom:1px dashed #e6d2c6;}
+  .i-block{margin:0 0 10px;}
+  .i-para{font-size:11.5px; color:#9aa3b2; margin:10px 0 6px;}
+  .i-sent{border-left:3px solid #e8eef8; padding:2px 0 2px 12px; margin:0 0 14px;}
+  .i-no{display:inline-block; min-width:18px; height:18px; line-height:18px; text-align:center;
+    font-size:11px; font-weight:700; color:#2f6fed; background:#eef3ff; border-radius:50%;
+    margin:0 0 4px; padding:0 4px;}
+  .i-en{font-size:13px; line-height:2.05; margin:0 0 6px; color:#1a1f29;}
+  .ck{display:inline-flex; flex-direction:column; align-items:center; vertical-align:bottom;
+    border-bottom:1px solid #6f86ab; padding-bottom:1px; margin:0 1px 14px;}
+  .ck .t{white-space:normal;}
+  .ck .r{font-size:9px; line-height:1.2; color:#b4471f; margin-top:1px; letter-spacing:.2px;
+    font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; white-space:nowrap;}
+  .i-words{display:flex; flex-wrap:wrap; gap:4px 14px; margin:4px 0 6px;}
+  .i-words .w{font-size:11.5px; color:#44505f;}
+  .i-words .w b{color:#1a1f29; margin-right:3px;}
+  .i-words .w i{font-style:normal; color:#8a94a6; margin-right:3px;}
+  .i-cn{font-size:12.5px; color:#33405a; line-height:1.8; margin:0; background:#f8fafd;
+    border-radius:6px; padding:6px 10px;}
+  .i-lbl{display:inline-block; font-size:10.5px; color:#2f6fed; background:#eef3ff;
+    border-radius:4px; padding:0 6px; margin-right:7px; vertical-align:1px;}
+  .i-cn2{font-size:12.8px; color:#33405a; line-height:1.85; margin:0 0 10px;}
+
+  /* 索引页 */
+  .index{max-width:960px; margin:0 auto; padding:26px 18px 60px;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;}
+  .index h1{font-size:21px; margin:0 0 4px;}
+  .index .lead{font-size:13px; color:var(--sub); margin:0 0 20px;}
+  .cats{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px;}
+  .cat{
+    background:#fff; border:1px solid var(--line); border-radius:12px; padding:20px 18px;
+    cursor:pointer; transition:.15s; box-shadow:0 1px 2px rgba(16,24,40,.04); position:relative;
+  }
+  .cat:hover{transform:translateY(-2px); border-color:var(--brand);}
+  .cat .num{font-size:13px; font-weight:700; color:var(--brand);}
+  .cat .nm{font-size:17px; font-weight:700; margin:6px 0 4px;}
+  .cat .ds{font-size:12.5px; color:var(--sub); line-height:1.6; min-height:38px;}
+  .cat .cnt{
+    position:absolute; top:16px; right:16px; font-size:12px; color:var(--sub);
+    background:var(--bg); border-radius:20px; padding:2px 10px; border:1px solid var(--line);
+  }
+  .cat.on{border-color:var(--brand); background:#f7faff;}
+
+  .crumb{font-size:13px; color:var(--sub); margin:22px 0 10px;}
+  .crumb a{color:var(--brand); cursor:pointer;}
+  .plist{display:grid; gap:12px;}
+  .pcard{
+    background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 18px;
+    display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+  }
+  .pcard .pt{font-size:15.5px; font-weight:700;}
+  .pcard .pm{font-size:12.5px; color:var(--sub); margin-top:2px;}
+  .pcard .ptype{
+    font-size:11.5px; color:var(--brand); background:#eef3ff; border:1px solid #cfdcff;
+    border-radius:20px; padding:1px 9px; margin-left:8px; font-weight:400;
+  }
+  .pcard .acts{margin-left:auto; display:flex; gap:8px;}
+  .pcard .acts a{
+    font-size:12.5px; padding:6px 13px; border-radius:8px; border:1px solid var(--line); color:#3d4757;
+    background:#fff;
+  }
+  .pcard .acts a.pri{background:var(--brand); border-color:var(--brand); color:#fff;}
+  .pcard .acts a.pri:hover{background:#2559c9; text-decoration:none;}
+  .pcard .acts a:hover{text-decoration:none; border-color:var(--brand); color:var(--brand);}
+  .pcard .acts a.pri:hover{color:#fff;}
+
+  /* 面包屑 / 返回 */
+  .bcrumb{max-width:1000px; margin:18px auto 0; padding:0 18px; font-size:13px; color:var(--sub);}
+  .bcrumb a{color:var(--brand);}
+  .backbtn{display:inline-block; margin:10px 0 0; font-size:13px; font-weight:600; color:var(--brand);
+    background:#eef3ff; border:1px solid #cfdcff; border-radius:8px; padding:7px 14px; text-decoration:none;}
+  .backbtn:hover{background:#e0e9ff; text-decoration:none;}
+
+  /* 分类页的卷子卡片 */
+  .plist{display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:14px; margin-top:14px;}
+  .pcard{display:block; background:#fff; border:1px solid var(--line); border-radius:12px;
+    padding:20px 20px 16px; text-decoration:none; color:inherit; transition:.15s;
+    box-shadow:0 1px 2px rgba(16,24,40,.04);}
+  .pcard:hover{border-color:var(--brand); transform:translateY(-2px); text-decoration:none;}
+  .pcard .pt{font-size:17px; font-weight:700; margin-bottom:8px;}
+  .pc-tags{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;}
+  .pc-tags .tag{font-size:11.5px; color:var(--brand); background:#eef3ff;
+    border:1px solid #cfdcff; border-radius:20px; padding:1px 9px;}
+  .pc-tags .tag2{font-size:11.5px; color:var(--sub); background:var(--bg);
+    border:1px solid var(--line); border-radius:20px; padding:1px 9px;}
+  .pc-go{font-size:13px; font-weight:600; color:var(--brand);}
+
+  /* 卷子抬头卡 + 页签 */
+  .phead{max-width:860px; margin:14px auto 0; background:#fff; border:1px solid var(--line);
+    border-radius:12px; padding:24px 26px 18px; box-shadow:var(--shadow);}
+  .phead h1{font-size:24px; margin:0 0 6px;}
+  .phead .psub{font-size:13px; color:var(--sub); margin:0;}
+  .phead .pmeta{display:flex; gap:26px; flex-wrap:wrap; margin-top:14px; padding-top:14px;
+    border-top:1px dashed #d8dee9; font-size:13px; color:#44505f;}
+  .phead .pmeta b{font-weight:700; color:#1a1f29;}
+
+  .tabs{max-width:860px; margin:16px auto 0; display:flex; align-items:center; gap:6px;}
+  .tabbtn{font-family:inherit; font-size:14px; padding:10px 22px; border:1px solid transparent;
+    background:transparent; color:var(--sub); border-radius:10px 10px 0 0; cursor:pointer;}
+  .tabbtn.active{background:#fff; border-color:var(--line); border-bottom-color:#fff;
+    color:#1a1f29; font-weight:700;}
+  .tabbtn:hover{color:var(--brand);}
+  .tabs .grow{flex:1;}
+  .tabs .printbtn{font-family:inherit; font-size:13px; color:#fff; background:var(--brand);
+    border:none; border-radius:8px; padding:8px 16px; cursor:pointer;}
+  .tabs .printbtn:hover{background:#2559c9;}
+  #pane-paper .sheet{margin-top:0; border-top-left-radius:0;}
+  #pane-ans .sheet{margin-top:0; border-top-left-radius:0;}
+
+  @media (max-width:720px){
+    .sheet{padding:26px 18px 34px; margin:10px auto 24px; border-radius:0; border-left:none; border-right:none;}
+    .p-head h1{font-size:17px;}
+    .opts.c2{grid-template-columns:1fr;}
+    .opts.c4{grid-template-columns:1fr 1fr;}
+    .p-fields{gap:12px; font-size:12px;}
+    .p-fields .blank-line{width:70px;}
+    .p-fields .w2{width:96px;}
+    .psg p,.qline,.o{font-size:12.8px;}
+    .cl{grid-template-columns:22px 1fr 1fr; font-size:12.2px;}
+    .cl .no{grid-row:span 2;}
+    .index{padding:20px 14px 50px;}
+    .cats{grid-template-columns:repeat(2,1fr); gap:10px;}
+    .cat{padding:16px 14px;}
+    .cat .nm{font-size:15.5px;}
+    .pcard .acts{margin-left:0; width:100%;}
+  }
+
+  @media screen{
+    #pane-paper .sheet .p-head{display:none;}
+  }
+
+  @media print{
+    @page{ size:A4; margin:15mm 14mm; }
+    html,body{background:#fff !important;}
+    .topbar,.crumb,.cats,.lead,.no-print,.bcrumb,.backbtn,.tabs,.phead{display:none !important;}
+    .sheet{
+      max-width:none; margin:0; padding:0; border:none; border-radius:0; box-shadow:none;
+      width:auto !important;
+    }
+    /* 打印一律按 A4 排版：不管在手机上预览还是电脑上，完形都是四列 */
+    .wrap, .index, #pane-paper, #pane-ans{max-width:none !important; padding-left:0 !important; padding-right:0 !important;}
+    .cl{grid-template-columns:22px repeat(4, 1fr) !important; font-size:8.6pt; line-height:1.5;}
+    .cl .no{grid-row:auto;}
+    .cl .co i{margin-right:2px;}
+    .cloze-opts{padding:5px 4px 4px; border:none; background:transparent;}
+    .p-head h1{font-size:16pt;}
+    .p-meta{font-size:9.5pt;}
+    h2.sec{font-size:11.5pt; break-after:avoid; page-break-after:avoid;}
+    h3.sub{font-size:10.5pt; break-after:avoid; page-break-after:avoid;}
+    .psg p,.qline,.o{font-size:10.2pt;}
+    .opts.c1{grid-template-columns:1fr !important;}
+    .opts.c2{grid-template-columns:1fr 1fr !important;}
+    .opts.c4{grid-template-columns:repeat(4,1fr) !important;}
+    .q,.psg{break-inside:avoid; page-break-inside:avoid;}
+    .lines{background-image:repeating-linear-gradient(to bottom, transparent 0, transparent 28px, #bbb 28px, #bbb 29px); height:calc(var(--n) * 29px);}
+    .qk,.a-item{break-inside:avoid; page-break-inside:avoid;}
+    .i-sent{break-inside:avoid; page-break-inside:avoid;}
+    a{color:#000;}
+  }
+
+  /* 手机打印：纸面宽度只有屏幕那么宽，四列必须再压字号才放得下 */
+  @media print and (max-width:620px){
+    .cl{grid-template-columns:16px repeat(4, 1fr) !important; font-size:7.2pt; line-height:1.45;}
+    .cl .co{white-space:nowrap;}
+    .cloze-opts{padding:4px 0 3px;}
+    .sheet{padding:0 !important;}
+    .psg p,.qline,.o{font-size:9.4pt;}
+    .p-head h1{font-size:14pt;}
+  }
+</style>
+</head>
+<body>
+
+<div class="bcrumb"><a href="/zhenti">全部分类</a> / <a href="/zhenti-cat-basic">基础题</a> / 公共英语基础卷一</div>
+<div style="max-width:860px;margin:0 auto;padding:0 18px;">
+  <a class="backbtn" href="/zhenti-cat-basic">← 返回基础题列表</a>
+</div>
+
+<div class="phead">
+  <h1>公共英语基础卷一</h1>
+  <p class="psub">基础过关（原创命题）</p>
+  <div class="pmeta">
+    <span>来源：<b>按考纲原创命题 · 难度低于真题</b></span>
+    <span>满分：<b>150 分</b></span>
+    <span>时长：<b>120 分钟</b></span>
+    <span>题量：<b>70 题</b></span>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tabbtn active" data-tab="paper">试卷</button>
+  <button class="tabbtn" data-tab="ans">答案与解析</button>
+  <span class="grow"></span>
+  <button class="printbtn" id="btnPrint">打印整卷</button>
+</div>
+
+<div id="pane-paper">
+
+<div class="sheet">
+  <div class="p-head">
+    <h1>公共英语基础卷一<span class="sp">·</span>基础过关（原创命题）</h1>
+    <p class="p-meta">公共英语&nbsp;&nbsp;满分 150 分 · 考试时间 120 分钟</p>
+  </div>
+
+  <div class="p-fields">
+    <span>姓名：<b class="blank-line"></b></span>
+    <span>准考证号：<b class="blank-line w2"></b></span>
+    <span>得分：<b class="blank-line"></b></span>
+  </div>
+
+  <div class="p-notes">
+    <p>本卷题型、题量、分值、时间与 2025 年真题完全一致，只降低了词汇与句子难度。</p><p>客观题答案在「答案与解析」页；作文请先写在纸上，再对照参考范文。</p>
+  </div>
+
+<h2 class="sec">Part I　阅读理解<span class="pt">4 篇 · 20 题 · 40 分</span></h2>
+<p class="dir">Directions: There are 4 passages in this part. Each passage is followed by some questions or incomplete statements. For each of them there are 4 choices marked A, B, C and D. You should decide on the best choice.</p>
+<div class="psg">
+<p class="pname">Passage 1</p>
+<p>Tom is a 19-year-old college student. Last summer, he found a part-time job in a small bookshop near his school. He worked four hours a day and earned 15 yuan an hour.</p>
+<p>At first, Tom thought the job was easy: he only had to put books on the shelves and help customers find what they wanted. But after a week, he changed his mind. Some customers asked for books he had never heard of. Others wanted a book but did not know the writer's name. Tom learned to ask questions and to use the computer to search.</p>
+<p>The best part of the job was the quiet hours in the afternoon. When few people came in, Tom could read the books he liked. He says the money was useful, but the habit of reading was more important. This summer, he plans to go back to the same shop.</p>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">1.</span>What did Tom do last summer?</p>
+  <div class="opts c2"><span class="o"><i>A.</i>He worked in a bookshop.</span><span class="o"><i>B.</i>He taught in a school.</span><span class="o"><i>C.</i>He travelled with friends.</span><span class="o"><i>D.</i>He studied in a library.</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">2.</span>How much could Tom earn a day?</p>
+  <div class="opts c2"><span class="o"><i>A.</i>15 yuan.</span><span class="o"><i>B.</i>30 yuan.</span><span class="o"><i>C.</i>60 yuan.</span><span class="o"><i>D.</i>75 yuan.</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">3.</span>Why did Tom change his mind after a week?</p>
+  <div class="opts c1"><span class="o"><i>A.</i>The pay was too low.</span><span class="o"><i>B.</i>The job was harder than he thought.</span><span class="o"><i>C.</i>The shop was too far away.</span><span class="o"><i>D.</i>He did not like the books.</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">4.</span>What did Tom learn to do?</p>
+  <div class="opts c1"><span class="o"><i>A.</i>Write books for children.</span><span class="o"><i>B.</i>Repair old books.</span><span class="o"><i>C.</i>Ask questions and use the computer.</span><span class="o"><i>D.</i>Teach customers to read.</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">5.</span>What does Tom think is more important than the money?</p>
+  <div class="opts c2"><span class="o"><i>A.</i>The habit of reading.</span><span class="o"><i>B.</i>The friends he made.</span><span class="o"><i>C.</i>The books he bought.</span><span class="o"><i>D.</i>The time he saved.</span></div>
+</div>
+<div class="psg">
+<p class="pname">Passage 2</p>
+<p>Doctors often say that walking is the best exercise. It is easy, cheap and safe. You do not need a gym or special clothes. All you need is a pair of comfortable shoes.</p>
+<p>A 30-minute walk every day can do a lot. It makes the heart stronger and helps control weight. It also makes people feel happier, because the body produces something good for the mind when we move.</p>
+<p>Where can you walk? Anywhere. You can walk to school, to the market, or just around your neighbourhood. If the weather is bad, you can walk inside a shopping centre or use stairs instead of the lift.</p>
+<p>Some people say they have no time. But 30 minutes is only two percent of a day. Try to walk after dinner, or get off the bus one stop earlier. Small changes are easier to keep than big plans.</p>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">6.</span>What do doctors call the best exercise?</p>
+  <div class="opts c2"><span class="o"><i>A.</i>Swimming.</span><span class="o"><i>B.</i>Walking.</span><span class="o"><i>C.</i>Running.</span><span class="o"><i>D.</i>Cycling.</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">7.</span>What do you need for walking?</p>
+  <div class="opts c2"><span class="o"><i>A.</i>A gym.</span><span class="o"><i>B.</i>Special clothes.</span><span class="o"><i>C.</i>Comfortable shoes.</span><span class="o"><i>D.</i>A coach.</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">8.</span>Why does walking make people feel happier?</p>
+  <div class="opts c1"><span class="o"><i>A.</i>Because it is cheap.</span><span class="o"><i>B.</i>Because they walk with friends.</span><span class="o"><i>C.</i>Because the body produces something good for the mind.</span><span class="o"><i>D.</i>Because they can walk in a shopping centre.</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">9.</span>What can you do when the weather is bad?</p>
+  <div class="opts c2"><span class="o"><i>A.</i>Stop walking for a week.</span><span class="o"><i>B.</i>Walk inside a shopping centre.</span><span class="o"><i>C.</i>Walk faster than usual.</span><span class="o"><i>D.</i>Walk only in the morning.</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">10.</span>What is the writer&#x27;s advice?</p>
+  <div class="opts c2"><span class="o"><i>A.</i>Make small changes in daily life.</span><span class="o"><i>B.</i>Walk for two hours a day.</span><span class="o"><i>C.</i>Never take a bus.</span><span class="o"><i>D.</i>Buy expensive sports shoes.</span></div>
+</div>
+<div class="psg">
+<p class="pname">Passage 3</p>
+<p>In a small village in Guizhou, there is a library with more than 8,000 books. Ten years ago, the village had no library at all. Children had to walk two hours to the town to borrow a book.</p>
+<p>In 2015, a teacher named Li Ming started to collect books. He wrote letters to schools and companies in big cities. Many people sent books and money. Villagers gave an old house, and students painted the walls themselves.</p>
+<p>Today, the library opens every afternoon. About 40 children come each day. Some do homework there, and some read stories. Older students help the younger ones with their reading.</p>
+<p>Li Ming says the library is not only about books. "It tells children that people outside the village care about them," he says. Next year, he hopes to add a small computer room.</p>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">11.</span>Where is the library?</p>
+  <div class="opts c2"><span class="o"><i>A.</i>In a big city.</span><span class="o"><i>B.</i>In a small village in Guizhou.</span><span class="o"><i>C.</i>In a school in Beijing.</span><span class="o"><i>D.</i>In a town near Shanghai.</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">12.</span>What was the problem ten years ago?</p>
+  <div class="opts c1"><span class="o"><i>A.</i>The village had no library and children walked far to borrow books.</span><span class="o"><i>B.</i>There were too many books in the village.</span><span class="o"><i>C.</i>The library was too small for the children.</span><span class="o"><i>D.</i>Children did not like reading at all.</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">13.</span>Who started to collect books?</p>
+  <div class="opts c2"><span class="o"><i>A.</i>A student.</span><span class="o"><i>B.</i>A villager.</span><span class="o"><i>C.</i>A teacher named Li Ming.</span><span class="o"><i>D.</i>A company in a big city.</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">14.</span>How many children come to the library each day?</p>
+  <div class="opts c2"><span class="o"><i>A.</i>About 8.</span><span class="o"><i>B.</i>About 20.</span><span class="o"><i>C.</i>About 40.</span><span class="o"><i>D.</i>About 80.</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">15.</span>What does Li Ming think the library gives the children?</p>
+  <div class="opts c1"><span class="o"><i>A.</i>Money for their families.</span><span class="o"><i>B.</i>The feeling that people care about them.</span><span class="o"><i>C.</i>A computer for each child.</span><span class="o"><i>D.</i>A chance to leave the village.</span></div>
+</div>
+<div class="psg">
+<p class="pname">Passage 4</p>
+<p>Good notes help you remember what the teacher says. But many students write too much or too little. Here are three simple ideas.</p>
+<p>First, write down the main idea, not every word. If you try to write everything, you will miss the next point.</p>
+<p>Second, use your own words. When you copy a sentence from the book, your brain does not work hard. When you say it in a simpler way, you understand it better.</p>
+<p>Third, leave some space on the page. After class, you can add examples or questions in that space. Notes are not finished when the class ends; they become useful when you review them.</p>
+<p>Finally, review your notes the same day. Five minutes is enough. If you wait a week, you may not remember why you wrote something.</p>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">16.</span>What happens if you try to write every word?</p>
+  <div class="opts c2"><span class="o"><i>A.</i>You will write better notes.</span><span class="o"><i>B.</i>You will miss the next point.</span><span class="o"><i>C.</i>You will finish the class earlier.</span><span class="o"><i>D.</i>You will remember more.</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">17.</span>Why should you use your own words?</p>
+  <div class="opts c1"><span class="o"><i>A.</i>Because it is faster.</span><span class="o"><i>B.</i>Because the teacher asks you to.</span><span class="o"><i>C.</i>Because it helps you understand better.</span><span class="o"><i>D.</i>Because your notes look nicer.</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">18.</span>Why should you leave some space on the page?</p>
+  <div class="opts c1"><span class="o"><i>A.</i>To write the date.</span><span class="o"><i>B.</i>To add examples or questions later.</span><span class="o"><i>C.</i>To draw pictures.</span><span class="o"><i>D.</i>To keep the page clean.</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">19.</span>When should you review your notes?</p>
+  <div class="opts c2"><span class="o"><i>A.</i>The same day.</span><span class="o"><i>B.</i>After a week.</span><span class="o"><i>C.</i>Before the exam only.</span><span class="o"><i>D.</i>At the end of the term.</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">20.</span>What is the passage mainly about?</p>
+  <div class="opts c2"><span class="o"><i>A.</i>How to listen to the teacher.</span><span class="o"><i>B.</i>Three ideas for better notes.</span><span class="o"><i>C.</i>Why students forget things.</span><span class="o"><i>D.</i>How to pass an exam.</span></div>
+</div>
+<h2 class="sec">Part II　完形填空<span class="pt">1 篇 · 20 空 · 20 分</span></h2>
+<p class="dir">Directions: There are 20 blanks in the following passage. For each blank there are four choices marked A, B, C and D. You should choose the ONE that best fits into the passage.</p>
+<div class="psg"><p>Last Saturday, my family went to the beach. It was my little sister's first time to see the sea. She was so excited <span class="gap">21</span> she could not sleep the night before.</p><p>We left home at seven in the morning. The road was busy, <span class="gap">22</span> we still arrived before ten. When my sister saw the blue water, she ran <span class="gap">23</span> the sand and shouted. My father taught <span class="gap">24</span> how to swim. He said, "Don't be afraid. The water is not <span class="gap">25</span> deep here." After an hour, she could swim a little.</p><p>At noon we sat under an umbrella and ate our sandwiches. My mother had made <span class="gap">26</span> of them, so we gave some to a family next to <span class="gap">27</span>. They were from <span class="gap">28</span> city, and we talked for a long time. The father told us that his daughter also wanted to learn to <span class="gap">29</span>.</p><p>In the afternoon, the wind became stronger. We decided to go home <span class="gap">30</span> it got cold. On the way back, my sister fell asleep in the car. She was very <span class="gap">31</span> after a long day.</p><p>I think it was <span class="gap">32</span> best day of the summer. We did not buy anything expensive, and we did not go to a famous place. <span class="gap">33</span>, we were together, and that was enough. Next year, we <span class="gap">34</span> come again. My sister has already asked <span class="gap">35</span> we can bring her best friend.</p><p>When we got home, my mother made some tea. We sat in the kitchen and looked at the photos on the phone. My father said, "We should do this more often." Everyone agreed. Sometimes a simple day <span class="gap">36</span> a family happy for a long time.</p><p>Now, every time I see the sea in a picture, I remember that Saturday. I remember the sound of the water and the <span class="gap">37</span> on my sister's face. I also remember <span class="gap">38</span> my father said on the way home: "Time goes fast. Enjoy it <span class="gap">39</span> you can." I think he is right, and I will try to <span class="gap">40</span> more time with my family.</p></div>
+<div class="cloze-opts">
+<div class="cl"><span class="no">21.</span><span class="co"><i>A.</i>that</span><span class="co"><i>B.</i>than</span><span class="co"><i>C.</i>as</span><span class="co"><i>D.</i>what</span></div>
+<div class="cl"><span class="no">22.</span><span class="co"><i>A.</i>and</span><span class="co"><i>B.</i>but</span><span class="co"><i>C.</i>so</span><span class="co"><i>D.</i>or</span></div>
+<div class="cl"><span class="no">23.</span><span class="co"><i>A.</i>on</span><span class="co"><i>B.</i>in</span><span class="co"><i>C.</i>at</span><span class="co"><i>D.</i>by</span></div>
+<div class="cl"><span class="no">24.</span><span class="co"><i>A.</i>she</span><span class="co"><i>B.</i>her</span><span class="co"><i>C.</i>hers</span><span class="co"><i>D.</i>herself</span></div>
+<div class="cl"><span class="no">25.</span><span class="co"><i>A.</i>too</span><span class="co"><i>B.</i>very</span><span class="co"><i>C.</i>so</span><span class="co"><i>D.</i>much</span></div>
+<div class="cl"><span class="no">26.</span><span class="co"><i>A.</i>few</span><span class="co"><i>B.</i>little</span><span class="co"><i>C.</i>much</span><span class="co"><i>D.</i>a lot</span></div>
+<div class="cl"><span class="no">27.</span><span class="co"><i>A.</i>we</span><span class="co"><i>B.</i>us</span><span class="co"><i>C.</i>our</span><span class="co"><i>D.</i>ours</span></div>
+<div class="cl"><span class="no">28.</span><span class="co"><i>A.</i>other</span><span class="co"><i>B.</i>another</span><span class="co"><i>C.</i>the other</span><span class="co"><i>D.</i>others</span></div>
+<div class="cl"><span class="no">29.</span><span class="co"><i>A.</i>swim</span><span class="co"><i>B.</i>swims</span><span class="co"><i>C.</i>swimming</span><span class="co"><i>D.</i>swam</span></div>
+<div class="cl"><span class="no">30.</span><span class="co"><i>A.</i>before</span><span class="co"><i>B.</i>after</span><span class="co"><i>C.</i>until</span><span class="co"><i>D.</i>while</span></div>
+<div class="cl"><span class="no">31.</span><span class="co"><i>A.</i>happy</span><span class="co"><i>B.</i>angry</span><span class="co"><i>C.</i>tired</span><span class="co"><i>D.</i>hungry</span></div>
+<div class="cl"><span class="no">32.</span><span class="co"><i>A.</i>a</span><span class="co"><i>B.</i>an</span><span class="co"><i>C.</i>the</span><span class="co"><i>D.</i>／</span></div>
+<div class="cl"><span class="no">33.</span><span class="co"><i>A.</i>However</span><span class="co"><i>B.</i>But</span><span class="co"><i>C.</i>Instead</span><span class="co"><i>D.</i>Because</span></div>
+<div class="cl"><span class="no">34.</span><span class="co"><i>A.</i>will</span><span class="co"><i>B.</i>would</span><span class="co"><i>C.</i>can</span><span class="co"><i>D.</i>may</span></div>
+<div class="cl"><span class="no">35.</span><span class="co"><i>A.</i>that</span><span class="co"><i>B.</i>if</span><span class="co"><i>C.</i>what</span><span class="co"><i>D.</i>which</span></div>
+<div class="cl"><span class="no">36.</span><span class="co"><i>A.</i>make</span><span class="co"><i>B.</i>makes</span><span class="co"><i>C.</i>making</span><span class="co"><i>D.</i>made</span></div>
+<div class="cl"><span class="no">37.</span><span class="co"><i>A.</i>sound</span><span class="co"><i>B.</i>smile</span><span class="co"><i>C.</i>voice</span><span class="co"><i>D.</i>noise</span></div>
+<div class="cl"><span class="no">38.</span><span class="co"><i>A.</i>that</span><span class="co"><i>B.</i>which</span><span class="co"><i>C.</i>what</span><span class="co"><i>D.</i>how</span></div>
+<div class="cl"><span class="no">39.</span><span class="co"><i>A.</i>when</span><span class="co"><i>B.</i>while</span><span class="co"><i>C.</i>before</span><span class="co"><i>D.</i>after</span></div>
+<div class="cl"><span class="no">40.</span><span class="co"><i>A.</i>take</span><span class="co"><i>B.</i>spend</span><span class="co"><i>C.</i>cost</span><span class="co"><i>D.</i>pay</span></div>
+</div>
+<h2 class="sec">Part III　判断正误<span class="pt">1 篇 · 5 题 · 10 分</span></h2>
+<p class="dir">Directions: Read the following passage with 5 statements attached to it. Mark A (TRUE) if the statement agrees with the information given in the passage; mark B (FALSE) if the statement contradicts the information given in the passage.</p>
+<div class="psg"><p>Last term, our school started a recycling program. Every classroom got three boxes: one for paper, one for bottles and one for other rubbish. At first, many students put things in the wrong box, so the school asked two students in each class to help.</p><p>After one month, the program began to work. The school sold the paper and bottles and used the money to buy new basketballs. In three months, the school collected more than two tons of paper.</p><p>Some students still find it difficult. They say there is not enough time between classes to sort the rubbish. The school is now thinking about putting the boxes in the hallway, so students can use them after lunch.</p><p>Teachers are happy with the change. One teacher said, "The program teaches students to think about the environment every day, not just on Earth Day."</p></div>
+<div class="q tf">
+  <p class="qline"><span class="no">41.</span>Every classroom got three boxes for different kinds of rubbish.</p>
+  <p class="tfopt">A. TRUE&nbsp;&nbsp;&nbsp;&nbsp;B. FALSE</p>
+</div>
+<div class="q tf">
+  <p class="qline"><span class="no">42.</span>The money from the paper and bottles was used to buy new basketballs.</p>
+  <p class="tfopt">A. TRUE&nbsp;&nbsp;&nbsp;&nbsp;B. FALSE</p>
+</div>
+<div class="q tf">
+  <p class="qline"><span class="no">43.</span>In three months, the school collected more than twenty tons of paper.</p>
+  <p class="tfopt">A. TRUE&nbsp;&nbsp;&nbsp;&nbsp;B. FALSE</p>
+</div>
+<div class="q tf">
+  <p class="qline"><span class="no">44.</span>All the students think the program is easy to follow.</p>
+  <p class="tfopt">A. TRUE&nbsp;&nbsp;&nbsp;&nbsp;B. FALSE</p>
+</div>
+<div class="q tf">
+  <p class="qline"><span class="no">45.</span>The school may move the boxes to the hallway to give students more time.</p>
+  <p class="tfopt">A. TRUE&nbsp;&nbsp;&nbsp;&nbsp;B. FALSE</p>
+</div>
+<h2 class="sec">Part IV　翻译<span class="pt">40 分</span></h2>
+<h3 class="sub">Section A　英译汉选择<span class="pt">5 题 · 10 分</span></h3>
+<p class="dir">Directions: Each sentence is followed by four choices of suggested translation marked A, B, C and D. Decide on the best choice.</p>
+<div class="q">
+  <p class="qline"><span class="no">46.</span>She goes to school by bike every day.</p>
+  <div class="opts c2"><span class="o"><i>A.</i>她每天骑自行车上学。</span><span class="o"><i>B.</i>她每天坐公交车上学。</span><span class="o"><i>C.</i>她每天步行去学校。</span><span class="o"><i>D.</i>她每天开车送孩子上学。</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">47.</span>It is very kind of you to help me.</p>
+  <div class="opts c2"><span class="o"><i>A.</i>你应该帮助我。</span><span class="o"><i>B.</i>你能帮我真是太好了。</span><span class="o"><i>C.</i>你帮助我很困难。</span><span class="o"><i>D.</i>我不需要你的帮助。</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">48.</span>The film was so interesting that we watched it twice.</p>
+  <div class="opts c2"><span class="o"><i>A.</i>电影太无聊了，我们看了一半就走。</span><span class="o"><i>B.</i>这部电影很有趣，我们看了两遍。</span><span class="o"><i>C.</i>我们看了两遍电影才知道意思。</span><span class="o"><i>D.</i>电影很长，我们只看了两遍。</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">49.</span>I have lived in this city for ten years.</p>
+  <div class="opts c2"><span class="o"><i>A.</i>我十年前住在这座城市。</span><span class="o"><i>B.</i>我将在这座城市住十年。</span><span class="o"><i>C.</i>我在这座城市住了十年。</span><span class="o"><i>D.</i>我离开这座城市已经十年了。</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">50.</span>Don&#x27;t forget to close the window before you leave.</p>
+  <div class="opts c2"><span class="o"><i>A.</i>离开前别忘了关窗。</span><span class="o"><i>B.</i>离开后请打开窗户。</span><span class="o"><i>C.</i>你走的时候窗户是关着的。</span><span class="o"><i>D.</i>别忘了在关窗前离开。</span></div>
+</div>
+<h3 class="sub">Section B　选词填空<span class="pt">1 篇 · 5 空 · 15 分</span></h3>
+<p class="dir">Directions: There is a passage with 5 blanks. Select the best choice for each blank from the list. Each choice may be used only once.</p>
+<p class="hint">中文提示：我家的狗叫豆豆，今年三岁。它每天早上陪我跑步，晚上在门口等我回家。它不会说话，但总能看出我心情不好。</p>
+<div class="wordbox"><span class="w"><b>A</b>waiting</span><span class="w"><b>B</b>follows</span><span class="w"><b>C</b>tell</span><span class="w"><b>D</b>until</span><span class="w"><b>E</b>friend</span><span class="w"><b>F</b>leaves</span><span class="w"><b>G</b>before</span><span class="w"><b>H</b>near</span><span class="w"><b>I</b>see</span><span class="w"><b>J</b>quietly</span></div>
+<div class="psg"><p>My dog is called Doudou. He is three years old and has short brown hair. Every morning, he <span class="gap">51</span> me to the park. I run slowly, and he runs around me. When I come home in the evening, he is always <span class="gap">52</span> at the door. He cannot speak, but he can <span class="gap">53</span> when I am unhappy. Then he puts his head on my leg and stays there <span class="gap">54</span> I feel better. My parents say a dog is a lot of work, and that is true. But for me, he is also the best <span class="gap">55</span> in the world.</p></div>
+<h3 class="sub">Section C　汉译英<span class="pt">5 句 · 15 分</span></h3>
+<p class="dir">Directions: Translate the following sentences into English.</p>
+<div class="q ce">
+  <p class="qline"><span class="no">56.</span>他每天早上六点起床。</p>
+  <div class="lines" style="--n:2"></div>
+</div>
+<div class="q ce">
+  <p class="qline"><span class="no">57.</span>这本书很有趣，我想再读一遍。</p>
+  <div class="lines" style="--n:2"></div>
+</div>
+<div class="q ce">
+  <p class="qline"><span class="no">58.</span>我们学校有很多学生喜欢打篮球。</p>
+  <div class="lines" style="--n:2"></div>
+</div>
+<div class="q ce">
+  <p class="qline"><span class="no">59.</span>昨天天气很好，我们去公园散步了。</p>
+  <div class="lines" style="--n:2"></div>
+</div>
+<div class="q ce">
+  <p class="qline"><span class="no">60.</span>请告诉我你的电话号码。</p>
+  <div class="lines" style="--n:2"></div>
+</div>
+<h2 class="sec">Part V　改错<span class="pt">10 题 · 20 分</span></h2>
+<p class="dir">Directions: Each sentence has 4 underlined parts marked A, B, C and D. Identify the incorrect part.</p>
+<div class="q err">
+  <p class="qline"><span class="no">61.</span>She <u class="seg">go<b class="lbl">A</b></u> <u class="seg">to school<b class="lbl">B</b></u> <u class="seg">by bus<b class="lbl">C</b></u> <u class="seg">every day<b class="lbl">D</b></u>.</p>
+</div>
+<div class="q err">
+  <p class="qline"><span class="no">62.</span>There <u class="seg">are<b class="lbl">A</b></u> <u class="seg">many<b class="lbl">B</b></u> <u class="seg">book<b class="lbl">C</b></u> <u class="seg">on the desk<b class="lbl">D</b></u>.</p>
+</div>
+<div class="q err">
+  <p class="qline"><span class="no">63.</span>She <u class="seg">doesn't<b class="lbl">A</b></u> <u class="seg">likes<b class="lbl">B</b></u> <u class="seg">playing<b class="lbl">C</b></u> <u class="seg">football<b class="lbl">D</b></u>.</p>
+</div>
+<div class="q err">
+  <p class="qline"><span class="no">64.</span>I am <u class="seg">very<b class="lbl">A</b></u> <u class="seg">interested<b class="lbl">B</b></u> <u class="seg">in<b class="lbl">C</b></u> <u class="seg">play music<b class="lbl">D</b></u>.</p>
+</div>
+<div class="q err">
+  <p class="qline"><span class="no">65.</span>My father <u class="seg">buy<b class="lbl">A</b></u> <u class="seg">a new car<b class="lbl">B</b></u> <u class="seg">last week<b class="lbl">C</b></u> <u class="seg">for my mother<b class="lbl">D</b></u>.</p>
+</div>
+<div class="q err">
+  <p class="qline"><span class="no">66.</span>The <u class="seg">children<b class="lbl">A</b></u> <u class="seg">is<b class="lbl">B</b></u> <u class="seg">playing<b class="lbl">C</b></u> <u class="seg">in the garden<b class="lbl">D</b></u>.</p>
+</div>
+<div class="q err">
+  <p class="qline"><span class="no">67.</span>He is good at <u class="seg">basketball<b class="lbl">A</b></u> <u class="seg">and<b class="lbl">B</b></u> <u class="seg">play<b class="lbl">C</b></u> <u class="seg">football<b class="lbl">D</b></u>.</p>
+</div>
+<div class="q err">
+  <p class="qline"><span class="no">68.</span>We should <u class="seg">listen<b class="lbl">A</b></u> <u class="seg">to<b class="lbl">B</b></u> <u class="seg">the teacher<b class="lbl">C</b></u> <u class="seg">careful<b class="lbl">D</b></u>.</p>
+</div>
+<div class="q err">
+  <p class="qline"><span class="no">69.</span>I <u class="seg">have<b class="lbl">A</b></u> <u class="seg">finish<b class="lbl">B</b></u> <u class="seg">the work<b class="lbl">C</b></u> <u class="seg">already<b class="lbl">D</b></u>.</p>
+</div>
+<div class="q err">
+  <p class="qline"><span class="no">70.</span>My sister <u class="seg">is<b class="lbl">A</b></u> <u class="seg">good<b class="lbl">B</b></u> <u class="seg">at<b class="lbl">C</b></u> <u class="seg">sing<b class="lbl">D</b></u>.</p>
+</div>
+<h2 class="sec">Part VI　写作<span class="pt">1 篇 · 20 分</span></h2>
+<p class="dir">Directions: Write a composition of no less than 120 words on the topic below.</p>
+<div class="writing">
+  <p class="wtitle">「My Favorite Way to Relax」</p>
+  <p class="wmat">学习压力大的时候，每个人都有自己的放松方式。请写一篇短文，内容包括：① 你最常用的放松方式是什么；② 为什么它能让你放松；③ 你建议同学怎样找到适合自己的方式。</p>
+  <p class="whint">提示：三段式——先说方式，再讲原因（两三点），最后给建议。可用 First / Second / Finally 分层。</p>
+  <div class="lines" style="--n:16"></div>
+</div>
+</div>
+</div>
+
+<div id="pane-ans" hidden>
+<div class="sheet ans">
+<div class="p-head"><h1>公共英语基础卷一<span class="sp">·</span>答案与解析</h1><p class="p-meta">基础过关（原创命题）&nbsp;&nbsp;满分 150 分 · 考试时间 120 分钟</p></div>
+<h2 class="sec">答案速查</h2>
+<div class="qk"><p class="qkname">Part I　阅读理解</p><table class="qkt"><tr><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr><tr><td><b>A</b></td><td><b>C</b></td><td><b>B</b></td><td><b>C</b></td><td><b>A</b></td><td><b>B</b></td><td><b>C</b></td><td><b>C</b></td><td><b>B</b></td><td><b>A</b></td></tr><tr><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th><th>19</th><th>20</th></tr><tr><td><b>B</b></td><td><b>A</b></td><td><b>C</b></td><td><b>C</b></td><td><b>B</b></td><td><b>B</b></td><td><b>C</b></td><td><b>B</b></td><td><b>A</b></td><td><b>B</b></td></tr></table></div>
+<div class="qk"><p class="qkname">Part II　完形填空</p><table class="qkt"><tr><th>21</th><th>22</th><th>23</th><th>24</th><th>25</th><th>26</th><th>27</th><th>28</th><th>29</th><th>30</th></tr><tr><td><b>A</b></td><td><b>B</b></td><td><b>A</b></td><td><b>B</b></td><td><b>A</b></td><td><b>D</b></td><td><b>B</b></td><td><b>B</b></td><td><b>A</b></td><td><b>A</b></td></tr><tr><th>31</th><th>32</th><th>33</th><th>34</th><th>35</th><th>36</th><th>37</th><th>38</th><th>39</th><th>40</th></tr><tr><td><b>C</b></td><td><b>C</b></td><td><b>C</b></td><td><b>A</b></td><td><b>B</b></td><td><b>B</b></td><td><b>B</b></td><td><b>C</b></td><td><b>B</b></td><td><b>B</b></td></tr></table></div>
+<div class="qk"><p class="qkname">Part III　判断正误</p><table class="qkt"><tr><th>41</th><th>42</th><th>43</th><th>44</th><th>45</th></tr><tr><td><b>A</b></td><td><b>A</b></td><td><b>B</b></td><td><b>B</b></td><td><b>A</b></td></tr></table></div>
+<div class="qk"><p class="qkname">Section A　英译汉选择</p><table class="qkt"><tr><th>46</th><th>47</th><th>48</th><th>49</th><th>50</th></tr><tr><td><b>A</b></td><td><b>B</b></td><td><b>B</b></td><td><b>C</b></td><td><b>A</b></td></tr></table></div>
+<div class="qk"><p class="qkname">Section B　选词填空</p><table class="qkt"><tr><th>51</th><th>52</th><th>53</th><th>54</th><th>55</th></tr><tr><td><b>B</b></td><td><b>A</b></td><td><b>C</b></td><td><b>D</b></td><td><b>E</b></td></tr></table></div>
+<div class="qk"><p class="qkname">Part V　改错</p><table class="qkt"><tr><th>61</th><th>62</th><th>63</th><th>64</th><th>65</th><th>66</th><th>67</th><th>68</th><th>69</th><th>70</th></tr><tr><td><b>A</b></td><td><b>C</b></td><td><b>B</b></td><td><b>D</b></td><td><b>A</b></td><td><b>B</b></td><td><b>C</b></td><td><b>D</b></td><td><b>B</b></td><td><b>D</b></td></tr></table></div>
+<h2 class="sec">Part I　阅读理解　解析</h2>
+<div class="a-item"><b>1. A</b><span class="tag">细节理解</span><div class="exp">第一段：he found a part-time job in a small bookshop。</div></div>
+<div class="a-item"><b>2. C</b><span class="tag">数字计算</span><div class="exp">每小时 15 元，每天工作 4 小时，15×4=60 元。</div></div>
+<div class="a-item"><b>3. B</b><span class="tag">细节理解</span><div class="exp">第二段：At first, Tom thought the job was easy… But after a week, he changed his mind，因为顾客的问题他答不上来。</div></div>
+<div class="a-item"><b>4. C</b><span class="tag">细节理解</span><div class="exp">第二段末：Tom learned to ask questions and to use the computer to search。</div></div>
+<div class="a-item"><b>5. A</b><span class="tag">细节理解</span><div class="exp">第三段：the money was useful, but the habit of reading was more important。</div></div>
+<div class="a-item"><b>6. B</b><span class="tag">细节理解</span><div class="exp">第一段：Doctors often say that walking is the best exercise。</div></div>
+<div class="a-item"><b>7. C</b><span class="tag">细节理解</span><div class="exp">第一段末：All you need is a pair of comfortable shoes。</div></div>
+<div class="a-item"><b>8. C</b><span class="tag">细节理解</span><div class="exp">第二段：the body produces something good for the mind when we move。</div></div>
+<div class="a-item"><b>9. B</b><span class="tag">细节理解</span><div class="exp">第三段：If the weather is bad, you can walk inside a shopping centre or use stairs。</div></div>
+<div class="a-item"><b>10. A</b><span class="tag">主旨大意</span><div class="exp">末段：Small changes are easier to keep than big plans，建议把走路放进日常。</div></div>
+<div class="a-item"><b>11. B</b><span class="tag">细节理解</span><div class="exp">第一段：In a small village in Guizhou, there is a library。</div></div>
+<div class="a-item"><b>12. A</b><span class="tag">细节理解</span><div class="exp">第一段：the village had no library at all. Children had to walk two hours…</div></div>
+<div class="a-item"><b>13. C</b><span class="tag">细节理解</span><div class="exp">第二段：a teacher named Li Ming started to collect books。</div></div>
+<div class="a-item"><b>14. C</b><span class="tag">细节理解</span><div class="exp">第三段：About 40 children come each day。</div></div>
+<div class="a-item"><b>15. B</b><span class="tag">推理判断</span><div class="exp">末段：It tells children that people outside the village care about them。</div></div>
+<div class="a-item"><b>16. B</b><span class="tag">细节理解</span><div class="exp">第二段：If you try to write everything, you will miss the next point。</div></div>
+<div class="a-item"><b>17. C</b><span class="tag">细节理解</span><div class="exp">第三段：When you say it in a simpler way, you understand it better。</div></div>
+<div class="a-item"><b>18. B</b><span class="tag">细节理解</span><div class="exp">第四段：After class, you can add examples or questions in that space。</div></div>
+<div class="a-item"><b>19. A</b><span class="tag">细节理解</span><div class="exp">末段：review your notes the same day。</div></div>
+<div class="a-item"><b>20. B</b><span class="tag">主旨大意</span><div class="exp">首段说 Here are three simple ideas，后文分三点讲怎么做笔记。</div></div>
+<h2 class="sec">Part II　完形填空　解析</h2>
+<div class="a-item"><b>21. A</b><span class="tag">so…that</span><div class="exp">so + 形容词 + that 引导结果状语从句：so excited that she could not sleep。</div></div>
+<div class="a-item"><b>22. B</b><span class="tag">连词</span><div class="exp">路很堵，但还是十点前到了，前后转折用 but。</div></div>
+<div class="a-item"><b>23. A</b><span class="tag">介词</span><div class="exp">ran on the sand 在沙滩上跑；in 表示在……里面，不合语境。</div></div>
+<div class="a-item"><b>24. B</b><span class="tag">代词</span><div class="exp">taught sb. how to swim，动词后用宾格 her。</div></div>
+<div class="a-item"><b>25. A</b><span class="tag">副词</span><div class="exp">not too deep 不太深；too 与否定连用表示“不太……”。</div></div>
+<div class="a-item"><b>26. D</b><span class="tag">数量表达</span><div class="exp">a lot of them 很多三明治；few 修饰可数名词但表否定，little 修饰不可数。</div></div>
+<div class="a-item"><b>27. B</b><span class="tag">代词</span><div class="exp">介词 to 后用宾格 us：next to us 在我们旁边。</div></div>
+<div class="a-item"><b>28. B</b><span class="tag">限定词</span><div class="exp">another city 另一座城市；other 后接复数或 the，others 不能修饰名词。</div></div>
+<div class="a-item"><b>29. A</b><span class="tag">不定式</span><div class="exp">learn to do sth.，to 后接动词原形 swim。</div></div>
+<div class="a-item"><b>30. A</b><span class="tag">连词</span><div class="exp">在变冷之前回家，用 before 引导时间状语从句。</div></div>
+<div class="a-item"><b>31. C</b><span class="tag">形容词</span><div class="exp">玩了一整天后在车上睡着，说明很累，用 tired。</div></div>
+<div class="a-item"><b>32. C</b><span class="tag">冠词</span><div class="exp">最高级 best 前用定冠词 the。</div></div>
+<div class="a-item"><b>33. C</b><span class="tag">副词</span><div class="exp">前句说没买贵的东西、没去有名的地方，后句转折“相反，我们在一起就够了”，用 Instead。</div></div>
+<div class="a-item"><b>34. A</b><span class="tag">时态</span><div class="exp">Next year 表示将来，用 will come。</div></div>
+<div class="a-item"><b>35. B</b><span class="tag">宾语从句</span><div class="exp">ask if… 问是否……，引导一般疑问意义的宾语从句。</div></div>
+<div class="a-item"><b>36. B</b><span class="tag">主谓一致</span><div class="exp">主语 a simple day 是单数，谓语用 makes。</div></div>
+<div class="a-item"><b>37. B</b><span class="tag">名词辨析</span><div class="exp">on my sister&#x27;s face 提示是“笑容”，用 smile。</div></div>
+<div class="a-item"><b>38. C</b><span class="tag">宾语从句</span><div class="exp">remember 后接宾语从句，said 缺宾语，用 what。</div></div>
+<div class="a-item"><b>39. B</b><span class="tag">连词</span><div class="exp">while you can 趁你还能的时候，while 引导时间状语从句。</div></div>
+<div class="a-item"><b>40. B</b><span class="tag">动词辨析</span><div class="exp">spend time with sb. 与某人共度时光；take 常用于 It takes…，cost 主语是物。</div></div>
+<h2 class="sec">Part III　判断正误　解析</h2>
+<div class="a-item"><b>41. A</b><span class="tag">细节比对</span><div class="exp">第一段：Every classroom got three boxes: one for paper, one for bottles and one for other rubbish。</div></div>
+<div class="a-item"><b>42. A</b><span class="tag">细节比对</span><div class="exp">第二段：used the money to buy new basketballs。</div></div>
+<div class="a-item"><b>43. B</b><span class="tag">数字核对</span><div class="exp">原文是 more than two tons（两吨多），不是二十吨。</div></div>
+<div class="a-item"><b>44. B</b><span class="tag">细节比对</span><div class="exp">第三段：Some students still find it difficult，并非所有学生都觉得容易。</div></div>
+<div class="a-item"><b>45. A</b><span class="tag">细节比对</span><div class="exp">第三段末：The school is now thinking about putting the boxes in the hallway。</div></div>
+<h2 class="sec">Section A　英译汉选择　解析</h2>
+<div class="a-item"><b>46. A</b><span class="tag">固定搭配</span><div class="exp">by bike 骑自行车；go to school 上学。</div></div>
+<div class="a-item"><b>47. B</b><span class="tag">固定句型</span><div class="exp">It is kind of sb. to do sth. 某人做某事真是太好了。</div></div>
+<div class="a-item"><b>48. B</b><span class="tag">so…that</span><div class="exp">so + 形容词 + that 如此……以至于……；twice 两遍。</div></div>
+<div class="a-item"><b>49. C</b><span class="tag">现在完成时</span><div class="exp">have lived … for ten years 表示“已经住了十年”，动作持续到现在。</div></div>
+<div class="a-item"><b>50. A</b><span class="tag">祈使句</span><div class="exp">Don&#x27;t forget to do 别忘了做；before you leave 在你离开之前。</div></div>
+<h2 class="sec">Section B　选词填空　解析</h2>
+<div class="a-item"><b>51. B</b><span class="tag">动词</span><div class="exp">主语 he 是第三人称单数，用 follows（跟着我）。</div></div>
+<div class="a-item"><b>52. A</b><span class="tag">现在分词</span><div class="exp">is always waiting at the door 一直在门口等，现在进行时表持续状态。</div></div>
+<div class="a-item"><b>53. C</b><span class="tag">情态动词后</span><div class="exp">can 后接动词原形，tell 表示“分辨、看出”。</div></div>
+<div class="a-item"><b>54. D</b><span class="tag">连词</span><div class="exp">stays there until I feel better 待到我心情好起来。</div></div>
+<div class="a-item"><b>55. E</b><span class="tag">名词</span><div class="exp">the best friend in the world 世界上最好的朋友。</div></div>
+<h2 class="sec">Section C　汉译英　解析</h2>
+<div class="a-item"><b>56.</b><div class="ref">参考译文：He gets up at six every morning.</div><span class="tag">一般现在时</span><div class="exp">主语第三人称单数，动词加 s；at six 表示时间点。</div></div>
+<div class="a-item"><b>57.</b><div class="ref">参考译文：This book is very interesting, and I want to read it again.</div><span class="tag">并列句</span><div class="exp">interesting 修饰物；read it again 再读一遍。</div></div>
+<div class="a-item"><b>58.</b><div class="ref">参考译文：Many students in our school like playing basketball.</div><span class="tag">like doing</span><div class="exp">like doing sth. 喜欢做某事；many students 作主语。</div></div>
+<div class="a-item"><b>59.</b><div class="ref">参考译文：The weather was fine yesterday, and we went for a walk in the park.</div><span class="tag">一般过去时</span><div class="exp">时间 yesterday 决定用过去时；go for a walk 散步。</div></div>
+<div class="a-item"><b>60.</b><div class="ref">参考译文：Please tell me your phone number.</div><span class="tag">双宾语</span><div class="exp">tell sb. sth. 告诉某人某事；祈使句用动词原形。</div></div>
+<h2 class="sec">Part V　改错　解析</h2>
+<div class="a-item"><b>61. A → goes</b><span class="tag">主谓一致</span><div class="exp">主语 She 是第三人称单数，一般现在时动词加 es：goes。</div></div>
+<div class="a-item"><b>62. C → books</b><span class="tag">名词复数</span><div class="exp">many 后接可数名词复数，book 应为 books。</div></div>
+<div class="a-item"><b>63. B → like</b><span class="tag">助动词后原形</span><div class="exp">doesn&#x27;t 后接动词原形，likes 应为 like。</div></div>
+<div class="a-item"><b>64. D → playing</b><span class="tag">介词后动名词</span><div class="exp">介词 in 后接动名词，play 应为 playing。</div></div>
+<div class="a-item"><b>65. A → bought</b><span class="tag">一般过去时</span><div class="exp">last week 表示过去，用过去式 bought。</div></div>
+<div class="a-item"><b>66. B → are</b><span class="tag">主谓一致</span><div class="exp">The children 是复数，be 动词用 are。</div></div>
+<div class="a-item"><b>67. C → playing</b><span class="tag">并列结构</span><div class="exp">and 连接 basketball 与 play，两者形式要一致，此处应为动名词 playing。</div></div>
+<div class="a-item"><b>68. D → carefully</b><span class="tag">副词</span><div class="exp">修饰动词 listen 要用副词 carefully。</div></div>
+<div class="a-item"><b>69. B → finished</b><span class="tag">现在完成时</span><div class="exp">have 后接过去分词 finished。</div></div>
+<div class="a-item"><b>70. D → singing</b><span class="tag">介词后动名词</span><div class="exp">be good at 中 at 是介词，后接动名词 singing。</div></div>
+<h2 class="sec">写作　参考范文</h2>
+<div class="a-item"><b>My Favorite Way to Relax</b><div class="exp">以下为本站编写的参考范文，不是考试院公布的范文，仅用于对照结构与用词。</div>
+<ul class="outline"><li>第一段：点明自己最常用的放松方式（如散步、听音乐、打球）。</li><li>第二段：两三条理由——让大脑休息、身体动起来、有成就感。</li><li>第三段：建议同学多试几种，找到能坚持的那种。</li></ul>
+<div class="model">When I feel tired after a long day of study, I usually go for a walk. It is the simplest way to relax, and it costs nothing.
+
+First, walking gives my eyes and my brain a rest. After looking at a screen for hours, I need to see trees and sky. Second, my body moves, and I breathe more deeply, so I feel fresh when I come back. Finally, walking is easy to start. I do not need a gym, a partner or special clothes; I only need to put on my shoes and go out.
+
+I suggest that everyone try a few different ways and see which one fits. The best way to relax is not the most popular one, but the one you can keep doing.</div></div>
+</div>
+</div>
+
+<script>
+(function(){
+  var btns = [].slice.call(document.querySelectorAll('.tabbtn'));
+  var panes = { paper: document.getElementById('pane-paper'), ans: document.getElementById('pane-ans') };
+  function show(name){
+    btns.forEach(function(b){ b.classList.toggle('active', b.dataset.tab === name); });
+    Object.keys(panes).forEach(function(k){ panes[k].hidden = (k !== name); });
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.tab); }); });
+  var bp = document.getElementById('btnPrint');
+  if(bp) bp.addEventListener('click', function(){
+    show('paper');
+    setTimeout(function(){ window.print(); }, 60);
+  });
+  if(location.search.indexOf('tab=ans') > -1) show('ans');
+})();
+</script>
+
+</body>
+</html>

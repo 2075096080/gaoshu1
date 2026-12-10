@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2f6fed">
+<title>2025 年河南省专升本考试 · 公共英语（回忆版）</title>
+<style>
+  :root{
+    --bg:#eef1f6; --paper:#fff; --ink:#1a1f29; --sub:#6b7688; --line:#dfe4ec;
+    --brand:#2f6fed; --accent:#e2673a; --shadow:0 2px 10px rgba(16,24,40,.07),0 18px 40px rgba(16,24,40,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Times New Roman","Songti SC",SimSun,"PingFang SC","Microsoft YaHei",serif;
+    line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--brand); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+
+  /* 顶部导航（只在屏幕显示） */
+  .topbar{
+    max-width:860px; margin:0 auto; padding:14px 18px 0;
+    display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:13px; color:var(--sub);
+  }
+  .topbar .back{color:var(--sub);}
+  .topbar .back:hover{color:var(--brand);}
+  .topbar .grow{flex:1;}
+  .topbar button, .topbar .dl{
+    font-family:inherit; font-size:12.5px; cursor:pointer; color:#fff; background:var(--brand);
+    border:none; border-radius:8px; padding:6px 13px;
+  }
+  .topbar button:hover{background:#2559c9;}
+  .topbar .to-ans{background:#fff; color:var(--brand); border:1px solid #cfdcff;}
+  .topbar .to-ans:hover{background:#eef3ff; color:var(--brand);}
+
+  /* A4 纸面 */
+  .sheet{
+    max-width:860px; margin:14px auto 40px; background:var(--paper);
+    padding:46px 54px 56px; border:1px solid var(--line); border-radius:6px;
+    box-shadow:var(--shadow);
+  }
+  .p-head{text-align:center; margin-bottom:18px;}
+  .p-head h1{
+    font-size:20px; margin:0 0 6px; font-weight:700; letter-spacing:.4px;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  .p-head .sp{margin:0 8px; color:#9aa3b2;}
+  .p-meta{margin:0; font-size:12.5px; color:#44505f;}
+  .p-fields{
+    display:flex; gap:26px; flex-wrap:wrap; font-size:12.5px; color:#44505f;
+    border-top:1px solid #e7ebf2; border-bottom:1px solid #e7ebf2;
+    padding:9px 0; margin-bottom:12px;
+  }
+  .p-fields .blank-line{display:inline-block; width:96px; border-bottom:1px solid #9aa3b2;}
+  .p-fields .w2{width:130px;}
+  .p-notes{font-size:11.5px; color:#6b7688; line-height:1.7; margin-bottom:22px;}
+  .p-notes p{margin:0 0 2px;}
+
+  h2.sec{
+    font-size:15px; margin:26px 0 6px; padding-bottom:4px;
+    border-bottom:1px solid #d8dee9; font-weight:700; display:flex; align-items:baseline; gap:10px;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  h2.sec .pt, h3.sub .pt{margin-left:auto; font-size:11.5px; font-weight:400; color:#7b8697;}
+  h3.sub{
+    font-size:13.5px; margin:18px 0 4px; font-weight:700; display:flex; gap:10px;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  .dir{font-size:11.8px; color:#5b6676; margin:4px 0 12px; font-style:italic;}
+  .hint{font-size:11.8px; color:#5b6676; margin:6px 0 8px;}
+
+  .psg{margin:10px 0 14px;}
+  .psg .pname{font-weight:700; font-size:12.5px; margin:0 0 6px; color:#334;}
+  .psg p{font-size:13.2px; margin:0 0 9px; text-align:justify; line-height:1.72;}
+  .psg p:last-child{margin-bottom:0;}
+
+  .q{margin:0 0 12px;}
+  .qline{font-size:13.2px; margin:0 0 4px; line-height:1.62;}
+  .no{font-weight:700; margin-right:5px;}
+  .opts{display:grid; gap:3px 22px; margin:2px 0 0 0;}
+  .opts.c1{grid-template-columns:1fr;}
+  .opts.c2{grid-template-columns:1fr 1fr;}
+  .opts.c4{grid-template-columns:repeat(4,1fr);}
+  .o{font-size:12.8px; line-height:1.55;}
+  .o i{font-style:normal; font-weight:700; margin-right:4px; color:#334;}
+  .ul{border-bottom:1px solid #333; padding-bottom:1px;}
+  .q.cloze{display:flex; align-items:flex-start; gap:2px;}
+  .q.cloze .no{min-width:26px; font-size:12.8px;}
+  .q.cloze .opts{flex:1;}
+  .q.cloze{margin-bottom:5px;}
+  .tfopt{font-size:12.8px; margin:2px 0 0 22px; color:#334;}
+
+  /* 完形选项：A/B/C/D 四列等宽对齐，一行一个空 */
+  .cloze-opts{
+    margin:6px 0 6px; padding:9px 12px 7px; background:#fbfcfe;
+    border:1px solid #eef1f6; border-radius:8px;
+  }
+  .cl{display:grid; grid-template-columns:26px repeat(4, 1fr);
+    align-items:baseline; font-size:12.6px; line-height:1.72; margin:0 0 1px;}
+  .cl:last-child{margin-bottom:0;}
+  .cl .no{font-weight:700; color:#1a1f29;}
+  .cl .co{white-space:nowrap;}
+  .cl .co i{font-style:normal; font-weight:700; margin-right:3px; color:#334;}
+
+  .gap{
+    display:inline-block; min-width:38px; border-bottom:1px solid #333;
+    text-align:center; font-size:11.5px; color:#555; margin:0 2px; vertical-align:baseline;
+  }
+  .wordbox{display:flex; flex-wrap:wrap; gap:6px 16px; margin:8px 0 12px; font-size:12.5px;}
+  .wordbox .w b{margin-right:4px; color:var(--accent);}
+
+  .lines{
+    height:calc(var(--n) * 30px);
+    background-image:repeating-linear-gradient(to bottom, transparent 0, transparent 29px, #cfd6e2 29px, #cfd6e2 30px);
+    margin:4px 0 10px;
+  }
+
+  .q.err u.seg{text-decoration:none; border-bottom:1px solid #333; position:relative;}
+  .q.err .lbl{
+    font-size:9px; vertical-align:super; margin-left:1px; color:var(--accent); font-weight:700;
+  }
+  .q.err .tagmk{color:var(--accent); font-size:10px; margin:0 1px;}
+
+  .writing{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;}
+  .wtitle{font-size:13.5px; font-weight:700; margin:6px 0;}
+  .wmat{font-size:12.5px; color:#3d4757; margin:0 0 4px; line-height:1.75;}
+  .whint{font-size:11.8px; color:#6b7688; margin:0 0 4px;}
+
+  /* 答案页 */
+  .ans .p-head h1{font-size:19px;}
+  .qk{margin:6px 0 12px;}
+  .qkname{font-size:12px; font-weight:700; color:#b4471f; margin:0 0 3px;}
+  .qkt{width:100%; border-collapse:collapse; font-size:11.8px; table-layout:fixed;}
+  .qkt th,.qkt td{border:1px solid #e2e7f0; padding:3px 2px; text-align:center;}
+  .qkt th{background:#fafbfd; color:#7b8697; font-weight:600;}
+  .a-item{font-size:12.4px; margin:0 0 9px; padding-left:2px; line-height:1.68;}
+  .a-item b{color:#b4471f;}
+  .a-item .tag{
+    font-size:10.5px; color:#6b7688; background:#f5f7fb; border:1px solid #e6eaf2;
+    border-radius:20px; padding:0 7px; margin-left:6px; white-space:nowrap;
+  }
+  .a-item .exp{margin:2px 0 0; color:#39424f;}
+  .ref{margin:2px 0 2px; color:#1d4ed8;}
+  .outline{font-size:12px; color:#46505f; margin:4px 0; padding-left:18px;}
+  .model{
+    font-size:12.6px; white-space:pre-wrap; line-height:1.8; color:#26303e;
+    background:#fbfcfe; border:1px solid #eef1f6; border-radius:8px; padding:10px 12px; margin-top:6px;
+  }
+
+  /* ===== 真题逐句精讲 ===== */
+  .i-tip{font-size:12px; color:#6b7688; margin:2px 0 12px; line-height:1.75;}
+  .i-passage{margin:0 0 18px;}
+  .i-pname{font-size:13px; font-weight:700; color:#b4471f; margin:8px 0 8px;
+    padding-bottom:4px; border-bottom:1px dashed #e6d2c6;}
+  .i-block{margin:0 0 10px;}
+  .i-para{font-size:11.5px; color:#9aa3b2; margin:10px 0 6px;}
+  .i-sent{border-left:3px solid #e8eef8; padding:2px 0 2px 12px; margin:0 0 14px;}
+  .i-no{display:inline-block; min-width:18px; height:18px; line-height:18px; text-align:center;
+    font-size:11px; font-weight:700; color:#2f6fed; background:#eef3ff; border-radius:50%;
+    margin:0 0 4px; padding:0 4px;}
+  .i-en{font-size:13px; line-height:2.05; margin:0 0 6px; color:#1a1f29;}
+  .ck{display:inline-flex; flex-direction:column; align-items:center; vertical-align:bottom;
+    border-bottom:1px solid #6f86ab; padding-bottom:1px; margin:0 1px 14px;}
+  .ck .t{white-space:normal;}
+  .ck .r{font-size:9px; line-height:1.2; color:#b4471f; margin-top:1px; letter-spacing:.2px;
+    font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; white-space:nowrap;}
+  .i-words{display:flex; flex-wrap:wrap; gap:4px 14px; margin:4px 0 6px;}
+  .i-words .w{font-size:11.5px; color:#44505f;}
+  .i-words .w b{color:#1a1f29; margin-right:3px;}
+  .i-words .w i{font-style:normal; color:#8a94a6; margin-right:3px;}
+  .i-cn{font-size:12.5px; color:#33405a; line-height:1.8; margin:0; background:#f8fafd;
+    border-radius:6px; padding:6px 10px;}
+  .i-lbl{display:inline-block; font-size:10.5px; color:#2f6fed; background:#eef3ff;
+    border-radius:4px; padding:0 6px; margin-right:7px; vertical-align:1px;}
+  .i-cn2{font-size:12.8px; color:#33405a; line-height:1.85; margin:0 0 10px;}
+
+  /* 索引页 */
+  .index{max-width:960px; margin:0 auto; padding:26px 18px 60px;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;}
+  .index h1{font-size:21px; margin:0 0 4px;}
+  .index .lead{font-size:13px; color:var(--sub); margin:0 0 20px;}
+  .cats{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px;}
+  .cat{
+    background:#fff; border:1px solid var(--line); border-radius:12px; padding:20px 18px;
+    cursor:pointer; transition:.15s; box-shadow:0 1px 2px rgba(16,24,40,.04); position:relative;
+  }
+  .cat:hover{transform:translateY(-2px); border-color:var(--brand);}
+  .cat .num{font-size:13px; font-weight:700; color:var(--brand);}
+  .cat .nm{font-size:17px; font-weight:700; margin:6px 0 4px;}
+  .cat .ds{font-size:12.5px; color:var(--sub); line-height:1.6; min-height:38px;}
+  .cat .cnt{
+    position:absolute; top:16px; right:16px; font-size:12px; color:var(--sub);
+    background:var(--bg); border-radius:20px; padding:2px 10px; border:1px solid var(--line);
+  }
+  .cat.on{border-color:var(--brand); background:#f7faff;}
+
+  .crumb{font-size:13px; color:var(--sub); margin:22px 0 10px;}
+  .crumb a{color:var(--brand); cursor:pointer;}
+  .plist{display:grid; gap:12px;}
+  .pcard{
+    background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 18px;
+    display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+  }
+  .pcard .pt{font-size:15.5px; font-weight:700;}
+  .pcard .pm{font-size:12.5px; color:var(--sub); margin-top:2px;}
+  .pcard .ptype{
+    font-size:11.5px; color:var(--brand); background:#eef3ff; border:1px solid #cfdcff;
+    border-radius:20px; padding:1px 9px; margin-left:8px; font-weight:400;
+  }
+  .pcard .acts{margin-left:auto; display:flex; gap:8px;}
+  .pcard .acts a{
+    font-size:12.5px; padding:6px 13px; border-radius:8px; border:1px solid var(--line); color:#3d4757;
+    background:#fff;
+  }
+  .pcard .acts a.pri{background:var(--brand); border-color:var(--brand); color:#fff;}
+  .pcard .acts a.pri:hover{background:#2559c9; text-decoration:none;}
+  .pcard .acts a:hover{text-decoration:none; border-color:var(--brand); color:var(--brand);}
+  .pcard .acts a.pri:hover{color:#fff;}
+
+  /* 面包屑 / 返回 */
+  .bcrumb{max-width:1000px; margin:18px auto 0; padding:0 18px; font-size:13px; color:var(--sub);}
+  .bcrumb a{color:var(--brand);}
+  .backbtn{display:inline-block; margin:10px 0 0; font-size:13px; font-weight:600; color:var(--brand);
+    background:#eef3ff; border:1px solid #cfdcff; border-radius:8px; padding:7px 14px; text-decoration:none;}
+  .backbtn:hover{background:#e0e9ff; text-decoration:none;}
+
+  /* 分类页的卷子卡片 */
+  .plist{display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:14px; margin-top:14px;}
+  .pcard{display:block; background:#fff; border:1px solid var(--line); border-radius:12px;
+    padding:20px 20px 16px; text-decoration:none; color:inherit; transition:.15s;
+    box-shadow:0 1px 2px rgba(16,24,40,.04);}
+  .pcard:hover{border-color:var(--brand); transform:translateY(-2px); text-decoration:none;}
+  .pcard .pt{font-size:17px; font-weight:700; margin-bottom:8px;}
+  .pc-tags{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;}
+  .pc-tags .tag{font-size:11.5px; color:var(--brand); background:#eef3ff;
+    border:1px solid #cfdcff; border-radius:20px; padding:1px 9px;}
+  .pc-tags .tag2{font-size:11.5px; color:var(--sub); background:var(--bg);
+    border:1px solid var(--line); border-radius:20px; padding:1px 9px;}
+  .pc-go{font-size:13px; font-weight:600; color:var(--brand);}
+
+  /* 卷子抬头卡 + 页签 */
+  .phead{max-width:860px; margin:14px auto 0; background:#fff; border:1px solid var(--line);
+    border-radius:12px; padding:24px 26px 18px; box-shadow:var(--shadow);}
+  .phead h1{font-size:24px; margin:0 0 6px;}
+  .phead .psub{font-size:13px; color:var(--sub); margin:0;}
+  .phead .pmeta{display:flex; gap:26px; flex-wrap:wrap; margin-top:14px; padding-top:14px;
+    border-top:1px dashed #d8dee9; font-size:13px; color:#44505f;}
+  .phead .pmeta b{font-weight:700; color:#1a1f29;}
+
+  .tabs{max-width:860px; margin:16px auto 0; display:flex; align-items:center; gap:6px;}
+  .tabbtn{font-family:inherit; font-size:14px; padding:10px 22px; border:1px solid transparent;
+    background:transparent; color:var(--sub); border-radius:10px 10px 0 0; cursor:pointer;}
+  .tabbtn.active{background:#fff; border-color:var(--line); border-bottom-color:#fff;
+    color:#1a1f29; font-weight:700;}
+  .tabbtn:hover{color:var(--brand);}
+  .tabs .grow{flex:1;}
+  .tabs .printbtn{font-family:inherit; font-size:13px; color:#fff; background:var(--brand);
+    border:none; border-radius:8px; padding:8px 16px; cursor:pointer;}
+  .tabs .printbtn:hover{background:#2559c9;}
+  #pane-paper .sheet{margin-top:0; border-top-left-radius:0;}
+  #pane-ans .sheet{margin-top:0; border-top-left-radius:0;}
+
+  @media (max-width:720px){
+    .sheet{padding:26px 18px 34px; margin:10px auto 24px; border-radius:0; border-left:none; border-right:none;}
+    .p-head h1{font-size:17px;}
+    .opts.c2{grid-template-columns:1fr;}
+    .opts.c4{grid-template-columns:1fr 1fr;}
+    .p-fields{gap:12px; font-size:12px;}
+    .p-fields .blank-line{width:70px;}
+    .p-fields .w2{width:96px;}
+    .psg p,.qline,.o{font-size:12.8px;}
+    .cl{grid-template-columns:22px 1fr 1fr; font-size:12.2px;}
+    .cl .no{grid-row:span 2;}
+    .index{padding:20px 14px 50px;}
+    .cats{grid-template-columns:repeat(2,1fr); gap:10px;}
+    .cat{padding:16px 14px;}
+    .cat .nm{font-size:15.5px;}
+    .pcard .acts{margin-left:0; width:100%;}
+  }
+
+  @media screen{
+    #pane-paper .sheet .p-head{display:none;}
+  }
+
+  @media print{
+    @page{ size:A4; margin:15mm 14mm; }
+    html,body{background:#fff !important;}
+    .topbar,.crumb,.cats,.lead,.no-print,.bcrumb,.backbtn,.tabs,.phead{display:none !important;}
+    .sheet{
+      max-width:none; margin:0; padding:0; border:none; border-radius:0; box-shadow:none;
+      width:auto !important;
+    }
+    /* 打印一律按 A4 排版：不管在手机上预览还是电脑上，完形都是四列 */
+    .wrap, .index, #pane-paper, #pane-ans{max-width:none !important; padding-left:0 !important; padding-right:0 !important;}
+    .cl{grid-template-columns:22px repeat(4, 1fr) !important; font-size:8.6pt; line-height:1.5;}
+    .cl .no{grid-row:auto;}
+    .cl .co i{margin-right:2px;}
+    .cloze-opts{padding:5px 4px 4px; border:none; background:transparent;}
+    .p-head h1{font-size:16pt;}
+    .p-meta{font-size:9.5pt;}
+    h2.sec{font-size:11.5pt; break-after:avoid; page-break-after:avoid;}
+    h3.sub{font-size:10.5pt; break-after:avoid; page-break-after:avoid;}
+    .psg p,.qline,.o{font-size:10.2pt;}
+    .opts.c1{grid-template-columns:1fr !important;}
+    .opts.c2{grid-template-columns:1fr 1fr !important;}
+    .opts.c4{grid-template-columns:repeat(4,1fr) !important;}
+    .q,.psg{break-inside:avoid; page-break-inside:avoid;}
+    .lines{background-image:repeating-linear-gradient(to bottom, transparent 0, transparent 28px, #bbb 28px, #bbb 29px); height:calc(var(--n) * 29px);}
+    .qk,.a-item{break-inside:avoid; page-break-inside:avoid;}
+    .i-sent{break-inside:avoid; page-break-inside:avoid;}
+    a{color:#000;}
+  }
+
+  /* 手机打印：纸面宽度只有屏幕那么宽，四列必须再压字号才放得下 */
+  @media print and (max-width:620px){
+    .cl{grid-template-columns:16px repeat(4, 1fr) !important; font-size:7.2pt; line-height:1.45;}
+    .cl .co{white-space:nowrap;}
+    .cloze-opts{padding:4px 0 3px;}
+    .sheet{padding:0 !important;}
+    .psg p,.qline,.o{font-size:9.4pt;}
+    .p-head h1{font-size:14pt;}
+  }
+</style>
+</head>
+<body>
+
+<div class="bcrumb"><a href="/zhenti">全部分类</a> / <a href="/zhenti-cat-zhenti">真题</a> / 2025 年河南省专升本考试</div>
+<div style="max-width:860px;margin:0 auto;padding:0 18px;">
+  <a class="backbtn" href="/zhenti-cat-zhenti">← 返回真题列表</a>
+</div>
+
+<div class="phead">
+  <h1>2025 年河南省专升本考试</h1>
+  <p class="psub">公共英语（回忆版）</p>
+  <div class="pmeta">
+    <span>来源：<b>2025 年真题（回忆版）</b></span>
+    <span>满分：<b>150 分</b></span>
+    <span>时长：<b>120 分钟</b></span>
+    <span>题量：<b>70 题</b></span>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tabbtn active" data-tab="paper">试卷</button>
+  <button class="tabbtn" data-tab="ans">答案与解析</button>
+  <span class="grow"></span>
+  <button class="printbtn" id="btnPrint">打印整卷</button>
+</div>
+
+<div id="pane-paper">
+
+<div class="sheet">
+  <div class="p-head">
+    <h1>2025 年河南省专升本考试<span class="sp">·</span>公共英语（回忆版）</h1>
+    <p class="p-meta">公共英语&nbsp;&nbsp;满分 150 分 · 考试时间 120 分钟</p>
+  </div>
+
+  <div class="p-fields">
+    <span>姓名：<b class="blank-line"></b></span>
+    <span>准考证号：<b class="blank-line w2"></b></span>
+    <span>得分：<b class="blank-line"></b></span>
+  </div>
+
+  <div class="p-notes">
+    <p>本卷据 2025 年真题扫描件逐字录入的回忆版，答案同源；解析为本站编写，供核对思路用。</p><p>2025 年起取消词汇语法单选，阅读与翻译比重上升，本卷结构与新考纲一致。</p>
+  </div>
+
+<h2 class="sec">Part I　阅读理解<span class="pt">4 篇 · 20 题 · 40 分</span></h2>
+<p class="dir">Directions: There are 4 passages in this part. Each passage is followed by some questions or incomplete statements. For each of them there are 4 choices marked A, B, C and D. You should decide on the best choice.</p>
+<div class="psg">
+<p class="pname">Passage 1</p>
+<p>With China's rapid development in artificial intelligence (AI) technologies, more companies have noted the huge business potential in AI companionship sectors, as simulated AI pets with adorable appearances gain increasing popularity among Chinese consumers.</p>
+<p>Zhang Yi, CEO of the Media Research Institute, said that consumers' demand for emotional support and capability of current AI technologies offered this type of product greater business potential.</p>
+<p>A 20-year-old student maned Wang Li, who is also an AI technology fan, said that she bought "Boo Boo", a simulated AI robotic pet developed by Hangzhou-based Genmoor Technology.</p>
+<p>"I first learned about the product during a major investigation and remembered it", said Wang Li.</p>
+<p>"I decided to buy it out of curiosity, but especially because of its adorable appearance and the color of its fur, which is just like my dog's", Wang Li added.</p>
+<p>Boo Boo is currently available on Chinese e-commerce platform Taobao priced at 1399 yuan. Over 300 sets have been sold, with a 100 percent positive feedback rate in the last three months, the product's page showed. One employee said that it had been sold out weeks ago and has now been restocked.</p>
+<p>Wang Li stated that the advantage of having an AI pet is that it doesn't require extra spending on food or time for walks every day, while notion that it still lacks interaction flexibility and real companionship when compared with real dogs or cats.</p>
+<p>Zhang Yi predicted more possibilities in applying AI technologies in emotional support and companionship robots, with users covering all age groups, and whose functions include the ability to detect users' potential physical and mental health issue.</p>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">1.</span>The huge business potential has been noticed by more companies in ______.</p>
+  <div class="opts c2"><span class="o"><i>A.</i>Positive feedback.</span><span class="o"><i>B.</i>Real pets like dogs or cats.</span><span class="o"><i>C.</i>AI companionship sectors.</span><span class="o"><i>D.</i>Popularity among consumers.</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">2.</span>When did Wang Li learn about the simulated AI pets ______?</p>
+  <div class="opts c1"><span class="o"><i>A.</i>During her survey related to her major.</span><span class="o"><i>B.</i>During her visit to Genmoor Technology.</span><span class="o"><i>C.</i>During her work in Media Research Institute.</span><span class="o"><i>D.</i>During her surfing e-commerce platform Tao bao support.</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">3.</span>Wang Li decided to buy Boo Boo for the following reasons EXCEPT ______.</p>
+  <div class="opts c2"><span class="o"><i>A.</i>Her curiosity.</span><span class="o"><i>B.</i>The color of its fur.</span><span class="o"><i>C.</i>Its lovely appearance.</span><span class="o"><i>D.</i>Its emotional support.</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">4.</span>The disadvantage of having an AI pet is that ______.</p>
+  <div class="opts c1"><span class="o"><i>A.</i>It needs careful maintenance and power charge.</span><span class="o"><i>B.</i>It lacks interaction flexibility.</span><span class="o"><i>C.</i>It can detect users&#x27; potential physical and mental health issues.</span><span class="o"><i>D.</i>It requires no extra spending on food or time for walk every day.</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">5.</span>What&#x27;s the passage mainly about?</p>
+  <div class="opts c1"><span class="o"><i>A.</i>Simulated AI pets have huge business potential.</span><span class="o"><i>B.</i>More young people never buy luxury food and brand-name clothing.</span><span class="o"><i>C.</i>Simulated AI pets will sell well and be restocked frequently.</span><span class="o"><i>D.</i>Boo Boo, an AI robot pet, a perfect without disadvantages.</span></div>
+</div>
+<div class="psg">
+<p class="pname">Passage 2</p>
+<p>Guochao, literally meaning "national tide", refers to modern products packed with traditional Chinese cultural elements. In recent years, it has experienced a rise because of a growing interest among younger generations in their cultural heritage and a desire to integrate it into their daily lives. Many platforms now show traditional crafts, fashion and art, making them more accessible and appealing.</p>
+<p>For example, with the arrival of the year of the snake, the image of the snake is integrated into various products such as hongbao, the red envelope that older generations fill with money and give to young people as a symbol of good fortune. These hongbao are printed with beautiful designs featuring the snake, making them not just practical gifts but also precious souvenirs. The rise of the Guochao craze reflects the attraction of traditional Chinese culture to concepts. Guochao products combine traditional cultural elements with modern design.</p>
+<p>Shanxi's cultural tourism has rapidly gained popularity because of the global hit online game Black Myth: Wukong. As many scenes in the game are created based on cultural and historical sites in Shanxi, the province is witnessing a remarkable surge in tourists, who are either the fans of the game or fans interested in the ancient architecture and sculptures and the stories behind them. The Guochao craze provides Shanxi with vast opportunities for innovation. The local government integrates Guochao elements into scenic area development and tourism souvenir creation. A line of refrigerator magnets shaped like the architecture in the game have been developed to increase the cultural value of tourism.</p>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">6.</span>Guochao has experienced a rise because ______.</p>
+  <div class="opts c1"><span class="o"><i>A.</i>Younger generations are fond of buying tourism souvenir</span><span class="o"><i>B.</i>Younger generations are crazy about hongbao during the Spring Festival</span><span class="o"><i>C.</i>Younger generations are addicted to the online game Black Myth Wukong</span><span class="o"><i>D.</i>Younger generations are interested in cultural heritage and eager to integrate it into their daily lives</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">7.</span>What does the underlined word “appealing” mean in paragraph 1?</p>
+  <div class="opts c2"><span class="o"><i>A.</i>supportive</span><span class="o"><i>B.</i>protective</span><span class="o"><i>C.</i>attractive</span><span class="o"><i>D.</i>detective</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">8.</span>According to the passage, which is proper description of hongbao in China?</p>
+  <div class="opts c1"><span class="o"><i>A.</i>It is a red envelope filled with notes and given to the young as a symbol of good wish.</span><span class="o"><i>B.</i>It is a red envelope filled with gifts and given to the young as a symbol of good luck.</span><span class="o"><i>C.</i>It is a red envelope filled with money and given to the young as a symbol of good fortune.</span><span class="o"><i>D.</i>It is a red envelope filled with objects and given to the young as a symbol of good souvenir.</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">9.</span>Which is NOT true about “Guochao” products?</p>
+  <div class="opts c1"><span class="o"><i>A.</i>They all have the theme of the snake.</span><span class="o"><i>B.</i>They have modern design concept.</span><span class="o"><i>C.</i>They involve traditional cultural elements.</span><span class="o"><i>D.</i>They can satisfy consumers&#x27; pursuit of fashion</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">10.</span>It can be inferred from the last paragraph that ______.</p>
+  <div class="opts c1"><span class="o"><i>A.</i>the popularity of Shanxi&#x27;s cultural tourism lies in its commercials on media</span><span class="o"><i>B.</i>the popularity of Shanxi&#x27;s cultural tourism is due to online game Black Myth: Wukong</span><span class="o"><i>C.</i>the popularity of Shanxi&#x27;s cultural tourism is mainly owes to hospitality of local people.</span><span class="o"><i>D.</i>the popularity of Shanxi&#x27;s cultural tourism relies on its ancient architecture and sculptures.</span></div>
+</div>
+<div class="psg">
+<p class="pname">Passage 3</p>
+<p>As China's visa-free travel policy continues to expand and facilitate easier exchanges between people, the attraction of "China Travel" becomes stronger.</p>
+<p>Francisco Lopez, a tourist from Spain, shared his experiences with the Global Times on Sunday, highlighting the ease of his trip to China made possible by the country's visa-free policy and other supporting measures. During this trip, he visited Beijing, Xi'an, Guilin, and Shanghai. Among these destinations, Guilin stood out as his favorite due to its amazing natural beauty. We rented bikes and explored the countryside which was enjoyable. "This trip helped me understand Chinese culture and history better." he said. During the trip, Lopez also experienced the convenience of China's e-payment system. "We didn't have cash and didn't exchange any money. We used Alipay everywhere, and it worked perfectly," he added.</p>
+<p>To meet the needs of foreign tourists, various regions and tourist destinations in China are enhancing the tourism experience. A worker from the Wulingyuan scenic area in Zhangjiajie of central China's Hunan Province told the media that the visa-free policy has significantly boosted the tourism market, with a <u class="ul">notable</u> increase in the number of foreign visitors. "There is a shift in tourists, with more coming from southeast Asia and Europe thanks to the implementations of visa-free policies," another employee said.</p>
+<p>In the first three quarters of this year, Zhangjiajie City received over 1.29 million inbound tourists, a year-on-year increase of 255.41 percent. The city achieved inbound tourism revenue of $358.54 million, marking a year-on-year growth of 307.61 percent, according to official data.</p>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">11.</span>Francisco Lopez visited the following cities Except ______.</p>
+  <div class="opts c2"><span class="o"><i>A.</i>Beijing</span><span class="o"><i>B.</i>Xi&#x27;an</span><span class="o"><i>C.</i>Zhangjiajie</span><span class="o"><i>D.</i>Guilin</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">12.</span>Why didn&#x27;t Francisco Lopez exchange any money during his trip to China?</p>
+  <div class="opts c1"><span class="o"><i>A.</i>Because he did not have cash.</span><span class="o"><i>B.</i>Because he got everything for free.</span><span class="o"><i>C.</i>Because China&#x27;s e-pay system is available everywhere.</span><span class="o"><i>D.</i>Because China&#x27;s visa-free policy facilitates easier exchange between people.</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">13.</span>What does the underlined word “notable” mean in Paragraph 3?</p>
+  <div class="opts c2"><span class="o"><i>A.</i>reliable</span><span class="o"><i>B.</i>remarkable</span><span class="o"><i>C.</i>variable</span><span class="o"><i>D.</i>terrible</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">14.</span>What can be inferred from this passage?</p>
+  <div class="opts c1"><span class="o"><i>A.</i>The visa-free policies will cause traffic jams in big cities.</span><span class="o"><i>B.</i>The visa-free policies influenced Chinese people&#x27;s life.</span><span class="o"><i>C.</i>The visa-free policies made the domestic tourist happy.</span><span class="o"><i>D.</i>The visa-free policies brought about the growth of inbound tourists.</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">15.</span>What is the main idea of this passage?</p>
+  <div class="opts c1"><span class="o"><i>A.</i>Tourist destinations in China enhance tourism experience.</span><span class="o"><i>B.</i>More inbound tourists come from southeast Asia and Europe.</span><span class="o"><i>C.</i>A Spanish tourist shared his experience of China&#x27;s e-pay system.</span><span class="o"><i>D.</i>The visa-free policy has significantly boosted the tourism market.</span></div>
+</div>
+<div class="psg">
+<p class="pname">Passage 4</p>
+<p>In the face of an increasing climate change threat, the Belt and Road Initiative (BRI) actively pursues the spirit of green and low-carbon development. As the recent BRI white paper released by China's State Council points out, the BRI embraces the global trend of green and low-carbon development, emphasizes respect for and protection of nature, and respects the right of all parties to pursue sustainable and eco-friendly growth. By making use of Chinese technology, products and experience, China actively promotes BRI cooperation in green development.</p>
+<p>It became evident that Chinese enterprises put environmental conservation measures in the first place when conducting operations abroad. Meanwhile, there is an increasing use of Chinese energy products in Belt and Road countries transported by rail and air, effectively using renewable resources like wind and solar energy.</p>
+<p>Taking the cooperation between China and Fiji as an example, in 2014, China and Fiji established the South-South cooperation to address climate change. Chinese Ambassador Zhou Jian said that China and Fiji were both victims of climate change as well as partners in addressing climate change. It was pointed out that cooperation between China and Fiji was a shining example of the green BRI. The Belt and Road Initiative Action Plan not only explain the important vision and significance of environment protection and sustainability within BRI project.</p>
+<p>Currently, China has entered into environmental cooperation agreements with over 30 countries and international organizations. Furthermore, in cooperation with various nations, China launched the Initiative for Belt and Road Partnership on green development.</p>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">16.</span>Which is not mentioned in the recently released BRI white paper?</p>
+  <div class="opts c1"><span class="o"><i>A.</i>The BRI emphasizes respect for and protection of nature.</span><span class="o"><i>B.</i>The BRI gives priority to the win-win cooperation between nations.</span><span class="o"><i>C.</i>The BRI accepts the global trend of green and low-carbon development.</span><span class="o"><i>D.</i>The BRI respects the right of all parties to seek a sustainable and eco-friendly.</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">17.</span>What do Chinese enterprises emphasize when conducting operations abroad?</p>
+  <div class="opts c1"><span class="o"><i>A.</i>Marketing strategies</span><span class="o"><i>B.</i>The increase in profits</span><span class="o"><i>C.</i>The image of enterprise</span><span class="o"><i>D.</i>Environmental conservation measures</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">18.</span>According to this passage, renewable resources include ______.</p>
+  <div class="opts c2"><span class="o"><i>A.</i>gas</span><span class="o"><i>B.</i>nuclear energy</span><span class="o"><i>C.</i>fossil fuel</span><span class="o"><i>D.</i>wind and solar energy</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">19.</span>China cooperates with Fiji to ______.</p>
+  <div class="opts c1"><span class="o"><i>A.</i>address climate change</span><span class="o"><i>B.</i>establish BRI</span><span class="o"><i>C.</i>ecological harmony</span><span class="o"><i>D.</i>sign environment-friendly agreement</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">20.</span>What is the main idea of this passage?</p>
+  <div class="opts c1"><span class="o"><i>A.</i>China actively promotes the green and low-carbon development.</span><span class="o"><i>B.</i>China and Fiji have achieved great success in using renewable resources.</span><span class="o"><i>C.</i>More and more countries in southern part of the world will respond to BRI.</span><span class="o"><i>D.</i>Fiji will strengthen its cooperation with China in terms of economic development.</span></div>
+</div>
+<h2 class="sec">Part II　完形填空<span class="pt">1 篇 · 20 空 · 20 分</span></h2>
+<p class="dir">Directions: There are 20 blanks in the following passage. For each blank there are four choices marked A, B, C and D. You should choose the ONE that best fits into the passage.</p>
+<div class="psg"><p>Forty years ago, China secured its first Olympic gold medal in Los Angeles, the United States. In 2024, Team China, <span class="gap">21</span> of 405 athletes, competed in 30 sports <span class="gap">22</span> the Paris 2024 Olympic Summer Games. It is participating in 236 out of the 329 medal events at the Games, <span class="gap">23</span> opened in the French capital on July 26.</p><p>China has come a long way in its Olympic <span class="gap">24</span>. But <span class="gap">25</span> matters is not just numbers, the country's approach to sports has also evolved.</p><p>While China's great skills in sports like table tennis and diving are expected to <span class="gap">26</span>. Young athletes seek to <span class="gap">27</span> global attention in emerging Olympic sports from breaking (霹雳舞), <span class="gap">28</span> bicycle motocross (BMX), <span class="gap">29</span> of which see Chinese participation for the first time.</p><p>On July 31, 18-year-old Deng Yawen won gold in the women's cycling BMX freestyle, marking China's first Olympic <span class="gap">30</span> in this sport. BMX freestyle, <span class="gap">31</span> for its fast and exciting bike races, made its Olympic debut at the delayed Tokyo 2020 Olympic Summer Games.</p><p>China's progress is largely <span class="gap">32</span> the emphasis on <span class="gap">33</span> sports with education. Schools across the country are encouraged to offer courses in different sports. A diverse <span class="gap">34</span> education program not only <span class="gap">35</span> students' physical and mental wellbeing but also helps fully develop their potential. In recent years, China has increased its <span class="gap">36</span> youth sports.</p><p>The Olympic values of solidarity, <span class="gap">37</span> and human dignity are more vital today <span class="gap">38</span> ever concerning the challenges the world faces. From an outsider to a major player, China has shown its <span class="gap">39</span> to the Olympic spirit in sports and beyond. Only by living up to these values <span class="gap">40</span> the pressing challenges of our time.</p></div>
+<div class="cloze-opts">
+<div class="cl"><span class="no">21.</span><span class="co"><i>A.</i>consist</span><span class="co"><i>B.</i>consisted</span><span class="co"><i>C.</i>consists</span><span class="co"><i>D.</i>consisting</span></div>
+<div class="cl"><span class="no">22.</span><span class="co"><i>A.</i>during</span><span class="co"><i>B.</i>before</span><span class="co"><i>C.</i>after</span><span class="co"><i>D.</i>since</span></div>
+<div class="cl"><span class="no">23.</span><span class="co"><i>A.</i>what</span><span class="co"><i>B.</i>which</span><span class="co"><i>C.</i>that</span><span class="co"><i>D.</i>whose</span></div>
+<div class="cl"><span class="no">24.</span><span class="co"><i>A.</i>journey</span><span class="co"><i>B.</i>jungle</span><span class="co"><i>C.</i>journal</span><span class="co"><i>D.</i>justice</span></div>
+<div class="cl"><span class="no">25.</span><span class="co"><i>A.</i>when</span><span class="co"><i>B.</i>that</span><span class="co"><i>C.</i>what</span><span class="co"><i>D.</i>which</span></div>
+<div class="cl"><span class="no">26.</span><span class="co"><i>A.</i>maintains</span><span class="co"><i>B.</i>maintained</span><span class="co"><i>C.</i>maintaining</span><span class="co"><i>D.</i>be maintained</span></div>
+<div class="cl"><span class="no">27.</span><span class="co"><i>A.</i>capable</span><span class="co"><i>B.</i>capital</span><span class="co"><i>C.</i>captain</span><span class="co"><i>D.</i>capture</span></div>
+<div class="cl"><span class="no">28.</span><span class="co"><i>A.</i>in</span><span class="co"><i>B.</i>on</span><span class="co"><i>C.</i>to</span><span class="co"><i>D.</i>at</span></div>
+<div class="cl"><span class="no">29.</span><span class="co"><i>A.</i>neither</span><span class="co"><i>B.</i>both</span><span class="co"><i>C.</i>either</span><span class="co"><i>D.</i>none</span></div>
+<div class="cl"><span class="no">30.</span><span class="co"><i>A.</i>model</span><span class="co"><i>B.</i>metal</span><span class="co"><i>C.</i>medal</span><span class="co"><i>D.</i>modal</span></div>
+<div class="cl"><span class="no">31.</span><span class="co"><i>A.</i>knowing</span><span class="co"><i>B.</i>known</span><span class="co"><i>C.</i>to know</span><span class="co"><i>D.</i>know</span></div>
+<div class="cl"><span class="no">32.</span><span class="co"><i>A.</i>due to</span><span class="co"><i>B.</i>similar to</span><span class="co"><i>C.</i>blind to</span><span class="co"><i>D.</i>kind to</span></div>
+<div class="cl"><span class="no">33.</span><span class="co"><i>A.</i>integration</span><span class="co"><i>B.</i>integrating</span><span class="co"><i>C.</i>integrate</span><span class="co"><i>D.</i>integrated</span></div>
+<div class="cl"><span class="no">34.</span><span class="co"><i>A.</i>physical</span><span class="co"><i>B.</i>moral</span><span class="co"><i>C.</i>loyal</span><span class="co"><i>D.</i>psychological</span></div>
+<div class="cl"><span class="no">35.</span><span class="co"><i>A.</i>practices</span><span class="co"><i>B.</i>prevents</span><span class="co"><i>C.</i>pretends</span><span class="co"><i>D.</i>promotes</span></div>
+<div class="cl"><span class="no">36.</span><span class="co"><i>A.</i>dependence on</span><span class="co"><i>B.</i>operation on</span><span class="co"><i>C.</i>focus on</span><span class="co"><i>D.</i>check on</span></div>
+<div class="cl"><span class="no">37.</span><span class="co"><i>A.</i>equal</span><span class="co"><i>B.</i>equality</span><span class="co"><i>C.</i>equalize</span><span class="co"><i>D.</i>equally</span></div>
+<div class="cl"><span class="no">38.</span><span class="co"><i>A.</i>then</span><span class="co"><i>B.</i>than</span><span class="co"><i>C.</i>this</span><span class="co"><i>D.</i>that</span></div>
+<div class="cl"><span class="no">39.</span><span class="co"><i>A.</i>requirement</span><span class="co"><i>B.</i>complement</span><span class="co"><i>C.</i>implement</span><span class="co"><i>D.</i>commitment</span></div>
+<div class="cl"><span class="no">40.</span><span class="co"><i>A.</i>meet humanity can</span><span class="co"><i>B.</i>can meet humanity</span><span class="co"><i>C.</i>can humanity meet</span><span class="co"><i>D.</i>humanity can meet</span></div>
+</div>
+<h2 class="sec">Part III　判断正误<span class="pt">1 篇 · 5 题 · 10 分</span></h2>
+<p class="dir">Directions: Read the passage with 5 statements attached. Mark A (TRUE) if the statement agrees with the information given; mark B (FALSE) if it contradicts the passage.</p>
+<div class="psg"><p>The Green Rural Revitalization Program in Zhejiang Province aimed to renovate 10000 villages and transform 1000 of them into models of "moderate prosperity", which refers to a status where "people are neither rich nor poor but free from want and hardship". In September 2018, the project won the United Nations Championship of the Earth Award, the UN's highest environmental honor.</p><p>The project has a lot of experience to offer. Most importantly the villages have identified their unique assets to promote local economic growth. Tangdi village in Shaoxing city has developed successfully from the orchid industry. Gejia in the city of Ningbo has become famous for its skills in batik.</p><p>But the project's successes were not achieved overnight. From 2003-2010, the rural living environment was cleaned up gradually contributing to a better overall ecological environment. In the second phase, from 2011 to 2020, the efforts to build "beautiful village" brought about a transformation of local industries and culture sectors, further narrowing the urban-rural development gap. In 2021, the project entered its third phase, toward the guiding principle that china's growth should be people-centric and that in the pursuit of economic development, no one should be left behind, step by step the blueprint of the Green Rural Revitalization Program has materialized.</p></div>
+<div class="q tf">
+  <p class="qline"><span class="no">41.</span>Moderate prosperity refers to a status where people are neither rich nor poor but free from want and hardship.</p>
+  <p class="tfopt">A. TRUE&nbsp;&nbsp;&nbsp;&nbsp;B. FALSE</p>
+</div>
+<div class="q tf">
+  <p class="qline"><span class="no">42.</span>The Green Rural Revitalization Program in Zhejiang province won the United Nations Championship of the Earth Award in September 2018.</p>
+  <p class="tfopt">A. TRUE&nbsp;&nbsp;&nbsp;&nbsp;B. FALSE</p>
+</div>
+<div class="q tf">
+  <p class="qline"><span class="no">43.</span>Tangdi village in Shaoxing city has developed successfully for it&#x27;s skills in batik.</p>
+  <p class="tfopt">A. TRUE&nbsp;&nbsp;&nbsp;&nbsp;B. FALSE</p>
+</div>
+<div class="q tf">
+  <p class="qline"><span class="no">44.</span>In the second phase, the rural living environment was cleaned up, gradually contributing to a better overall ecological environment.</p>
+  <p class="tfopt">A. TRUE&nbsp;&nbsp;&nbsp;&nbsp;B. FALSE</p>
+</div>
+<div class="q tf">
+  <p class="qline"><span class="no">45.</span>Gradually, the blueprint of the green rural revitalization program in Zhejiang province has come true.</p>
+  <p class="tfopt">A. TRUE&nbsp;&nbsp;&nbsp;&nbsp;B. FALSE</p>
+</div>
+<h2 class="sec">Part IV　翻译<span class="pt">40 分</span></h2>
+<h3 class="sub">Section A　英译汉选择<span class="pt">5 题 · 10 分</span></h3>
+<p class="dir">Directions: Each sentence is followed by four choices of suggested translation marked A, B, C and D. Decide on the best choice.</p>
+<div class="q">
+  <p class="qline"><span class="no">46.</span>It reminded me of how, in school, he kept trying despite all odds.</p>
+  <div class="opts c1"><span class="o"><i>A.</i>这让我想起了在学校时尽管困难重重他仍然坚持奋斗的情形。</span><span class="o"><i>B.</i>这让我想起了在学校时尽管机会多多，他却停止奋斗的情形。</span><span class="o"><i>C.</i>这让我想起了在学校时，他因为困难重重而停止奋斗的情形。</span><span class="o"><i>D.</i>这让我想起了在学校时，他会因为机会多多而坚持奋斗的情形。</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">47.</span>Experts from all walks of life gathered together to share their experiences.</p>
+  <div class="opts c1"><span class="o"><i>A.</i>社会各界专家聚在一起分享他们的经验。</span><span class="o"><i>B.</i>专家们散步后聚在一起分享他们的经历。</span><span class="o"><i>C.</i>社会各界专家聚在一起分享他们的经历。</span><span class="o"><i>D.</i>专家们散步后聚在一起分享他们的经验。</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">48.</span>The newly built stadium is four times the size of the previous one.</p>
+  <div class="opts c2"><span class="o"><i>A.</i>这个新建的健身房比以前大四倍。</span><span class="o"><i>B.</i>这个新建的体育馆是以前的四倍大。</span><span class="o"><i>C.</i>这个新建的健身房是之前的四倍大。</span><span class="o"><i>D.</i>这个新建的体育馆比之前的大四倍。</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">49.</span>The apartment was not in great condition prompting the couple to undertake comprehensive changes.</p>
+  <div class="opts c1"><span class="o"><i>A.</i>公寓的设施不太好，夫妻俩对它进行整体升级。</span><span class="o"><i>B.</i>公寓里的摆设不太好，夫妻俩对它进行重新布置。</span><span class="o"><i>C.</i>公寓里的状况不太好，夫妻俩对它进行全面改造。</span><span class="o"><i>D.</i>公寓里的空调不太好，夫妻俩对它进行彻底更换。</span></div>
+</div>
+<div class="q">
+  <p class="qline"><span class="no">50.</span>My literary journey began smoothly, but soon life become full of twists and turns.</p>
+  <div class="opts c1"><span class="o"><i>A.</i>我顺利地开启了求学之旅，但是不久我的人生就充满了转机。</span><span class="o"><i>B.</i>我的文学之旅开始时很顺利，但是不久我的人生就充满了转机。</span><span class="o"><i>C.</i>我顺利地开启了求学之旅，但是不久我的生活就发生波折。</span><span class="o"><i>D.</i>我的文学之旅开始时很顺利，但是不久我的生活就充满了波折。</span></div>
+</div>
+<h3 class="sub">Section B　选词填空<span class="pt">1 篇 · 5 空 · 15 分</span></h3>
+<p class="dir">Directions: There is a passage with 5 blanks. Select the best choice for each blank from the list. Each choice may be used only once.</p>
+<p class="hint">苗绣上绣着例如凤凰和龙的图案。这些图案展示了自然的崇敬和对和谐的向往。以“阴阳鱼”为例，在中国文化中代表着繁荣和好运。然而，在苗族刺绣中，象征男女的两条鱼表示对美好婚姻的向往。因此，这样的图样常出现在苗族婚礼服饰中，通常由新娘亲手刺绣。</p>
+<div class="wordbox"><span class="w"><b>A</b>review</span><span class="w"><b>B</b>longing for</span><span class="w"><b>C</b>prosperity</span><span class="w"><b>D</b>standing for</span><span class="w"><b>E</b>bride</span><span class="w"><b>F</b>Moreover</span><span class="w"><b>G</b>reveal</span><span class="w"><b>H</b>bridegroom</span><span class="w"><b>I</b>Therefore</span><span class="w"><b>J</b>property</span></div>
+<div class="psg"><p>Miao embroidery is embroidered with patterns such as phoenix and dragon. These patterns <span class="gap">51</span> the reverence for nature as well as the <span class="gap">52</span> harmony. Taking the &quot;yin and young fish&quot; as an example, the fish is a symbol of <span class="gap">53</span> and good fortune in Chinese culture. However, the two fish symbolizing male and female in miao embroidery denote wishes for a happy marriage. <span class="gap">54</span>, this pattern often appears on Miao wedding dress, and is usually embroidered by the <span class="gap">55</span>.</p></div>
+<h3 class="sub">Section C　汉译英<span class="pt">5 句 · 15 分</span></h3>
+<p class="dir">Directions: Translate the following sentences into English.</p>
+<div class="q ce">
+  <p class="qline"><span class="no">56.</span>你们都将有机会参加这项活动。</p>
+  <div class="lines" style="--n:2"></div>
+</div>
+<div class="q ce">
+  <p class="qline"><span class="no">57.</span>你的饮食越均衡，身体就越健康。</p>
+  <div class="lines" style="--n:2"></div>
+</div>
+<div class="q ce">
+  <p class="qline"><span class="no">58.</span>如果我是汤姆，我会接受这份工作。</p>
+  <div class="lines" style="--n:2"></div>
+</div>
+<div class="q ce">
+  <p class="qline"><span class="no">59.</span>这本书被认为对研究当地社会和家庭传统很重要。</p>
+  <div class="lines" style="--n:2"></div>
+</div>
+<div class="q ce">
+  <p class="qline"><span class="no">60.</span>她非常喜欢旅行，因为每次旅行都能让她开阔眼界。</p>
+  <div class="lines" style="--n:2"></div>
+</div>
+<h2 class="sec">Part V　改错<span class="pt">10 题 · 20 分</span></h2>
+<p class="dir">Directions: Each sentence has 4 underlined parts marked A, B, C and D. Identify the incorrect part.</p>
+<div class="q err">
+  <p class="qline"><span class="no">61.</span>Don't stay up <u class="seg">late<b class="lbl">A</b></u>, <u class="seg">and<b class="lbl">B</b></u> you <u class="seg">will be<b class="lbl">C</b></u> <u class="seg">tired<b class="lbl">D</b></u> the next day.</p>
+</div>
+<div class="q err">
+  <p class="qline"><span class="no">62.</span>It is one of the <u class="seg">few<b class="lbl">A</b></u> countries <u class="seg">which<b class="lbl">B</b></u> people <u class="seg">drive<b class="lbl">C</b></u> <u class="seg">on<b class="lbl">D</b></u> the left.</p>
+</div>
+<div class="q err">
+  <p class="qline"><span class="no">63.</span><u class="seg">Whatever<b class="lbl">A</b></u> difficult this task is, we will devote <u class="seg">ourselves<b class="lbl">B</b></u> <u class="seg">to<b class="lbl">C</b></u> <u class="seg">finishing<b class="lbl">D</b></u> it.</p>
+</div>
+<div class="q err">
+  <p class="qline"><span class="no">64.</span><u class="seg">By the end of<b class="lbl">A</b></u> next year, she <u class="seg">will be<b class="lbl">B</b></u> in her present <u class="seg">career<b class="lbl">C</b></u> for ten <u class="seg">years<b class="lbl">D</b></u>.</p>
+</div>
+<div class="q err">
+  <p class="qline"><span class="no">65.</span>This new drug is great of <u class="seg">significant<b class="lbl">A</b></u> in <u class="seg">helping<b class="lbl">B</b></u> in doctor to <u class="seg">cure<b class="lbl">C</b></u> <u class="seg">disease<b class="lbl">D</b></u>.</p>
+</div>
+<div class="q err">
+  <p class="qline"><span class="no">66.</span>The installation of <u class="seg">equipments<b class="lbl">A</b></u> needs so <u class="seg">many<b class="lbl">B</b></u> experts <u class="seg">that<b class="lbl">C</b></u> we can't <u class="seg">make<b class="lbl">D</b></u> it.</p>
+</div>
+<div class="q err">
+  <p class="qline"><span class="no">67.</span><u class="seg">Change<b class="lbl">A</b></u> this situation, she <u class="seg">has been<b class="lbl">B</b></u> working to <u class="seg">build<b class="lbl">C</b></u> a standardized <u class="seg">industrial<b class="lbl">D</b></u> base.</p>
+</div>
+<div class="q err">
+  <p class="qline"><span class="no">68.</span>He insists on <u class="seg">starting<b class="lbl">A</b></u> to <u class="seg">implement<b class="lbl">B</b></u> the policy from June 1 <u class="seg">if<b class="lbl">C</b></u> we support him <u class="seg">or not<b class="lbl">D</b></u>.</p>
+</div>
+<div class="q err">
+  <p class="qline"><span class="no">69.</span>The committee has better <u class="seg">adopt<b class="lbl">A</b></u> the very proposal that the dim <u class="seg">built<b class="lbl">B</b></u> within two <u class="seg">months<b class="lbl">C</b></u>.</p>
+</div>
+<div class="q err">
+  <p class="qline"><span class="no">70.</span>Three years <u class="seg">are<b class="lbl">A</b></u> just a short <u class="seg">time<b class="lbl">B</b></u> in one's whole life, but <u class="seg">an<b class="lbl">C</b></u> important period for <u class="seg">students<b class="lbl">D</b></u> in senior middle school.</p>
+</div>
+<h2 class="sec">Part VI　写作<span class="pt">1 篇 · 20 分</span></h2>
+<p class="dir">Directions: Write a composition of at least 120 words on the topic below.</p>
+<div class="writing">
+  <p class="wtitle">「How to Improve Our Cultural Literacy」</p>
+  <p class="wmat">With a growing number of libraries, museums, culture centers, art galleries and other public cultural facilities being built, young people now enjoy numerous public services for the improvement of cultural literacy (素养), for example, by the end of 2020, the number of registered museums had reached 5788 across the country, with one new museum being opened every two days on average during the period of 2016-2020.</p>
+  <p class="whint">提示：这是“措施类”作文，可按“点明问题 → 三条措施 → 总结号召”展开。</p>
+  <div class="lines" style="--n:16"></div>
+</div>
+</div>
+</div>
+
+<div id="pane-ans" hidden>
+<div class="sheet ans">
+<div class="p-head"><h1>2025 年河南省专升本考试<span class="sp">·</span>答案与解析</h1><p class="p-meta">公共英语（回忆版）&nbsp;&nbsp;满分 150 分 · 考试时间 120 分钟</p></div>
+<h2 class="sec">答案速查</h2>
+<div class="qk"><p class="qkname">Part I　阅读理解</p><table class="qkt"><tr><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr><tr><td><b>C</b></td><td><b>A</b></td><td><b>D</b></td><td><b>B</b></td><td><b>A</b></td><td><b>D</b></td><td><b>C</b></td><td><b>C</b></td><td><b>A</b></td><td><b>B</b></td></tr><tr><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th><th>19</th><th>20</th></tr><tr><td><b>C</b></td><td><b>C</b></td><td><b>B</b></td><td><b>D</b></td><td><b>D</b></td><td><b>B</b></td><td><b>D</b></td><td><b>D</b></td><td><b>A</b></td><td><b>A</b></td></tr></table></div>
+<div class="qk"><p class="qkname">Part II　完形填空</p><table class="qkt"><tr><th>21</th><th>22</th><th>23</th><th>24</th><th>25</th><th>26</th><th>27</th><th>28</th><th>29</th><th>30</th></tr><tr><td><b>D</b></td><td><b>A</b></td><td><b>B</b></td><td><b>A</b></td><td><b>C</b></td><td><b>D</b></td><td><b>D</b></td><td><b>C</b></td><td><b>B</b></td><td><b>C</b></td></tr><tr><th>31</th><th>32</th><th>33</th><th>34</th><th>35</th><th>36</th><th>37</th><th>38</th><th>39</th><th>40</th></tr><tr><td><b>B</b></td><td><b>A</b></td><td><b>B</b></td><td><b>A</b></td><td><b>D</b></td><td><b>C</b></td><td><b>B</b></td><td><b>B</b></td><td><b>D</b></td><td><b>C</b></td></tr></table></div>
+<div class="qk"><p class="qkname">Part III　判断正误</p><table class="qkt"><tr><th>41</th><th>42</th><th>43</th><th>44</th><th>45</th></tr><tr><td><b>A</b></td><td><b>A</b></td><td><b>B</b></td><td><b>B</b></td><td><b>A</b></td></tr></table></div>
+<div class="qk"><p class="qkname">Section A　英译汉选择</p><table class="qkt"><tr><th>46</th><th>47</th><th>48</th><th>49</th><th>50</th></tr><tr><td><b>A</b></td><td><b>C</b></td><td><b>B</b></td><td><b>C</b></td><td><b>D</b></td></tr></table></div>
+<div class="qk"><p class="qkname">Section B　选词填空</p><table class="qkt"><tr><th>51</th><th>52</th><th>53</th><th>54</th><th>55</th></tr><tr><td><b>G</b></td><td><b>B</b></td><td><b>C</b></td><td><b>I</b></td><td><b>E</b></td></tr></table></div>
+<div class="qk"><p class="qkname">Part V　改错</p><table class="qkt"><tr><th>61</th><th>62</th><th>63</th><th>64</th><th>65</th><th>66</th><th>67</th><th>68</th><th>69</th><th>70</th></tr><tr><td><b>B</b></td><td><b>B</b></td><td><b>A</b></td><td><b>B</b></td><td><b>A</b></td><td><b>A</b></td><td><b>A</b></td><td><b>D</b></td><td><b>C</b></td><td><b>A</b></td></tr></table></div>
+<h2 class="sec">Part I　阅读理解　解析</h2>
+<div class="a-item"><b>1. C</b><span class="tag">细节理解</span><div class="exp">首段第一句：more companies have noted the huge business potential in AI companionship sectors。B、D 是文中提到的现象，不是“被注意到的商机”。</div></div>
+<div class="a-item"><b>2. A</b><span class="tag">细节理解</span><div class="exp">原文 “I first learned about the product during a major investigation”，major investigation 即与专业相关的调查。C 是张毅的身份，张冠李戴。</div></div>
+<div class="a-item"><b>3. D</b><span class="tag">细节理解 / 排除题</span><div class="exp">买它的理由只有好奇心、外形和毛色；原文说 AI 宠物 “lacks interaction flexibility and real companionship”，情感支持是它缺的，不是买它的理由。</div></div>
+<div class="a-item"><b>4. B</b><span class="tag">细节理解</span><div class="exp">定位 “it still lacks interaction flexibility and real companionship when compared with real dogs or cats”。D 是优点，C 是功能，A 文中未提。</div></div>
+<div class="a-item"><b>5. A</b><span class="tag">主旨大意</span><div class="exp">全文从市场潜力（首段）→ 用户购买理由 → 销量与反馈 → 未来预测，主线是 AI 宠物市场潜力大。C 只是细节，D 与原文“仍有缺点”矛盾。</div></div>
+<div class="a-item"><b>6. D</b><span class="tag">细节理解</span><div class="exp">第一段 “because of a growing interest among younger generations in their cultural heritage and a desire to integrate it into their daily lives”。</div></div>
+<div class="a-item"><b>7. C</b><span class="tag">词义猜测</span><div class="exp">appealing 与 accessible 并列，指传统手工艺、时尚和艺术“更易接触、更有吸引力”，即 attractive。B、D 与词形相近但意思不符。</div></div>
+<div class="a-item"><b>8. C</b><span class="tag">细节理解</span><div class="exp">原文 “the red envelope that older generations fill with money and give to young people as a symbol of good fortune”，钱 + good fortune，只有 C 两项都对。</div></div>
+<div class="a-item"><b>9. A</b><span class="tag">细节理解 / 排除题</span><div class="exp">蛇年只是文中举的一个例子，说“全都以蛇为主题”属于以偏概全。B、C 由 “combine traditional cultural elements with modern design” 支撑。</div></div>
+<div class="a-item"><b>10. B</b><span class="tag">推理判断</span><div class="exp">末段首句 “Shanxi&#x27;s cultural tourism has rapidly gained popularity because of the global hit online game Black Myth: Wukong” 已直接点明原因。</div></div>
+<div class="a-item"><b>11. C</b><span class="tag">细节理解</span><div class="exp">原文只说他去了 Beijing、Xi&#x27;an、Guilin、Shanghai；张家界是后文提到的宣传案例（武陵源景区工作人员受访），不是他此行的目的地。</div></div>
+<div class="a-item"><b>12. C</b><span class="tag">细节理解</span><div class="exp">“We didn&#x27;t have cash and didn&#x27;t exchange any money. We used Alipay everywhere” —— 移动支付普及，所以不必换钱。</div></div>
+<div class="a-item"><b>13. B</b><span class="tag">词义猜测</span><div class="exp">notable = 显著的、值得注意的，与 remarkable 同义；修饰 increase，说外国游客数量明显增加。</div></div>
+<div class="a-item"><b>14. D</b><span class="tag">推理判断</span><div class="exp">全文用西班牙游客经历 + 张家界 1.29 million 人次、255.41% 增幅等数据，支撑“免签带动入境游增长”。</div></div>
+<div class="a-item"><b>15. D</b><span class="tag">主旨大意</span><div class="exp">开篇点政策，中间举例与数据，结尾回到市场；A、B、C 都是支撑主旨的细节。</div></div>
+<div class="a-item"><b>16. B</b><span class="tag">细节理解 / 排除题</span><div class="exp">白皮书三条内容（拥抱绿色低碳、尊重保护自然、尊重各方可持续权利）分别对应 A、C、D；B 的“优先国家间双赢合作”文中未提。</div></div>
+<div class="a-item"><b>17. D</b><span class="tag">细节理解</span><div class="exp">“Chinese enterprises put environmental conservation measures in the first place when conducting operations abroad”。</div></div>
+<div class="a-item"><b>18. D</b><span class="tag">细节理解</span><div class="exp">“effectively using renewable resources like wind and solar energy”。gas、fossil fuel 属化石能源，nuclear 也不是文中列举的可再生能源。</div></div>
+<div class="a-item"><b>19. A</b><span class="tag">细节理解</span><div class="exp">“in 2014, China and Fiji established the South-South cooperation to address climate change”。</div></div>
+<div class="a-item"><b>20. A</b><span class="tag">主旨大意</span><div class="exp">首段主旨句 + 企业、能源、中斐合作、30 多国协议，都在讲中国推动绿色低碳发展；B、D 只是局部。</div></div>
+<h2 class="sec">Part II　完形填空　解析</h2>
+<div class="a-item"><b>21. D</b><span class="tag">非谓语</span><div class="exp">Team China 与 consist of 是主动关系，且句子已有谓语 competed，用现在分词短语 consisting of 作后置定语（= which consists of）。</div></div>
+<div class="a-item"><b>22. A</b><span class="tag">介词</span><div class="exp">“在巴黎奥运会期间参加 30 个大项”，用 during；since 需接时间点且常与完成时连用。</div></div>
+<div class="a-item"><b>23. B</b><span class="tag">定语从句</span><div class="exp">逗号后的非限制性定语从句，先行词 the Games 指物，只能用 which，不能用 that。</div></div>
+<div class="a-item"><b>24. A</b><span class="tag">名词辨析</span><div class="exp">Olympic journey 奥运历程，与前句 come a long way 呼应；其余三词与语境无关。</div></div>
+<div class="a-item"><b>25. C</b><span class="tag">主语从句</span><div class="exp">“重要的不只是数字”，what matters 引导主语从句并在从句中作主语。</div></div>
+<div class="a-item"><b>26. D</b><span class="tag">被动语态</span><div class="exp">be expected to do 后接动词原形；skills 与 maintain 是被动关系，故 be maintained（优势有望保持）。</div></div>
+<div class="a-item"><b>27. D</b><span class="tag">动词辨析</span><div class="exp">capture attention 吸引注意力，为固定搭配；其余为形容词/名词。</div></div>
+<div class="a-item"><b>28. C</b><span class="tag">介词搭配</span><div class="exp">from A to B 表示从……到……的范围：from breaking to bicycle motocross。</div></div>
+<div class="a-item"><b>29. B</b><span class="tag">代词</span><div class="exp">指前面两项（breaking 与 BMX）都首次出现中国选手，用 both；neither/none 表否定，either 表两者之一。</div></div>
+<div class="a-item"><b>30. C</b><span class="tag">名词辨析</span><div class="exp">marking China&#x27;s first Olympic medal in this sport 中国在该项目上的首枚奥运奖牌；medal 与 gold 呼应。</div></div>
+<div class="a-item"><b>31. B</b><span class="tag">非谓语/固定搭配</span><div class="exp">be known for 以……闻名，此处作后置定语用过去分词 known for。</div></div>
+<div class="a-item"><b>32. A</b><span class="tag">短语辨析</span><div class="exp">“中国进步很大程度上归因于体教融合”，largely due to 表原因。</div></div>
+<div class="a-item"><b>33. B</b><span class="tag">动名词</span><div class="exp">介词 on 后接动名词，integrating sports with education 体教融合。</div></div>
+<div class="a-item"><b>34. A</b><span class="tag">形容词辨析</span><div class="exp">下文 “students&#x27; physical and mental wellbeing” 提示 physical education program（体育教育项目）。</div></div>
+<div class="a-item"><b>35. D</b><span class="tag">动词辨析</span><div class="exp">主语 program 为单数，promotes 促进身心健康；practices 练习、prevents 阻止、pretends 假装均不合。</div></div>
+<div class="a-item"><b>36. C</b><span class="tag">短语辨析</span><div class="exp">increase its focus on youth sports 更加重视青少年体育。</div></div>
+<div class="a-item"><b>37. B</b><span class="tag">名词</span><div class="exp">与 solidarity、human dignity 并列，需名词 equality（平等）。</div></div>
+<div class="a-item"><b>38. B</b><span class="tag">比较结构</span><div class="exp">more vital today than ever 比较级 + than，today 与 ever 对比。</div></div>
+<div class="a-item"><b>39. D</b><span class="tag">名词辨析</span><div class="exp">show one&#x27;s commitment to 对……的担当/承诺；requirement 要求、complement 补充、implement 实施均不合。</div></div>
+<div class="a-item"><b>40. C</b><span class="tag">倒装</span><div class="exp">“Only + 介词短语” 位于句首，主句部分倒装：can humanity meet the pressing challenges。</div></div>
+<h2 class="sec">Part III　判断正误　解析</h2>
+<div class="a-item"><b>41. A</b><span class="tag">细节比对</span><div class="exp">第一段原句即定义，与陈述完全一致，故 TRUE（A）。</div></div>
+<div class="a-item"><b>42. A</b><span class="tag">细节比对</span><div class="exp">“In September 2018, the project won the United Nations Championship of the Earth Award”，时间、奖项、对象均一致。</div></div>
+<div class="a-item"><b>43. B</b><span class="tag">细节比对</span><div class="exp">张冠李戴：棠棣村（Tangdi）靠的是兰花（orchid industry），蜡染（batik）是宁波葛家（Gejia）的技艺。</div></div>
+<div class="a-item"><b>44. B</b><span class="tag">细节比对</span><div class="exp">时间错位：环境整治是 2003—2010 年的第一阶段；第二阶段（2011—2020）做的是“美丽乡村”建设与产业转型。</div></div>
+<div class="a-item"><b>45. A</b><span class="tag">推理判断</span><div class="exp">末句 “step by step the blueprint … has materialized”，materialize 即“实现”，与 has come true 同义。</div></div>
+<h2 class="sec">Section A　英译汉选择　解析</h2>
+<div class="a-item"><b>46. A</b><span class="tag">短语理解</span><div class="exp">despite all odds = 尽管困难重重；kept trying = 坚持奋斗。B、D 误解 odds（错当“机会”），C 把 kept trying 译反成“停止奋斗”。</div></div>
+<div class="a-item"><b>47. C</b><span class="tag">短语理解</span><div class="exp">all walks of life = 社会各界（不是“散步”）；此处 experiences 指亲身经历、见闻，与“经验”有别。</div></div>
+<div class="a-item"><b>48. B</b><span class="tag">倍数表达</span><div class="exp">A is four times the size of B = A 是 B 的四倍大。A 语法错，C 把 stadium 误作“健身房”，D“比……大四倍”在中文里是五倍，属误译。</div></div>
+<div class="a-item"><b>49. C</b><span class="tag">词义辨析</span><div class="exp">not in great condition = 状况不太好（非“设施/摆设/空调”）；comprehensive changes = 全面改造。</div></div>
+<div class="a-item"><b>50. D</b><span class="tag">词义辨析</span><div class="exp">literary journey = 文学之旅（不是“求学之旅”）；twists and turns = 波折、曲折，不是“转机”。</div></div>
+<h2 class="sec">Section B　选词填空　解析</h2>
+<div class="a-item"><b>51. G</b><span class="tag">动词</span><div class="exp">主语 patterns，缺谓语；reveal（展现）与中文“展示了……的崇敬”对应。</div></div>
+<div class="a-item"><b>52. B</b><span class="tag">名词短语</span><div class="exp">the longing for harmony 对和谐的向往；longing for 为名词性短语。</div></div>
+<div class="a-item"><b>53. C</b><span class="tag">名词</span><div class="exp">与 good fortune 并列，取 prosperity（繁荣），对应中文“繁荣和好运”。</div></div>
+<div class="a-item"><b>54. I</b><span class="tag">逻辑连接</span><div class="exp">前句说象征美满婚姻，后句说因此常出现在婚服上，用 Therefore 表因果。</div></div>
+<div class="a-item"><b>55. E</b><span class="tag">名词</span><div class="exp">婚服由新娘亲手绣，the bride；bridegroom 是新郎，与中文“新娘”不符。</div></div>
+<h2 class="sec">Section C　汉译英　解析</h2>
+<div class="a-item"><b>56.</b><div class="ref">参考译文：All of you will have the opportunity to participate in this activity.</div><span class="tag">情态动词 + 不定式</span><div class="exp">have the opportunity to do 有机会做；participate in 参加。</div></div>
+<div class="a-item"><b>57.</b><div class="ref">参考译文：The more balanced your diet is, the healthier your body will be.</div><span class="tag">比较级 the more…the more…</span><div class="exp">“越……越……”用 the + 比较级, the + 比较级；balanced 均衡的。</div></div>
+<div class="a-item"><b>58.</b><div class="ref">参考译文：If I were Tom, I would accept this job.</div><span class="tag">虚拟语气</span><div class="exp">与现在事实相反的虚拟：if + 过去式（be 用 were），主句 would + 动词原形。</div></div>
+<div class="a-item"><b>59.</b><div class="ref">参考译文：The book is considered important for the study of local society and family traditions.</div><span class="tag">被动语态 + 固定搭配</span><div class="exp">be considered + 形容词（被认为……）；be important for 对……重要。</div></div>
+<div class="a-item"><b>60.</b><div class="ref">参考译文：She likes traveling very much, because every trip can broaden her horizon.</div><span class="tag">原因状语从句</span><div class="exp">broaden one&#x27;s horizon 开阔眼界；like doing 表习惯性喜好。</div></div>
+<h2 class="sec">Part V　改错　解析</h2>
+<div class="a-item"><b>61. B → or</b><span class="tag">并列连词</span><div class="exp">祈使句 + and/or + 陈述句：此处表“否则”，用 or。</div></div>
+<div class="a-item"><b>62. B → where（或 in which）</b><span class="tag">定语从句</span><div class="exp">先行词 countries 在从句中作地点状语，用关系副词 where = in which。</div></div>
+<div class="a-item"><b>63. A → However</b><span class="tag">让步状语从句</span><div class="exp">修饰形容词 difficult 要用 However（= no matter how），Whatever 后接名词或从句。</div></div>
+<div class="a-item"><b>64. B → will have been</b><span class="tag">时态</span><div class="exp">“by + 将来时间” + for 一段时间，表示到将来某时已持续多久，用将来完成时 will have been。</div></div>
+<div class="a-item"><b>65. A → significance</b><span class="tag">词性</span><div class="exp">介词 of 后需名词，significant 的名词形式是 significance（be of great significance 意义重大）。</div></div>
+<div class="a-item"><b>66. A → equipment</b><span class="tag">名词数</span><div class="exp">equipment 为不可数名词，无复数形式。</div></div>
+<div class="a-item"><b>67. A → To change</b><span class="tag">非谓语作目的状语</span><div class="exp">句首表目的用不定式 To change（为了改变这一局面）。</div></div>
+<div class="a-item"><b>68. D → whether</b><span class="tag">连词</span><div class="exp">“whether … or not” 是否，if 不能直接与 or not 搭配。</div></div>
+<div class="a-item"><b>69. C → should be built</b><span class="tag">虚拟语气（被动）</span><div class="exp">proposal 后同位语从句用 (should) + 动词原形；building 与 build 是被动关系，故 should be built。</div></div>
+<div class="a-item"><b>70. A → is</b><span class="tag">主谓一致</span><div class="exp">“Three years” 视为一个整体时间段，谓语用单数 is。</div></div>
+<h2 class="sec">阅读理解　逐句精讲</h2>
+<p class="i-tip">先自己读一遍原文，再对照下面的成分拆解：横线标出句子主干，灰色小字标成分；每句下面列出该句的生词，最后给整句译文。建议按「读原文 → 拆句子 → 记生词 → 对译文」四步走。</p>
+<div class="i-passage"><p class="i-pname">Passage 1</p>
+<div class="i-block">
+<div class="i-sent">
+  <p class="i-no">1</p>
+  <p class="i-en"><span class="ck"><span class="t">With China&#x27;s rapid development in artificial intelligence (AI) technologies</span><span class="r">状</span></span>, <span class="ck"><span class="t">more companies</span><span class="r">主</span></span> <span class="ck"><span class="t">have noted</span><span class="r">谓</span></span> <span class="ck"><span class="t">the huge business potential</span><span class="r">宾</span></span> <span class="ck"><span class="t">in AI companionship sectors</span><span class="r">定</span></span>, <span class="ck"><span class="t">as</span><span class="r">连</span></span> <span class="ck"><span class="t">simulated AI pets with adorable appearances</span><span class="r">主</span></span> <span class="ck"><span class="t">gain</span><span class="r">谓</span></span> <span class="ck"><span class="t">increasing popularity</span><span class="r">宾</span></span> <span class="ck"><span class="t">among Chinese consumers</span><span class="r">状</span></span>.</p>
+  <div class="i-words"><span class="w"><b>note</b><i>v.</i>注意到</span><span class="w"><b>potential</b><i>n.</i>潜力，商机</span><span class="w"><b>simulated</b><i>adj.</i>模拟的</span><span class="w"><b>adorable</b><i>adj.</i>可爱的</span><span class="w"><b>popularity</b><i>n.</i>受欢迎，流行</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>随着中国人工智能技术的快速发展，越来越多的企业注意到了 AI 陪伴领域的巨大商机，因为外形可爱的模拟 AI 宠物正越来越受中国消费者欢迎。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">2</p>
+  <p class="i-en"><span class="ck"><span class="t">Zhang Yi</span><span class="r">主</span></span>, <span class="ck"><span class="t">CEO of the Media Research Institute</span><span class="r">同位语</span></span>, <span class="ck"><span class="t">said</span><span class="r">谓</span></span> <span class="ck"><span class="t">that consumers&#x27; demand for emotional support and capability of current AI technologies</span><span class="r">宾从·主</span></span> <span class="ck"><span class="t">offered</span><span class="r">谓</span></span> <span class="ck"><span class="t">this type of product</span><span class="r">间接宾语</span></span> <span class="ck"><span class="t">greater business potential</span><span class="r">直接宾语</span></span>.</p>
+  <div class="i-words"><span class="w"><b>demand</b><i>n.</i>需求</span><span class="w"><b>emotional</b><i>adj.</i>情感的</span><span class="w"><b>capability</b><i>n.</i>能力</span><span class="w"><b>offer</b><i>v.</i>提供，给予</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>媒体研究院院长张毅表示，消费者对情感支持的需求，加上现有 AI 技术的能力，让这类产品具有更大的商业潜力。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">3</p>
+  <p class="i-en"><span class="ck"><span class="t">A 20-year-old student maned Wang Li</span><span class="r">主</span></span>, <span class="ck"><span class="t">who is also an AI technology fan</span><span class="r">非限定从</span></span>, <span class="ck"><span class="t">said</span><span class="r">谓</span></span> <span class="ck"><span class="t">that she bought &quot;Boo Boo&quot;</span><span class="r">宾从</span></span>, <span class="ck"><span class="t">a simulated AI robotic pet</span><span class="r">同位语</span></span> <span class="ck"><span class="t">developed by Hangzhou-based Genmoor Technology</span><span class="r">定</span></span>.</p>
+  <div class="i-words"><span class="w"><b>fan</b><i>n.</i>爱好者</span><span class="w"><b>simulated</b><i>adj.</i>模拟的</span><span class="w"><b>develop</b><i>v.</i>研发</span><span class="w"><b>Hangzhou-based</b><i>adj.</i>总部在杭州的</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>20 岁的学生王丽也是 AI 技术爱好者，她说自己买了一台由杭州 Genmoor 科技研发的模拟 AI 机器宠物“Boo Boo”。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">4</p>
+  <p class="i-en"><span class="ck"><span class="t">&quot;I</span><span class="r">主（引语）</span></span> <span class="ck"><span class="t">first learned about</span><span class="r">谓</span></span> <span class="ck"><span class="t">the product</span><span class="r">宾</span></span> <span class="ck"><span class="t">during a major investigation</span><span class="r">状</span></span> <span class="ck"><span class="t">and</span><span class="r">连</span></span> <span class="ck"><span class="t">remembered</span><span class="r">谓</span></span> <span class="ck"><span class="t">it&quot;</span><span class="r">宾</span></span>, <span class="ck"><span class="t">said Wang Li</span><span class="r">主谓（倒装）</span></span>.</p>
+  <div class="i-words"><span class="w"><b>learn about</b><i>短语</i>了解，得知</span><span class="w"><b>major</b><i>adj.</i>大型的，重要的</span><span class="w"><b>investigation</b><i>n.</i>调查</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>“我是在一次大型调研中第一次了解到这款产品的，然后就记住了它。”王丽说。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">5</p>
+  <p class="i-en"><span class="ck"><span class="t">&quot;I</span><span class="r">主（引语）</span></span> <span class="ck"><span class="t">decided</span><span class="r">谓</span></span> <span class="ck"><span class="t">to buy it</span><span class="r">宾</span></span> <span class="ck"><span class="t">out of curiosity</span><span class="r">状</span></span> <span class="ck"><span class="t">but</span><span class="r">连</span></span> <span class="ck"><span class="t">especially because of its adorable appearance and the color of its fur</span><span class="r">状</span></span>, <span class="ck"><span class="t">which is just like my dog&#x27;s</span><span class="r">非限定从</span></span> &quot;, <span class="ck"><span class="t">Wang Li added</span><span class="r">主谓</span></span>.</p>
+  <div class="i-words"><span class="w"><b>curiosity</b><i>n.</i>好奇心</span><span class="w"><b>appearance</b><i>n.</i>外表</span><span class="w"><b>fur</b><i>n.</i>毛，毛皮</span><span class="w"><b>especially</b><i>adv.</i>尤其</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>“我出于好奇决定买它，但主要是因为它的外形可爱，毛色和我家狗一模一样。”王丽补充道。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">6</p>
+  <p class="i-en"><span class="ck"><span class="t">Boo Boo</span><span class="r">主</span></span> <span class="ck"><span class="t">is</span><span class="r">系</span></span> <span class="ck"><span class="t">currently available</span><span class="r">表</span></span> <span class="ck"><span class="t">on Chinese e-commerce platform Taobao</span><span class="r">状</span></span> <span class="ck"><span class="t">priced at 1399 yuan</span><span class="r">定</span></span>.</p>
+  <div class="i-words"><span class="w"><b>available</b><i>adj.</i>可买到的，有售的</span><span class="w"><b>e-commerce</b><i>n.</i>电子商务</span><span class="w"><b>price</b><i>v.</i>定价</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>Boo Boo 目前在中国电商平台淘宝有售，标价 1399 元。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">7</p>
+  <p class="i-en"><span class="ck"><span class="t">Over 300 sets</span><span class="r">主</span></span> <span class="ck"><span class="t">have been sold</span><span class="r">谓（被动）</span></span> <span class="ck"><span class="t">with a 100 percent positive feedback rate</span><span class="r">状</span></span> <span class="ck"><span class="t">in the last three months</span><span class="r">状</span></span>, <span class="ck"><span class="t">the product&#x27;s page showed</span><span class="r">插入语</span></span>.</p>
+  <div class="i-words"><span class="w"><b>set</b><i>n.</i>台，套</span><span class="w"><b>positive</b><i>adj.</i>正面的，好评的</span><span class="w"><b>feedback</b><i>n.</i>反馈</span><span class="w"><b>rate</b><i>n.</i>比率</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>产品页面显示，已售出 300 多台，近三个月好评率 100%。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">8</p>
+  <p class="i-en"><span class="ck"><span class="t">One employee</span><span class="r">主</span></span> <span class="ck"><span class="t">said</span><span class="r">谓</span></span> <span class="ck"><span class="t">that it had been sold out</span><span class="r">宾从</span></span> <span class="ck"><span class="t">weeks ago</span><span class="r">状</span></span> <span class="ck"><span class="t">and</span><span class="r">连</span></span> <span class="ck"><span class="t">has now been restocked</span><span class="r">谓（现在完成被动）</span></span>.</p>
+  <div class="i-words"><span class="w"><b>employee</b><i>n.</i>员工</span><span class="w"><b>sell out</b><i>短语</i>卖完，售罄</span><span class="w"><b>restock</b><i>v.</i>补货</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>一名员工说，它几周前就卖断了货，现在已经补货。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">9</p>
+  <p class="i-en"><span class="ck"><span class="t">Wang Li</span><span class="r">主</span></span> <span class="ck"><span class="t">stated</span><span class="r">谓</span></span> <span class="ck"><span class="t">that the advantage of having an AI pet</span><span class="r">宾从·主</span></span> <span class="ck"><span class="t">is</span><span class="r">系</span></span> <span class="ck"><span class="t">that it doesn&#x27;t require extra spending on food or time for walks every day</span><span class="r">表从</span></span>, <span class="ck"><span class="t">while</span><span class="r">连</span></span> <span class="ck"><span class="t">notion that it still lacks interaction flexibility and real companionship</span><span class="r">插入（补充说明）</span></span> <span class="ck"><span class="t">when compared with real dogs or cats</span><span class="r">状</span></span>.</p>
+  <div class="i-words"><span class="w"><b>advantage</b><i>n.</i>优势</span><span class="w"><b>require</b><i>v.</i>需要</span><span class="w"><b>interaction</b><i>n.</i>互动</span><span class="w"><b>flexibility</b><i>n.</i>灵活性</span><span class="w"><b>companionship</b><i>n.</i>陪伴</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>王丽表示，养 AI 宠物的好处是不用每天额外花钱买吃的、也不用花时间遛它，但（她也有个想法）与真的猫狗相比，它仍缺少互动的灵活性和真正的陪伴。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">10</p>
+  <p class="i-en"><span class="ck"><span class="t">Zhang Yi</span><span class="r">主</span></span> <span class="ck"><span class="t">predicted</span><span class="r">谓</span></span> <span class="ck"><span class="t">more possibilities</span><span class="r">宾</span></span> <span class="ck"><span class="t">in applying AI technologies in emotional support and companionship robots</span><span class="r">定</span></span>, <span class="ck"><span class="t">with users covering all age groups</span><span class="r">状</span></span>, <span class="ck"><span class="t">and whose functions include the ability to detect users&#x27; potential physical and mental health issue</span><span class="r">定从</span></span>.</p>
+  <div class="i-words"><span class="w"><b>predict</b><i>v.</i>预测</span><span class="w"><b>apply</b><i>v.</i>应用</span><span class="w"><b>cover</b><i>v.</i>涵盖</span><span class="w"><b>detect</b><i>v.</i>检测</span><span class="w"><b>mental</b><i>adj.</i>心理的</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>张毅预测，AI 技术在情感支持与陪伴机器人上的应用还有更多可能，用户将覆盖各年龄段，其功能包括检测用户潜在的身心健康问题。</p>
+</div>
+</div>
+</div>
+<div class="i-passage"><p class="i-pname">Passage 2</p>
+<div class="i-block">
+<div class="i-sent">
+  <p class="i-no">1</p>
+  <p class="i-en"><span class="ck"><span class="t">Guochao</span><span class="r">主</span></span>, <span class="ck"><span class="t">literally meaning &quot;national tide&quot;</span><span class="r">插入语（解释）</span></span>, <span class="ck"><span class="t">refers to</span><span class="r">谓</span></span> <span class="ck"><span class="t">modern products</span><span class="r">宾</span></span> <span class="ck"><span class="t">packed with traditional Chinese cultural elements</span><span class="r">定（过去分词）</span></span>.</p>
+  <div class="i-words"><span class="w"><b>literally</b><i>adv.</i>字面上地</span><span class="w"><b>refer to</b><i>短语</i>指的是</span><span class="w"><b>be packed with</b><i>短语</i>充满，饱含</span><span class="w"><b>element</b><i>n.</i>元素</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>“国潮”字面意思是“national tide”，指饱含中国传统文化元素的现代产品。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">2</p>
+  <p class="i-en"><span class="ck"><span class="t">In recent years</span><span class="r">状</span></span>, <span class="ck"><span class="t">it</span><span class="r">主</span></span> <span class="ck"><span class="t">has experienced</span><span class="r">谓（现在完成）</span></span> <span class="ck"><span class="t">a rise</span><span class="r">宾</span></span> <span class="ck"><span class="t">because of a growing interest among younger generations in their cultural heritage and a desire to integrate it into their daily lives</span><span class="r">状（原因）</span></span>.</p>
+  <div class="i-words"><span class="w"><b>experience</b><i>v.</i>经历</span><span class="w"><b>interest</b><i>n.</i>兴趣</span><span class="w"><b>heritage</b><i>n.</i>遗产</span><span class="w"><b>integrate</b><i>v.</i>融入，结合</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>近年来，它之所以兴起，是因为年轻一代对自身文化遗产的兴趣日益增长，并希望把文化融入日常生活。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">3</p>
+  <p class="i-en"><span class="ck"><span class="t">Many platforms</span><span class="r">主</span></span> <span class="ck"><span class="t">now</span><span class="r">状</span></span> <span class="ck"><span class="t">show</span><span class="r">谓</span></span> <span class="ck"><span class="t">traditional crafts, fashion and art</span><span class="r">宾</span></span>, <span class="ck"><span class="t">making them more accessible and appealing</span><span class="r">结果状语（现在分词）</span></span>.</p>
+  <div class="i-words"><span class="w"><b>craft</b><i>n.</i>手工艺</span><span class="w"><b>accessible</b><i>adj.</i>易接触到的</span><span class="w"><b>appealing</b><i>adj.</i>有吸引力的</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>如今许多平台展示传统手工艺、时尚与艺术，使它们更容易被接触、也更有吸引力。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">4</p>
+  <p class="i-en"><span class="ck"><span class="t">For example</span><span class="r">插入语</span></span>, <span class="ck"><span class="t">with the arrival of the year of the snake</span><span class="r">状</span></span>, <span class="ck"><span class="t">the image of the snake</span><span class="r">主</span></span> <span class="ck"><span class="t">is integrated into</span><span class="r">谓（被动）</span></span> <span class="ck"><span class="t">various products</span><span class="r">宾</span></span> <span class="ck"><span class="t">such as hongbao</span><span class="r">定</span></span>, <span class="ck"><span class="t">the red envelope</span><span class="r">同位语</span></span> <span class="ck"><span class="t">that older generations fill with money and give to young people as a symbol of good fortune</span><span class="r">定语从句</span></span>.</p>
+  <div class="i-words"><span class="w"><b>arrival</b><i>n.</i>到来</span><span class="w"><b>integrate into</b><i>短语</i>融入，加入</span><span class="w"><b>envelope</b><i>n.</i>信封，红包</span><span class="w"><b>symbol</b><i>n.</i>象征</span><span class="w"><b>fortune</b><i>n.</i>运气，好运</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>例如，随着蛇年的到来，蛇的形象被融入各种产品，比如红包——长辈装上钱送给年轻人、象征好运的那种红色信封。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">5</p>
+  <p class="i-en"><span class="ck"><span class="t">These hongbao</span><span class="r">主</span></span> <span class="ck"><span class="t">are printed with</span><span class="r">谓（被动）</span></span> <span class="ck"><span class="t">beautiful designs featuring the snake</span><span class="r">状/宾补</span></span>, <span class="ck"><span class="t">making them not just practical gifts but also precious souvenirs</span><span class="r">结果状语（现在分词）</span></span>.</p>
+  <div class="i-words"><span class="w"><b>feature</b><i>v.</i>以……为特色</span><span class="w"><b>practical</b><i>adj.</i>实用的</span><span class="w"><b>precious</b><i>adj.</i>珍贵的</span><span class="w"><b>souvenir</b><i>n.</i>纪念品</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>这些红包印有以蛇为主题的漂亮图案，使它们不仅是实用的礼物，也是珍贵的纪念品。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">6</p>
+  <p class="i-en"><span class="ck"><span class="t">The rise of the Guochao craze</span><span class="r">主</span></span> <span class="ck"><span class="t">reflects</span><span class="r">谓</span></span> <span class="ck"><span class="t">the attraction of traditional Chinese culture to concepts</span><span class="r">宾</span></span>.</p>
+  <div class="i-words"><span class="w"><b>craze</b><i>n.</i>热潮</span><span class="w"><b>reflect</b><i>v.</i>反映</span><span class="w"><b>attraction</b><i>n.</i>吸引力</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>国潮热潮的兴起，反映了传统文化对各类观念的吸引力。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">7</p>
+  <p class="i-en"><span class="ck"><span class="t">Guochao products</span><span class="r">主</span></span> <span class="ck"><span class="t">combine</span><span class="r">谓</span></span> <span class="ck"><span class="t">traditional cultural elements</span><span class="r">宾</span></span> <span class="ck"><span class="t">with modern design</span><span class="r">状（搭配）</span></span>.</p>
+  <div class="i-words"><span class="w"><b>combine A with B</b><i>短语</i>把 A 与 B 结合</span><span class="w"><b>design</b><i>n.</i>设计</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>国潮产品把传统文化元素与现代设计结合在一起。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">8</p>
+  <p class="i-en"><span class="ck"><span class="t">Shanxi&#x27;s cultural tourism</span><span class="r">主</span></span> <span class="ck"><span class="t">has rapidly gained</span><span class="r">谓（现在完成）</span></span> <span class="ck"><span class="t">popularity</span><span class="r">宾</span></span> <span class="ck"><span class="t">because of the global hit online game Black Myth: Wukong</span><span class="r">状（原因）</span></span>.</p>
+  <div class="i-words"><span class="w"><b>cultural tourism</b><i>n.</i>文化旅游</span><span class="w"><b>gain popularity</b><i>短语</i>走红，受欢迎</span><span class="w"><b>hit</b><i>adj.</i>风靡的，热门的</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>山西文旅迅速走红，原因是全球爆款网游《黑神话：悟空》。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">9</p>
+  <p class="i-en"><span class="ck"><span class="t">As many scenes in the game are created based on cultural and historical sites in Shanxi</span><span class="r">状从（原因）</span></span>, <span class="ck"><span class="t">the province</span><span class="r">主</span></span> <span class="ck"><span class="t">is witnessing</span><span class="r">谓（进行）</span></span> <span class="ck"><span class="t">a remarkable surge</span><span class="r">宾</span></span> <span class="ck"><span class="t">in tourists</span><span class="r">定</span></span>, <span class="ck"><span class="t">who are either the fans of the game or fans interested in the ancient architecture and sculptures and the stories behind them</span><span class="r">非限定从（修饰 tourists）</span></span>.</p>
+  <div class="i-words"><span class="w"><b>scene</b><i>n.</i>场景</span><span class="w"><b>be based on</b><i>短语</i>以……为基础</span><span class="w"><b>witness</b><i>v.</i>见证</span><span class="w"><b>surge</b><i>n.</i>激增</span><span class="w"><b>architecture</b><i>n.</i>建筑</span><span class="w"><b>sculpture</b><i>n.</i>雕塑</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>由于游戏中许多场景是依据山西的文化历史遗迹创作的，该省正经历游客的显著激增，这些游客要么是游戏粉丝，要么是对古建筑、雕塑及其背后故事感兴趣的粉丝。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">10</p>
+  <p class="i-en"><span class="ck"><span class="t">The Guochao craze</span><span class="r">主</span></span> <span class="ck"><span class="t">provides</span><span class="r">谓</span></span> <span class="ck"><span class="t">Shanxi</span><span class="r">间接宾语</span></span> <span class="ck"><span class="t">with vast opportunities for innovation</span><span class="r">直接宾语（provide sb. with sth.）</span></span>.</p>
+  <div class="i-words"><span class="w"><b>provide sb. with sth.</b><i>短语</i>为某人提供某物</span><span class="w"><b>vast</b><i>adj.</i>巨大的</span><span class="w"><b>innovation</b><i>n.</i>创新</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>国潮热潮为山西提供了巨大的创新机会。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">11</p>
+  <p class="i-en"><span class="ck"><span class="t">The local government</span><span class="r">主</span></span> <span class="ck"><span class="t">integrates</span><span class="r">谓</span></span> <span class="ck"><span class="t">Guochao elements</span><span class="r">宾</span></span> <span class="ck"><span class="t">into scenic area development and tourism souvenir creation</span><span class="r">状（方向）</span></span>.</p>
+  <div class="i-words"><span class="w"><b>local government</b><i>n.</i>地方政府</span><span class="w"><b>scenic area</b><i>n.</i>景区</span><span class="w"><b>creation</b><i>n.</i>创作，开发</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>当地政府把国潮元素融入景区开发和旅游纪念品设计中。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">12</p>
+  <p class="i-en"><span class="ck"><span class="t">A line of refrigerator magnets</span><span class="r">主</span></span> <span class="ck"><span class="t">shaped like the architecture in the game</span><span class="r">定（过去分词）</span></span> <span class="ck"><span class="t">have been developed</span><span class="r">谓（现在完成被动）</span></span> <span class="ck"><span class="t">to increase the cultural value of tourism</span><span class="r">目的状语</span></span>.</p>
+  <div class="i-words"><span class="w"><b>a line of</b><i>短语</i>一系列</span><span class="w"><b>magnet</b><i>n.</i>磁铁，冰箱贴</span><span class="w"><b>shape</b><i>v.</i>使成……形状</span><span class="w"><b>cultural value</b><i>n.</i>文化价值</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>一系列以游戏中建筑为造型的冰箱贴被开发出来，以提升旅游的文化价值。</p>
+</div>
+</div>
+</div>
+<div class="i-passage"><p class="i-pname">Passage 3</p>
+<div class="i-block">
+<div class="i-sent">
+  <p class="i-no">1</p>
+  <p class="i-en"><span class="ck"><span class="t">As China&#x27;s visa-free travel policy continues to expand and facilitate easier exchanges between people</span><span class="r">状从（伴随/原因）</span></span>, <span class="ck"><span class="t">the attraction of &quot;China Travel&quot;</span><span class="r">主</span></span> <span class="ck"><span class="t">becomes</span><span class="r">系</span></span> <span class="ck"><span class="t">stronger</span><span class="r">表</span></span>.</p>
+  <div class="i-words"><span class="w"><b>visa-free</b><i>adj.</i>免签的</span><span class="w"><b>facilitate</b><i>v.</i>促进，便利</span><span class="w"><b>exchange</b><i>n.</i>交流</span><span class="w"><b>attraction</b><i>n.</i>吸引力</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>随着中国免签旅行政策不断扩大、便利人员往来，“China Travel”的吸引力越来越强。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">2</p>
+  <p class="i-en"><span class="ck"><span class="t">Francisco Lopez</span><span class="r">主</span></span>, <span class="ck"><span class="t">a tourist from Spain</span><span class="r">同位语</span></span>, <span class="ck"><span class="t">shared</span><span class="r">谓</span></span> <span class="ck"><span class="t">his experiences</span><span class="r">宾</span></span> <span class="ck"><span class="t">with the Global Times</span><span class="r">状</span></span> <span class="ck"><span class="t">on Sunday</span><span class="r">状</span></span>, <span class="ck"><span class="t">highlighting the ease of his trip to China</span><span class="r">伴随状语（现在分词）</span></span> <span class="ck"><span class="t">made possible by the country&#x27;s visa-free policy and other supporting measures</span><span class="r">定（过去分词）</span></span>.</p>
+  <div class="i-words"><span class="w"><b>share sth. with</b><i>短语</i>与……分享</span><span class="w"><b>highlight</b><i>v.</i>强调，突出</span><span class="w"><b>ease</b><i>n.</i>便利，轻松</span><span class="w"><b>supporting measure</b><i>n.</i>配套措施</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>来自西班牙的游客弗朗西斯科·洛佩斯周日向《环球时报》分享了他的经历，并强调得益于中国的免签政策和其他配套措施，他的中国之行十分便利。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">3</p>
+  <p class="i-en"><span class="ck"><span class="t">During this trip</span><span class="r">状</span></span>, <span class="ck"><span class="t">he</span><span class="r">主</span></span> <span class="ck"><span class="t">visited</span><span class="r">谓</span></span> <span class="ck"><span class="t">Beijing, Xi&#x27;an, Guilin, and Shanghai</span><span class="r">宾</span></span>.</p>
+  <div class="i-words"><span class="w"><b>trip</b><i>n.</i>旅行</span><span class="w"><b>visit</b><i>v.</i>参观，到访</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>这次旅行中，他去了北京、西安、桂林和上海。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">4</p>
+  <p class="i-en"><span class="ck"><span class="t">Among these destinations</span><span class="r">状</span></span>, <span class="ck"><span class="t">Guilin</span><span class="r">主</span></span> <span class="ck"><span class="t">stood out</span><span class="r">谓（短语动词）</span></span> <span class="ck"><span class="t">as his favorite</span><span class="r">状（身份）</span></span> <span class="ck"><span class="t">due to its amazing natural beauty</span><span class="r">状（原因）</span></span>.</p>
+  <div class="i-words"><span class="w"><b>destination</b><i>n.</i>目的地</span><span class="w"><b>stand out</b><i>短语</i>突出，显眼</span><span class="w"><b>due to</b><i>短语</i>由于</span><span class="w"><b>natural beauty</b><i>n.</i>自然风光</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>在这些目的地中，桂林因迷人的自然风光脱颖而出，成为他的最爱。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">5</p>
+  <p class="i-en"><span class="ck"><span class="t">We</span><span class="r">主</span></span> <span class="ck"><span class="t">rented</span><span class="r">谓</span></span> <span class="ck"><span class="t">bikes</span><span class="r">宾</span></span> <span class="ck"><span class="t">and</span><span class="r">连</span></span> <span class="ck"><span class="t">explored</span><span class="r">谓</span></span> <span class="ck"><span class="t">the countryside</span><span class="r">宾</span></span> <span class="ck"><span class="t">which was enjoyable</span><span class="r">非限定从（修饰前面整件事）</span></span>.</p>
+  <div class="i-words"><span class="w"><b>rent</b><i>v.</i>租</span><span class="w"><b>explore</b><i>v.</i>探索</span><span class="w"><b>countryside</b><i>n.</i>乡村</span><span class="w"><b>enjoyable</b><i>adj.</i>令人愉快的</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>我们租了自行车去乡间探索，这非常惬意。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">6</p>
+  <p class="i-en"><span class="ck"><span class="t">&quot;This trip</span><span class="r">主（引语）</span></span> <span class="ck"><span class="t">helped</span><span class="r">谓</span></span> <span class="ck"><span class="t">me</span><span class="r">宾</span></span> <span class="ck"><span class="t">understand Chinese culture and history better&quot;</span><span class="r">宾补</span></span>, <span class="ck"><span class="t">he said</span><span class="r">主谓</span></span>.</p>
+  <div class="i-words"><span class="w"><b>help sb. do sth.</b><i>短语</i>帮助某人做某事</span><span class="w"><b>culture</b><i>n.</i>文化</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>“这次旅行让我更好地了解中国的文化和历史。”他说。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">7</p>
+  <p class="i-en"><span class="ck"><span class="t">During the trip</span><span class="r">状</span></span>, <span class="ck"><span class="t">Lopez</span><span class="r">主</span></span> <span class="ck"><span class="t">also</span><span class="r">状</span></span> <span class="ck"><span class="t">experienced</span><span class="r">谓</span></span> <span class="ck"><span class="t">the convenience of China&#x27;s e-payment system</span><span class="r">宾</span></span>.</p>
+  <div class="i-words"><span class="w"><b>experience</b><i>v.</i>体验</span><span class="w"><b>convenience</b><i>n.</i>便利</span><span class="w"><b>e-payment</b><i>n.</i>电子支付</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>旅行期间，洛佩斯还体验了中国电子支付系统的便利。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">8</p>
+  <p class="i-en"><span class="ck"><span class="t">&quot;We</span><span class="r">主（引语）</span></span> <span class="ck"><span class="t">didn&#x27;t have</span><span class="r">谓</span></span> <span class="ck"><span class="t">cash</span><span class="r">宾</span></span> <span class="ck"><span class="t">and</span><span class="r">连</span></span> <span class="ck"><span class="t">didn&#x27;t exchange</span><span class="r">谓</span></span> <span class="ck"><span class="t">any money</span><span class="r">宾</span></span>. <span class="ck"><span class="t">We</span><span class="r">主</span></span> <span class="ck"><span class="t">used</span><span class="r">谓</span></span> <span class="ck"><span class="t">Alipay</span><span class="r">宾</span></span> <span class="ck"><span class="t">everywhere</span><span class="r">状</span></span>, <span class="ck"><span class="t">and</span><span class="r">连</span></span> <span class="ck"><span class="t">it</span><span class="r">主</span></span> <span class="ck"><span class="t">worked</span><span class="r">谓</span></span> <span class="ck"><span class="t">perfectly&quot;</span><span class="r">状</span></span>, <span class="ck"><span class="t">he added</span><span class="r">主谓</span></span>.</p>
+  <div class="i-words"><span class="w"><b>cash</b><i>n.</i>现金</span><span class="w"><b>exchange</b><i>v.</i>兑换</span><span class="w"><b>work</b><i>v.</i>运转，行得通</span><span class="w"><b>perfectly</b><i>adv.</i>完美地</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>“我们没带现金，也没换钱。到处都能用支付宝，而且用得很顺。”他补充道。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">9</p>
+  <p class="i-en"><span class="ck"><span class="t">To meet the needs of foreign tourists</span><span class="r">目的状语</span></span>, <span class="ck"><span class="t">various regions and tourist destinations in China</span><span class="r">主</span></span> <span class="ck"><span class="t">are enhancing</span><span class="r">谓（进行）</span></span> <span class="ck"><span class="t">the tourism experience</span><span class="r">宾</span></span>.</p>
+  <div class="i-words"><span class="w"><b>meet the needs of</b><i>短语</i>满足……的需求</span><span class="w"><b>enhance</b><i>v.</i>提升</span><span class="w"><b>tourism</b><i>n.</i>旅游业</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>为满足外国游客的需求，中国各地和各个旅游目的地正在提升旅游体验。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">10</p>
+  <p class="i-en"><span class="ck"><span class="t">A worker from the Wulingyuan scenic area in Zhangjiajie of central China&#x27;s Hunan Province</span><span class="r">主</span></span> <span class="ck"><span class="t">told</span><span class="r">谓</span></span> <span class="ck"><span class="t">the media</span><span class="r">宾</span></span> <span class="ck"><span class="t">that the visa-free policy has significantly boosted the tourism market</span><span class="r">宾从</span></span>, <span class="ck"><span class="t">with a notable increase in the number of foreign visitors</span><span class="r">状（伴随）</span></span>.</p>
+  <div class="i-words"><span class="w"><b>worker</b><i>n.</i>工作人员</span><span class="w"><b>significantly</b><i>adv.</i>显著地</span><span class="w"><b>boost</b><i>v.</i>促进，提振</span><span class="w"><b>notable</b><i>adj.</i>明显的</span><span class="w"><b>visitor</b><i>n.</i>游客</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>湖南张家界武陵源景区的一名工作人员告诉媒体，免签政策显著提振了旅游市场，外国游客数量明显增加。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">11</p>
+  <p class="i-en"><span class="ck"><span class="t">&quot;There is</span><span class="r">There be</span></span> <span class="ck"><span class="t">a shift in tourists</span><span class="r">主</span></span>, <span class="ck"><span class="t">with more coming from southeast Asia and Europe</span><span class="r">状（伴随）</span></span> <span class="ck"><span class="t">thanks to the implementations of visa-free policies&quot;</span><span class="r">状（原因）</span></span>, <span class="ck"><span class="t">another employee said</span><span class="r">主谓</span></span>.</p>
+  <div class="i-words"><span class="w"><b>shift</b><i>n.</i>转变</span><span class="w"><b>thanks to</b><i>短语</i>多亏，由于</span><span class="w"><b>implementation</b><i>n.</i>实施</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>“游客结构发生了变化，由于免签政策的实施，来自东南亚和欧洲的游客更多了。”另一名员工说。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">12</p>
+  <p class="i-en"><span class="ck"><span class="t">In the first three quarters of this year</span><span class="r">状</span></span>, <span class="ck"><span class="t">Zhangjiajie City</span><span class="r">主</span></span> <span class="ck"><span class="t">received</span><span class="r">谓</span></span> <span class="ck"><span class="t">over 1.29 million inbound tourists</span><span class="r">宾</span></span>, <span class="ck"><span class="t">a year-on-year increase of 255.41 percent</span><span class="r">同位语（补充数据）</span></span>.</p>
+  <div class="i-words"><span class="w"><b>quarter</b><i>n.</i>季度</span><span class="w"><b>inbound</b><i>adj.</i>入境的</span><span class="w"><b>year-on-year</b><i>adj.</i>同比的</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>今年前三季度，张家界市接待入境游客超过 129 万人次，同比增长 255.41%。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">13</p>
+  <p class="i-en"><span class="ck"><span class="t">The city</span><span class="r">主</span></span> <span class="ck"><span class="t">achieved</span><span class="r">谓</span></span> <span class="ck"><span class="t">inbound tourism revenue of $358.54 million</span><span class="r">宾</span></span>, <span class="ck"><span class="t">marking a year-on-year growth of 307.61 percent</span><span class="r">伴随状语（现在分词）</span></span>, <span class="ck"><span class="t">according to official data</span><span class="r">插入语（来源）</span></span>.</p>
+  <div class="i-words"><span class="w"><b>achieve</b><i>v.</i>实现，达到</span><span class="w"><b>revenue</b><i>n.</i>收入</span><span class="w"><b>growth</b><i>n.</i>增长</span><span class="w"><b>official data</b><i>n.</i>官方数据</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>据官方数据，该市实现入境旅游收入 3.5854 亿美元，同比增长 307.61%。</p>
+</div>
+</div>
+</div>
+<div class="i-passage"><p class="i-pname">Passage 4</p>
+<div class="i-block">
+<div class="i-sent">
+  <p class="i-no">1</p>
+  <p class="i-en"><span class="ck"><span class="t">In the face of an increasing climate change threat</span><span class="r">状</span></span>, <span class="ck"><span class="t">the Belt and Road Initiative (BRI)</span><span class="r">主</span></span> <span class="ck"><span class="t">actively pursues</span><span class="r">谓</span></span> <span class="ck"><span class="t">the spirit of green and low-carbon development</span><span class="r">宾</span></span>.</p>
+  <div class="i-words"><span class="w"><b>in the face of</b><i>短语</i>面对</span><span class="w"><b>threat</b><i>n.</i>威胁</span><span class="w"><b>pursue</b><i>v.</i>追求</span><span class="w"><b>low-carbon</b><i>adj.</i>低碳的</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>面对日益加剧的气候变化威胁，“一带一路”倡议积极践行绿色低碳发展理念。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">2</p>
+  <p class="i-en"><span class="ck"><span class="t">As the recent BRI white paper released by China&#x27;s State Council points out</span><span class="r">状从（方式）</span></span>, <span class="ck"><span class="t">the BRI</span><span class="r">主</span></span> <span class="ck"><span class="t">embraces</span><span class="r">谓</span></span> <span class="ck"><span class="t">the global trend of green and low-carbon development</span><span class="r">宾</span></span>, <span class="ck"><span class="t">emphasizes</span><span class="r">谓</span></span> <span class="ck"><span class="t">respect for and protection of nature</span><span class="r">宾</span></span>, <span class="ck"><span class="t">and</span><span class="r">连</span></span> <span class="ck"><span class="t">respects</span><span class="r">谓</span></span> <span class="ck"><span class="t">the right of all parties to pursue sustainable and eco-friendly growth</span><span class="r">宾</span></span>.</p>
+  <div class="i-words"><span class="w"><b>white paper</b><i>n.</i>白皮书</span><span class="w"><b>embrace</b><i>v.</i>拥抱，接纳</span><span class="w"><b>trend</b><i>n.</i>趋势</span><span class="w"><b>sustainable</b><i>adj.</i>可持续的</span><span class="w"><b>eco-friendly</b><i>adj.</i>环境友好的</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>正如中国国务院近期发布的白皮书所指出的，“一带一路”拥抱绿色低碳发展的全球趋势，强调尊重和保护自然，尊重各方追求可持续、环境友好型增长的权利。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">3</p>
+  <p class="i-en"><span class="ck"><span class="t">By making use of Chinese technology, products and experience</span><span class="r">方式状语</span></span>, <span class="ck"><span class="t">China</span><span class="r">主</span></span> <span class="ck"><span class="t">actively promotes</span><span class="r">谓</span></span> <span class="ck"><span class="t">BRI cooperation in green development</span><span class="r">宾</span></span>.</p>
+  <div class="i-words"><span class="w"><b>make use of</b><i>短语</i>利用</span><span class="w"><b>promote</b><i>v.</i>推动</span><span class="w"><b>cooperation</b><i>n.</i>合作</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>通过利用中国的技术、产品和经验，中国积极推动“一带一路”绿色发展合作。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">4</p>
+  <p class="i-en"><span class="ck"><span class="t">It</span><span class="r">形式主语</span></span> <span class="ck"><span class="t">became</span><span class="r">系</span></span> <span class="ck"><span class="t">evident</span><span class="r">表</span></span> <span class="ck"><span class="t">that Chinese enterprises put environmental conservation measures in the first place</span><span class="r">真正主语（主语从句）</span></span> <span class="ck"><span class="t">when conducting operations abroad</span><span class="r">状（时间）</span></span>.</p>
+  <div class="i-words"><span class="w"><b>evident</b><i>adj.</i>明显的</span><span class="w"><b>enterprise</b><i>n.</i>企业</span><span class="w"><b>conservation</b><i>n.</i>保护</span><span class="w"><b>conduct</b><i>v.</i>开展</span><span class="w"><b>abroad</b><i>adv.</i>在国外</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>显而易见，中国企业在海外开展业务时把环境保护措施放在首位。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">5</p>
+  <p class="i-en"><span class="ck"><span class="t">Meanwhile</span><span class="r">状</span></span>, <span class="ck"><span class="t">there is</span><span class="r">There be</span></span> <span class="ck"><span class="t">an increasing use of Chinese energy products</span><span class="r">主</span></span> <span class="ck"><span class="t">in Belt and Road countries</span><span class="r">定</span></span> <span class="ck"><span class="t">transported by rail and air</span><span class="r">定（过去分词）</span></span>, <span class="ck"><span class="t">effectively using renewable resources like wind and solar energy</span><span class="r">伴随状语</span></span>.</p>
+  <div class="i-words"><span class="w"><b>meanwhile</b><i>adv.</i>同时</span><span class="w"><b>renewable</b><i>adj.</i>可再生的</span><span class="w"><b>resource</b><i>n.</i>资源</span><span class="w"><b>effectively</b><i>adv.</i>有效地</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>与此同时，“一带一路”国家通过铁路和航空运输，越来越多地使用中国能源产品，有效利用了风能、太阳能等可再生资源。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">6</p>
+  <p class="i-en"><span class="ck"><span class="t">Taking the cooperation between China and Fiji as an example</span><span class="r">插入语（现在分词）</span></span>, <span class="ck"><span class="t">in 2014</span><span class="r">状</span></span>, <span class="ck"><span class="t">China and Fiji</span><span class="r">主</span></span> <span class="ck"><span class="t">established</span><span class="r">谓</span></span> <span class="ck"><span class="t">the South-South cooperation</span><span class="r">宾</span></span> <span class="ck"><span class="t">to address climate change</span><span class="r">目的状语</span></span>.</p>
+  <div class="i-words"><span class="w"><b>take ... as an example</b><i>短语</i>以……为例</span><span class="w"><b>establish</b><i>v.</i>建立</span><span class="w"><b>address</b><i>v.</i>应对，解决</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>以中国与斐济的合作为例，2014 年中斐建立了应对气候变化的南南合作。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">7</p>
+  <p class="i-en"><span class="ck"><span class="t">Chinese Ambassador Zhou Jian</span><span class="r">主</span></span> <span class="ck"><span class="t">said</span><span class="r">谓</span></span> <span class="ck"><span class="t">that China and Fiji were both victims of climate change as well as partners in addressing climate change</span><span class="r">宾从</span></span>.</p>
+  <div class="i-words"><span class="w"><b>ambassador</b><i>n.</i>大使</span><span class="w"><b>victim</b><i>n.</i>受害者</span><span class="w"><b>as well as</b><i>短语</i>以及</span><span class="w"><b>partner</b><i>n.</i>伙伴</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>中国大使周剑表示，中斐既是气候变化的受害者，也是应对气候变化的伙伴。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">8</p>
+  <p class="i-en"><span class="ck"><span class="t">It</span><span class="r">形式主语</span></span> <span class="ck"><span class="t">was pointed out</span><span class="r">谓（被动）</span></span> <span class="ck"><span class="t">that cooperation between China and Fiji was a shining example of the green BRI</span><span class="r">真正主语（主语从句）</span></span>.</p>
+  <div class="i-words"><span class="w"><b>point out</b><i>短语</i>指出</span><span class="w"><b>shining</b><i>adj.</i>闪光的，出色的</span><span class="w"><b>example</b><i>n.</i>例子，典范</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>有人指出，中斐合作是绿色“一带一路”的一个出色范例。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">9</p>
+  <p class="i-en"><span class="ck"><span class="t">The Belt and Road Initiative Action Plan</span><span class="r">主</span></span> <span class="ck"><span class="t">not only</span><span class="r">连（关联）</span></span> <span class="ck"><span class="t">explain</span><span class="r">谓</span></span> <span class="ck"><span class="t">the important vision and significance</span><span class="r">宾</span></span> <span class="ck"><span class="t">of environment protection and sustainability within BRI project</span><span class="r">定</span></span>.</p>
+  <div class="i-words"><span class="w"><b>vision</b><i>n.</i>愿景</span><span class="w"><b>significance</b><i>n.</i>重要性，意义</span><span class="w"><b>sustainability</b><i>n.</i>可持续性</span><span class="w"><b>protection</b><i>n.</i>保护</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>“一带一路”行动计划不仅阐释了“一带一路”项目中环境保护与可持续性的重要愿景和意义。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">10</p>
+  <p class="i-en"><span class="ck"><span class="t">Currently</span><span class="r">状</span></span>, <span class="ck"><span class="t">China</span><span class="r">主</span></span> <span class="ck"><span class="t">has entered into</span><span class="r">谓（现在完成）</span></span> <span class="ck"><span class="t">environmental cooperation agreements</span><span class="r">宾</span></span> <span class="ck"><span class="t">with over 30 countries and international organizations</span><span class="r">状（对象）</span></span>.</p>
+  <div class="i-words"><span class="w"><b>currently</b><i>adv.</i>目前</span><span class="w"><b>enter into</b><i>短语</i>缔结，签订</span><span class="w"><b>agreement</b><i>n.</i>协议</span><span class="w"><b>organization</b><i>n.</i>组织</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>目前，中国已与 30 多个国家和国际组织签署了环境合作协定。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">11</p>
+  <p class="i-en"><span class="ck"><span class="t">Furthermore</span><span class="r">状</span></span>, <span class="ck"><span class="t">in cooperation with various nations</span><span class="r">状</span></span>, <span class="ck"><span class="t">China</span><span class="r">主</span></span> <span class="ck"><span class="t">launched</span><span class="r">谓</span></span> <span class="ck"><span class="t">the Initiative for Belt and Road Partnership on green development</span><span class="r">宾</span></span>.</p>
+  <div class="i-words"><span class="w"><b>furthermore</b><i>adv.</i>此外</span><span class="w"><b>launch</b><i>v.</i>发起，启动</span><span class="w"><b>partnership</b><i>n.</i>伙伴关系</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>此外，中国与多国合作，发起了“一带一路”绿色发展伙伴关系倡议。</p>
+</div>
+</div>
+</div>
+<h2 class="sec">判断正误　逐句精讲</h2>
+<div class="i-block">
+<div class="i-sent">
+  <p class="i-no">1</p>
+  <p class="i-en"><span class="ck"><span class="t">The Green Rural Revitalization Program in Zhejiang Province</span><span class="r">主</span></span> <span class="ck"><span class="t">aimed</span><span class="r">谓</span></span> <span class="ck"><span class="t">to renovate 10000 villages and transform 1000 of them into models of &quot;moderate prosperity&quot;</span><span class="r">宾（不定式）</span></span>, <span class="ck"><span class="t">which refers to a status</span><span class="r">非限定从（修饰 moderate prosperity）</span></span> <span class="ck"><span class="t">where &quot;people are neither rich nor poor but free from want and hardship&quot;</span><span class="r">定从（修饰 status）</span></span>.</p>
+  <div class="i-words"><span class="w"><b>revitalization</b><i>n.</i>振兴</span><span class="w"><b>renovate</b><i>v.</i>改造</span><span class="w"><b>transform ... into</b><i>短语</i>把……转变为</span><span class="w"><b>moderate prosperity</b><i>n.</i>小康</span><span class="w"><b>hardship</b><i>n.</i>艰难</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>浙江省“绿色乡村振兴计划”旨在改造 1 万个村庄，并把其中 1000 个打造成“小康”样板——所谓小康，指“人们不富也不穷，免于匮乏与艰难”的状态。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">2</p>
+  <p class="i-en"><span class="ck"><span class="t">In September 2018</span><span class="r">状</span></span>, <span class="ck"><span class="t">the project</span><span class="r">主</span></span> <span class="ck"><span class="t">won</span><span class="r">谓</span></span> <span class="ck"><span class="t">the United Nations Championship of the Earth Award</span><span class="r">宾</span></span>, <span class="ck"><span class="t">the UN&#x27;s highest environmental honor</span><span class="r">同位语</span></span>.</p>
+  <div class="i-words"><span class="w"><b>win</b><i>v.</i>获得</span><span class="w"><b>award</b><i>n.</i>奖项</span><span class="w"><b>honor</b><i>n.</i>荣誉</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>2018 年 9 月，该项目获得联合国“地球卫士奖”——联合国最高级别的环境荣誉。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">3</p>
+  <p class="i-en"><span class="ck"><span class="t">The project</span><span class="r">主</span></span> <span class="ck"><span class="t">has</span><span class="r">谓</span></span> <span class="ck"><span class="t">a lot of experience</span><span class="r">宾</span></span> <span class="ck"><span class="t">to offer</span><span class="r">定（不定式，修饰 experience）</span></span>.</p>
+  <div class="i-words"><span class="w"><b>offer</b><i>v.</i>提供</span><span class="w"><b>experience</b><i>n.</i>经验</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>该项目有很多经验可以提供。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">4</p>
+  <p class="i-en"><span class="ck"><span class="t">Most importantly</span><span class="r">插入语</span></span>, <span class="ck"><span class="t">the villages</span><span class="r">主</span></span> <span class="ck"><span class="t">have identified</span><span class="r">谓（现在完成）</span></span> <span class="ck"><span class="t">their unique assets</span><span class="r">宾</span></span> <span class="ck"><span class="t">to promote local economic growth</span><span class="r">目的状语</span></span>.</p>
+  <div class="i-words"><span class="w"><b>identify</b><i>v.</i>找出，认定</span><span class="w"><b>unique</b><i>adj.</i>独特的</span><span class="w"><b>asset</b><i>n.</i>资源，资产</span><span class="w"><b>promote</b><i>v.</i>促进</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>最重要的是，各村找出了自己独特的资源来推动本地经济增长。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">5</p>
+  <p class="i-en"><span class="ck"><span class="t">Tangdi village in Shaoxing city</span><span class="r">主</span></span> <span class="ck"><span class="t">has developed</span><span class="r">谓（现在完成）</span></span> <span class="ck"><span class="t">successfully</span><span class="r">状</span></span> <span class="ck"><span class="t">from the orchid industry</span><span class="r">状（来源）</span></span>.</p>
+  <div class="i-words"><span class="w"><b>develop</b><i>v.</i>发展</span><span class="w"><b>orchid</b><i>n.</i>兰花</span><span class="w"><b>industry</b><i>n.</i>产业</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>绍兴市的棠棣村靠兰花产业发展得很成功。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">6</p>
+  <p class="i-en"><span class="ck"><span class="t">Gejia in the city of Ningbo</span><span class="r">主</span></span> <span class="ck"><span class="t">has become</span><span class="r">系</span></span> <span class="ck"><span class="t">famous</span><span class="r">表</span></span> <span class="ck"><span class="t">for its skills in batik</span><span class="r">状（原因）</span></span>.</p>
+  <div class="i-words"><span class="w"><b>be famous for</b><i>短语</i>以……闻名</span><span class="w"><b>skill</b><i>n.</i>技艺</span><span class="w"><b>batik</b><i>n.</i>蜡染</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>宁波的葛家村因蜡染技艺而闻名。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">7</p>
+  <p class="i-en"><span class="ck"><span class="t">But</span><span class="r">连</span></span> <span class="ck"><span class="t">the project&#x27;s successes</span><span class="r">主</span></span> <span class="ck"><span class="t">were not achieved</span><span class="r">谓（被动否定）</span></span> <span class="ck"><span class="t">overnight</span><span class="r">状</span></span>.</p>
+  <div class="i-words"><span class="w"><b>achieve</b><i>v.</i>取得</span><span class="w"><b>overnight</b><i>adv.</i>一夜之间</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>但该项目的成功并非一蹴而就。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">8</p>
+  <p class="i-en"><span class="ck"><span class="t">From 2003-2010</span><span class="r">状</span></span>, <span class="ck"><span class="t">the rural living environment</span><span class="r">主</span></span> <span class="ck"><span class="t">was cleaned up</span><span class="r">谓（被动）</span></span> <span class="ck"><span class="t">gradually</span><span class="r">状</span></span> <span class="ck"><span class="t">contributing to a better overall ecological environment</span><span class="r">结果状语（现在分词）</span></span>.</p>
+  <div class="i-words"><span class="w"><b>rural</b><i>adj.</i>农村的</span><span class="w"><b>environment</b><i>n.</i>环境</span><span class="w"><b>contribute to</b><i>短语</i>有助于</span><span class="w"><b>overall</b><i>adj.</i>整体的</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>2003 至 2010 年，农村人居环境逐步整治，促成了整体生态环境的改善。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">9</p>
+  <p class="i-en"><span class="ck"><span class="t">In the second phase</span><span class="r">状</span></span>, <span class="ck"><span class="t">from 2011 to 2020</span><span class="r">状</span></span>, <span class="ck"><span class="t">the efforts to build &quot;beautiful village&quot;</span><span class="r">主</span></span> <span class="ck"><span class="t">brought about</span><span class="r">谓</span></span> <span class="ck"><span class="t">a transformation of local industries and culture sectors</span><span class="r">宾</span></span>, <span class="ck"><span class="t">further narrowing the urban-rural development gap</span><span class="r">结果状语（现在分词）</span></span>.</p>
+  <div class="i-words"><span class="w"><b>phase</b><i>n.</i>阶段</span><span class="w"><b>bring about</b><i>短语</i>带来</span><span class="w"><b>transformation</b><i>n.</i>转变</span><span class="w"><b>narrow</b><i>v.</i>缩小</span><span class="w"><b>urban-rural</b><i>adj.</i>城乡的</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>在 2011 至 2020 年的第二阶段，“美丽乡村”建设带来了地方产业与文化领域的转变，进一步缩小了城乡发展差距。</p>
+</div>
+<div class="i-sent">
+  <p class="i-no">10</p>
+  <p class="i-en"><span class="ck"><span class="t">In 2021</span><span class="r">状</span></span>, <span class="ck"><span class="t">the project</span><span class="r">主</span></span> <span class="ck"><span class="t">entered</span><span class="r">谓</span></span> <span class="ck"><span class="t">its third phase</span><span class="r">宾</span></span>, <span class="ck"><span class="t">toward the guiding principle that china&#x27;s growth should be people-centric and that in the pursuit of economic development, no one should be left behind</span><span class="r">状（方向）+ 同位语从句</span></span>, <span class="ck"><span class="t">step by step</span><span class="r">状</span></span> <span class="ck"><span class="t">the blueprint of the Green Rural Revitalization Program</span><span class="r">主</span></span> <span class="ck"><span class="t">has materialized</span><span class="r">谓（现在完成）</span></span>.</p>
+  <div class="i-words"><span class="w"><b>enter</b><i>v.</i>进入</span><span class="w"><b>guiding principle</b><i>n.</i>指导原则</span><span class="w"><b>people-centric</b><i>adj.</i>以人民为中心的</span><span class="w"><b>blueprint</b><i>n.</i>蓝图</span><span class="w"><b>materialize</b><i>v.</i>实现</span></div>
+  <p class="i-cn"><span class="i-lbl">译文</span>2021 年，项目进入第三阶段，朝着“中国的发展应以人民为中心、在追求经济发展中不让任何人掉队”的指导原则推进，绿色乡村振兴计划的蓝图一步步变为现实。</p>
+</div>
+</div>
+<h2 class="sec">完形填空　逐段译文</h2>
+<div class="i-block">
+<p class="i-cn2"><span class="i-lbl">第 1 段</span>四十年前，中国在美国洛杉矶拿到了第一枚奥运金牌。2024 年，由 405 名运动员组成的中国代表团参加了巴黎 2024 夏季奥运会的 30 个大项，参加了 329 个小项中的 236 个——本届奥运会于 7 月 26 日在法国首都开幕。</p>
+<p class="i-cn2"><span class="i-lbl">第 2 段</span>中国的奥运之路走了很远。但重要的不只是数字，国家对体育的态度也在变化。</p>
+<p class="i-cn2"><span class="i-lbl">第 3 段</span>虽然中国在乒乓球、跳水等项目上的强大实力有望保持，但年轻运动员正试图在霹雳舞、小轮车等新兴奥运项目中赢得全球关注，这两项都是中国首次参赛。</p>
+<p class="i-cn2"><span class="i-lbl">第 4 段</span>7 月 31 日，18 岁的邓雅文在女子自由式小轮车项目中夺金，这是中国在该项目上的首枚奥运奖牌。以快速刺激的比赛著称的自由式小轮车，在延期举行的东京 2020 奥运会上首次成为奥运项目。</p>
+<p class="i-cn2"><span class="i-lbl">第 5 段</span>中国的进步在很大程度上归因于对体教融合的重视。全国学校被鼓励开设不同体育项目的课程。多元的体育教育项目不仅促进学生的身心健康，也有助于充分开发他们的潜力。近年来，中国加大了对青少年体育的重视。</p>
+<p class="i-cn2"><span class="i-lbl">第 6 段</span>团结、平等和人类尊严的奥林匹克价值观，在当今世界面临的挑战面前比以往任何时候都更重要。从旁观者到重要参与者，中国在体育和体育之外都展现了对奥林匹克精神的担当。只有践行这些价值观，人类才能应对我们这个时代的紧迫挑战。</p>
+</div>
+<h2 class="sec">写作　参考范文</h2>
+<div class="a-item"><b>How to Improve Our Cultural Literacy</b><div class="exp">以下为本站编写的参考范文，不是考试院公布的范文，仅用于对照结构与用词。</div>
+<ul class="outline"><li>开头：文化素养是大学生综合素质的一部分，公共文化设施越来越多，关键在“怎么用”。</li><li>措施一：用好身边的公共资源——图书馆、博物馆、美术馆，把“打卡”变成“读懂”。</li><li>措施二：读经典、看展、听讲座，主动输入；把碎片时间换成整块阅读时间。</li><li>措施三：学校与社会配合——开设文化类课程、组织志愿讲解，让文化素养落地。</li><li>结尾：文化素养不是一门课，而是一生的习惯。</li></ul>
+<div class="model">With libraries, museums and art galleries springing up across the country, young people today have far more chances to improve their cultural literacy than ever before. Yet facilities alone do not make a cultured person; what matters is how we use them.
+
+To begin with, we should make the best of the public resources around us. Instead of taking photos in front of an exhibit and leaving, we can read the introduction carefully and ask what the object tells us about our history. Secondly, reading classics and attending lectures help us build a solid foundation. Twenty minutes of serious reading every day is worth more than hours of scrolling. Finally, schools can offer more culture-related courses and organize volunteer guiding, so that knowledge is turned into practice.
+
+Cultural literacy is not a course that ends with an exam but a habit that lasts a lifetime. If each of us takes one small step, our generation will be better informed and more confident about our own culture.</div></div>
+</div>
+</div>
+
+<script>
+(function(){
+  var btns = [].slice.call(document.querySelectorAll('.tabbtn'));
+  var panes = { paper: document.getElementById('pane-paper'), ans: document.getElementById('pane-ans') };
+  function show(name){
+    btns.forEach(function(b){ b.classList.toggle('active', b.dataset.tab === name); });
+    Object.keys(panes).forEach(function(k){ panes[k].hidden = (k !== name); });
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.tab); }); });
+  var bp = document.getElementById('btnPrint');
+  if(bp) bp.addEventListener('click', function(){
+    show('paper');
+    setTimeout(function(){ window.print(); }, 60);
+  });
+  if(location.search.indexOf('tab=ans') > -1) show('ans');
+})();
+</script>
+
+</body>
+</html>
