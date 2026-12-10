@@ -6281,13 +6281,13 @@ window.EXAM_DATA = {
               {
                 "stem": "已知 $\\left(axy^{3}-y^{2}\\cos x\\right)dx+\\left(1+by\\sin x+3x^{2}y^{2}\\right)dy$ 为某一函数 $f(x,y)$ 的全微分，则 $a,b$ 的值分别为（　　）",
                 "options": [
-                  "$a=2,\\ b=-2$",
                   "$a=-2,\\ b=2$",
-                  "$a=2,\\ b=3$",
-                  "$a=-3,\\ b=2$"
+                  "$a=-3,\\ b=3$",
+                  "$a=2,\\ b=-2$",
+                  "$a=3,\\ b=-3$"
                 ],
-                "answer": "A",
-                "solution": "记 $P=axy^{3}-y^{2}\\cos x$，$Q=1+by\\sin x+3x^{2}y^{2}$。<br>「$Pdx+Qdy$ 是某个函数 $f$ 的全微分」的充要条件是 $\\dfrac{\\partial P}{\\partial y}=\\dfrac{\\partial Q}{\\partial x}$。\\n$P_{y}=3axy^{2}-2y\\cos x$；\\n$Q_{x}=by\\cos x+6xy^{2}$。\\n比较同类项：\\n$y^{2}$ 项：$3a=6\\Rightarrow a=2$；\\n$y\\cos x$ 项：$-2=b\\Rightarrow b=-2$。\\n故 $a=2,\\ b=-2$，选 A。\\n<b>易错：</b>漏掉 $y^{2}\\cos x$ 求偏导后产生的 $-2y\\cos x$，会误得 $b=0$ 或符号相反。",
+                "answer": "C",
+                "solution": "记 $P=axy^{3}-y^{2}\\cos x$，$Q=1+by\\sin x+3x^{2}y^{2}$。\\n「$Pdx+Qdy$ 是某个函数 $f$ 的全微分」的充要条件是 $\\dfrac{\\partial P}{\\partial y}=\\dfrac{\\partial Q}{\\partial x}$。\\n分别求偏导：\\n$P_{y}=3axy^{2}-2y\\cos x$；\\n$Q_{x}=by\\cos x+6xy^{2}$。\\n令二者恒等，比较同类项：\\n$x y^{2}$ 项：$3a=6\\Rightarrow a=2$；\\n$y\\cos x$ 项：$-2=b\\Rightarrow b=-2$。\\n故 $a=2,\\ b=-2$，选 C。\\n<b>易错：</b>① 漏掉 $y^{2}\\cos x$ 对 $y$ 求偏导产生的 $-2y\\cos x$，会误得 $b=0$ 或符号相反；② 把 $P,Q$ 的偏导方向记反（应验 $P_{y}=Q_{x}$，不是 $P_{x}=Q_{y}$）。",
                 "point": "全微分的充要条件"
               },
               {
@@ -6968,9 +6968,9 @@ window.EXAM_DATA = {
                 "point": "定积分的线性性质"
               },
               {
-                "stem": "设 $\\lim\\limits_{x\\to\\infty}\\left(\\dfrac{1+x}{x}\\right)^{ax}=\\displaystyle\\int_{-\\infty}^{0}te^{t}dt$，其中 $a$ 为常数，则 $a=$ ______。",
-                "answer": "$a=0$（详见解析；题面疑有印刷偏差）",
-                "solution": "<b>左边：</b>$\\left(\\dfrac{1+x}{x}\\right)^{ax}=\\left(1+\\dfrac1x\\right)^{ax}=\\left[\\left(1+\\dfrac1x\\right)^{x}\\right]^{a}\\to e^{a}$。\\n<b>右边：</b>分部积分\\n$\\displaystyle\\int_{-\\infty}^{0}te^{t}dt=\\left[e^{t}(t-1)\\right]_{-\\infty}^{0}=e^{0}(0-1)-0=-1$。\\n于是 $e^{a}=-1$，实数范围内<b>无解</b>。\\n<b>说明（重要）：</b>按题面原样，等式右边为负数而左边 $e^{a}$ 恒正，方程不成立。最可能的情况是右端积分限或被积函数在排版/扫描中失真——若右端实为 $\\displaystyle\\int_{0}^{+\\infty}te^{-t}dt=1$，则 $e^{a}=1$，得 $a=0$，这也是本题在同类卷中最常见的答案。\\n故本题按 $a=0$ 作答，同时请以原卷印刷为准核对右端积分。",
+                "stem": "设 $\\lim\\limits_{x\\to\\infty}\\left(\\dfrac{1+x}{x}\\right)^{ax}=\\displaystyle\\int_{-\\infty}^{a}te^{t}dt$，其中 $a$ 为常数，则 $a=$ ______。",
+                "answer": "$2$",
+                "solution": "<b>左边：</b>$\\left(\\dfrac{1+x}{x}\\right)^{ax}=\\left(1+\\dfrac1x\\right)^{ax}=\\left[\\left(1+\\dfrac1x\\right)^{x}\\right]^{a}\\to e^{a}$。\\n<b>右边：</b>分部积分，取 $u=t$，$dv=e^{t}dt$，则 $du=dt$，$v=e^{t}$：\\n$\\displaystyle\\int te^{t}dt=e^{t}(t-1)+C$，\\n故 $\\displaystyle\\int_{-\\infty}^{a}te^{t}dt=\\left[e^{t}(t-1)\\right]_{-\\infty}^{a}=e^{a}(a-1)-0=e^{a}(a-1)$\\n（$t\\to-\\infty$ 时 $e^{t}(t-1)\\to0$）。\\n令两边相等：\\n$e^{a}=e^{a}(a-1)$。\\n因 $e^{a}\\neq0$，两边约去 $e^{a}$ 得 $1=a-1$，即 $a=2$。\\n<b>验证：</b>$a=2$ 时左 $=e^{2}$，右 $=e^{2}\\cdot(2-1)=e^{2}$，相等。\\n<b>易错：</b>① 忘记 $\\int te^{t}dt$ 的原函数是 $e^{t}(t-1)$ 而不是 $te^{t}$；② 约去 $e^{a}$ 前要先说明 $e^{a}\\neq0$。",
                 "point": "重要极限、广义积分"
               },
               {
