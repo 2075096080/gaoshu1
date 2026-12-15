@@ -9410,7 +9410,10 @@ function buildAnswerSheetHTML(p){
     const n = sec.questions.length, sp = sec.scorePer || 0, sum = n * sp;
     const kind = akSecKind(sec.name);
     const cn = CN[si] || String(si + 1);
-    h += `<div class="ak-sec"><div class="ak-sec-title">${cn}、${sec.name}（共 ${n} 小题，每小题 ${sp} 分，共 ${sum} 分）</div>`;
+    const hasCnt = /（[^）]*题[^）]*分[^）]*）\s*$/.test(sec.name);
+    const hasOrd = /^第[一二三四五六七八九十]+部分/.test(sec.name);
+    const secTitle = hasOrd ? sec.name : `${cn}、${sec.name}`;
+    h += `<div class="ak-sec"><div class="ak-sec-title">${secTitle}${hasCnt ? '' : `（共 ${n} 小题，每小题 ${sp} 分，共 ${sum} 分）`}</div>`;
     if(kind === 'choice'){
       const cols = 5;
       h += `<div class="ak-choice-note">选择题答题区：请将每小题所选答案的字母（A/B/C/D）填入下表对应题号的方格内。</div>`;
