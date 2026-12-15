@@ -9392,9 +9392,9 @@ function buildAnswerSheetHTML(p){
   p.sections.forEach(sec=>{ totalQ += sec.questions.length; });
   let h = `<div class="ak-sheet">
     <div class="ak-head">
-      <div class="ak-title">河南省专升本统一考试</div>
+      ${p.noTitle ? '' : `<div class="ak-title">河南省专升本统一考试</div>
       <div class="ak-subtitle">高等数学 · 答题卡</div>
-      <div class="ak-papername">${p.title}</div>
+      <div class="ak-papername">${p.title}</div>`}
       <table class="ak-info"><tr>
         <td>姓名：<span class="ak-line"></span></td>
         <td>准考证号：<span class="ak-line"></span></td>
@@ -9534,7 +9534,7 @@ function downloadAnswerSheetHTML(){
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = p.title + '-答题卡.html';
+    a.download = p.noTitle ? p.title + '.html' : p.title + '-答题卡.html';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -9582,6 +9582,15 @@ function quickPrintSheet(cid, pid){
   sheets.unshift(mk('as-generic', '标准答题卡（通用）', '', generic));
   /* 通用答题卡自带标准卷结构（与河南专升本高数真题题型题量一致） */
   sheets[0].sections = genericSections;
+  /* 通用答题卡（无标题版）：整张卡不印任何标题，任何卷子都能直接用，只此一张 */
+  const universal = {
+    id: 'as-universal', title: '通用答题卡', subtitle: '河南省专升本高等数学答题卡',
+    source: '答题卡', year: null, duration: 120, totalScore: 150,
+    noTitle: true, sections: genericSections
+  };
+  sheets.unshift(mk('as-universal', '通用答题卡', '', universal));
+  sheets[0].sections = genericSections;
+  sheets[0].noTitle = true;
   DATA.categories.push({
     id: 'answersheet',
     name: '答题卡',
