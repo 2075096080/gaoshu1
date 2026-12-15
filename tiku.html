@@ -173,6 +173,64 @@
   .quickans .qa-item{font-size:13.5px;line-height:1.8;}
   .quickans .qa-item b{color:var(--brand);font-weight:600;margin-right:3px;}
 
+  /* ---------- 答题卡 ---------- */
+  .ak-sheet{background:#fff;border:1px solid var(--border);border-radius:12px;padding:24px 30px 28px;
+    box-shadow:var(--shadow);color:#111;}
+  .ak-head{text-align:center;border-bottom:1.5px solid #000;padding-bottom:10px;margin-bottom:10px;}
+  .ak-head .ak-title{font-size:16px;font-weight:700;letter-spacing:2px;}
+  .ak-head .ak-subtitle{font-size:20px;font-weight:700;letter-spacing:4px;margin:4px 0 2px;}
+  .ak-head .ak-papername{font-size:12.5px;color:#333;margin-bottom:10px;}
+  .ak-head .ak-info{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed;}
+  .ak-head .ak-info td{padding:4px 2px;text-align:left;white-space:nowrap;}
+  .ak-head .ak-line{display:inline-block;border-bottom:1px solid #000;width:calc(100% - 48px);
+    min-width:40px;height:16px;vertical-align:bottom;}
+  .ak-meta{font-size:12px;color:#333;margin-top:6px;}
+  .ak-notes{border:1px solid #000;border-radius:4px;padding:8px 12px;font-size:12px;
+    line-height:1.8;margin:10px 0 4px;color:#111;}
+  .ak-sec{margin-top:14px;}
+  .ak-sec-title{font-size:14px;font-weight:700;margin:0 0 8px;}
+  .ak-choice-note{font-size:11.5px;color:#333;margin-bottom:4px;}
+  table.ak-choice{width:100%;border-collapse:collapse;table-layout:fixed;}
+  table.ak-choice th,table.ak-choice td{border:1px solid #000;height:28px;text-align:center;
+    font-size:12.5px;padding:0;}
+  table.ak-choice th{background:#f3f4f6;font-weight:700;}
+  table.ak-choice .ak-arow td{height:36px;}
+  .ak-anscell{display:inline-block;width:64%;height:24px;border:1px solid #000;vertical-align:middle;}
+  table.ak-blank{width:100%;border-collapse:collapse;table-layout:fixed;}
+  table.ak-blank td{padding:8px 10px 8px 0;font-size:12.5px;white-space:nowrap;}
+  .ak-bno{font-weight:700;margin-right:4px;}
+  .ak-bline{display:inline-block;border-bottom:1px solid #000;width:calc(100% - 28px);
+    height:20px;vertical-align:bottom;}
+  .ak-box{border:1px solid #000;margin:10px 0;page-break-inside:avoid;break-inside:avoid;}
+  .ak-box-head{display:flex;justify-content:space-between;font-size:12px;font-weight:700;
+    padding:4px 10px;border-bottom:1px dashed #000;background:#f7f7f7;}
+  .ak-lines{padding:4px 12px 8px;}
+  .ak-lines .ak-line{height:26px;border-bottom:1px solid #999;}
+  .ak-lines .ak-line:last-child{border-bottom:none;}
+  .ak-foot{text-align:center;font-size:11px;color:#333;margin-top:16px;}
+  .ak-toolbar{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
+  .ak-toolbar .copy-btn{margin-left:0;}
+  @media print{
+    #print-root .ak-sheet{border:none;box-shadow:none;border-radius:0;padding:0;background:#fff;color:#000;}
+    #print-root .ak-head{border-bottom:1.5px solid #000;padding-bottom:8px;margin-bottom:8px;}
+    #print-root .ak-head .ak-title{font-size:14pt;letter-spacing:2px;}
+    #print-root .ak-head .ak-subtitle{font-size:18pt;letter-spacing:5px;margin:2px 0;}
+    #print-root .ak-head .ak-papername{font-size:10.5pt;margin-bottom:8px;}
+    #print-root .ak-head .ak-info{font-size:10.5pt;}
+    #print-root .ak-meta{font-size:9.5pt;}
+    #print-root .ak-notes{font-size:9pt;line-height:1.7;border:1px solid #000;border-radius:0;}
+    #print-root .ak-sec-title{font-size:11.5pt;}
+    #print-root .ak-choice-note{font-size:9.5pt;}
+    #print-root table.ak-choice th,#print-root table.ak-choice td{height:24px;font-size:10pt;
+      background:transparent !important;border:1px solid #000;page-break-inside:avoid;break-inside:avoid;}
+    #print-root table.ak-choice .ak-arow td{height:32px;}
+    #print-root .ak-anscell{height:22px;}
+    #print-root table.ak-blank td{font-size:10pt;padding:7px 10px 7px 0;}
+    #print-root .ak-box{page-break-inside:avoid;break-inside:avoid;}
+    #print-root .ak-box-head{font-size:9.5pt;background:transparent !important;}
+    #print-root .ak-lines .ak-line{height:26px;}
+    #print-root .ak-foot{font-size:9pt;}
+  }
   .hidden{display:none;}
   .ansblank{display:none;}
   .ansblank .pl{height:24px;}
@@ -8924,7 +8982,11 @@ function openCat(cid){
   }
   let h = `<button class="back-btn" onclick="goHome()">← 返回分类</button>
            <div class="papers">`;
+  const isAk = cid === 'answersheet';
   c.papers.forEach(p=>{
+    const printBtn = isAk
+      ? `<button class="quick-print" onclick="event.stopPropagation();quickPrintSheet('${cid}','${p.id}')">🖨 直接打印答题卡</button>`
+      : `<button class="quick-print" onclick="event.stopPropagation();quickPrint('${cid}','${p.id}')">🖨 直接打印整卷</button>`;
     h += `<div class="paper" onclick="openPaper('${cid}','${p.id}')">
             <div class="pt">${p.title}</div>
             <div class="meta">
@@ -8932,7 +8994,7 @@ function openCat(cid){
               <span>${p.totalScore||150} 分</span>
               <span>${p.duration||120} 分钟</span>
             </div>
-            <button class="quick-print" onclick="event.stopPropagation();quickPrint('${cid}','${p.id}')">🖨 直接打印整卷</button>
+            ${printBtn}
           </div>`;
   });
   h += '</div>';
@@ -8945,6 +9007,7 @@ function openPaper(cid,pid){
   const c = DATA.categories.find(x=>x.id===cid);
   curPaper = c.papers.find(x=>x.id===pid);
   renderCrumb();
+  if(cid === 'answersheet'){ renderAnswerSheetPage(); return; }
   renderPaper();
 }
 
@@ -9013,7 +9076,9 @@ function isRestrictedBrowser(){
 }
 
 /* 提示条：给出「复制链接」与「导出PDF」两条出路 */
-function showPrintFallback(){
+function showPrintFallback(kind){
+  const isSheet = kind === 'sheet';
+  const nm = isSheet ? '答题卡' : '整卷';
   let bar = document.getElementById('print-tip');
   if(!bar){
     bar = document.createElement('div');
@@ -9022,10 +9087,10 @@ function showPrintFallback(){
     document.body.appendChild(bar);
   }
   bar.innerHTML = '当前是 App 内置浏览器，无法直接调起系统打印。<br>' +
-    '请点下面「下载整卷 HTML」，保存后用手机浏览器打开该文件，' +
-    '再点页面里的「🖨 打印整卷」即可完整打印整卷。' +
+    '请点下面「下载' + nm + ' HTML」，保存后用手机浏览器打开该文件，' +
+    '再点页面里的「🖨 打印' + nm + '」即可完整打印' + nm + '。' +
     '<div class="tip-btns">' +
-      '<button class="copy-btn" onclick="downloadPaperPDF()">📄 下载整卷 HTML</button>' +
+      '<button class="copy-btn" onclick="' + (isSheet ? 'downloadAnswerSheetHTML()' : 'downloadPaperPDF()') + '">📄 下载' + nm + ' HTML</button>' +
       '<button class="tip-close" onclick="document.getElementById(\'print-tip\').style.display=\'none\'">知道了</button>' +
     '</div>';
   bar.style.display = 'block';
@@ -9184,7 +9249,7 @@ function exportPDF(){
 }
 
 function printPaper(){
-  if(!curPaper){ alert('请先打开一张试卷'); return; }
+  if(!curPaper || !curPaper.sections){ alert('请先打开一张试卷'); return; }
 
   // 内置浏览器不支持系统打印：直接给替代出路，不做无效调用
   if(isRestrictedBrowser()){ showPrintFallback(); return; }
@@ -9232,11 +9297,21 @@ function renderPaper(){
           <div class="tab ${curTab==='paper'?'on':''}" onclick="switchTab('paper')">试卷</div>
           ${p.guide?`<div class="tab ${curTab==='guide'?'on':''}" onclick="switchTab('guide')">解题思路</div>`:''}
           <div class="tab ${curTab==='answer'?'on':''}" onclick="switchTab('answer')">答案与解析</div>
+          <div class="tab ${curTab==='sheet'?'on':''}" onclick="switchTab('sheet')">答题卡</div>
         </div>`;
 
   /* 解题思路页：只渲染 guide 内容，不出题目与答案 */
   if(curTab === 'guide'){
     h += `<div class="sheet guide-sheet">${p.guide}</div>`;
+    $('view').innerHTML = h;
+    typeMJ();
+    return;
+  }
+
+  /* 答题卡页：按本卷题型、题量、分值生成空白答题卡 */
+  if(curTab === 'sheet'){
+    h += `<div class="ak-toolbar"><button class="print-btn" onclick="printAnswerSheet()">🖨 打印答题卡</button><button class="copy-btn" onclick="downloadAnswerSheetHTML()">📄 下载答题卡 HTML</button></div>`;
+    h += buildAnswerSheetHTML(p);
     $('view').innerHTML = h;
     typeMJ();
     return;
@@ -9294,6 +9369,224 @@ function renderPaper(){
   if(curTab === 'answer'){ renderWrongBook(); }
 }
 
+/* ---------- 答题卡 ----------
+   题库首页新增「答题卡」板块：每个分类的每张试卷对应一份空白答题卡，
+   题型、题号、题量、分值与对应试卷完全一致（选择题填涂/填答格、
+   填空题横线、计算/应用/证明题分题答题框），并支持直接打印与下载。
+   另外每张试卷页也提供「答题卡」标签页，可直接打印本卷答题卡。 */
+function akSecKind(name){
+  if(/选择/.test(name)) return 'choice';
+  if(/填空/.test(name)) return 'blank';
+  return 'subjective';
+}
+function akSubjectiveLines(name){
+  if(/证明题/.test(name)) return 7;
+  if(/应用题/.test(name)) return 8;
+  if(/计算题/.test(name)) return 6;
+  return 6;
+}
+function buildAnswerSheetHTML(p){
+  if(!p || !p.sections) return '';
+  const total = p.totalScore || 150;
+  let totalQ = 0;
+  p.sections.forEach(sec=>{ totalQ += sec.questions.length; });
+  let h = `<div class="ak-sheet">
+    <div class="ak-head">
+      <div class="ak-title">河南省专升本统一考试</div>
+      <div class="ak-subtitle">高等数学 · 答题卡</div>
+      <div class="ak-papername">${p.title}</div>
+      <table class="ak-info"><tr>
+        <td>姓名：<span class="ak-line"></span></td>
+        <td>准考证号：<span class="ak-line"></span></td>
+        <td>考场号：<span class="ak-line"></span></td>
+        <td>座位号：<span class="ak-line"></span></td>
+      </tr></table>
+      <div class="ak-meta">满分 ${total} 分　　考试时间 ${p.duration||120} 分钟　　共 ${totalQ} 题</div>
+    </div>
+    <div class="ak-notes"><b>注意事项：</b>1. 答题前，请用黑色签字笔填写姓名、准考证号、考场号、座位号。2. 选择题请将所选答案的字母（A/B/C/D）填入对应题号的方格内；非选择题请用黑色签字笔在对应题号的答题区域内作答，超出答题区域的答案无效。3. 保持卡面清洁，不要折叠、弄破。</div>`;
+  let qno = 0, si = 0;
+  const CN = ['一','二','三','四','五','六','七','八','九','十'];
+  p.sections.forEach(sec=>{
+    const n = sec.questions.length, sp = sec.scorePer || 0, sum = n * sp;
+    const kind = akSecKind(sec.name);
+    const cn = CN[si] || String(si + 1);
+    h += `<div class="ak-sec"><div class="ak-sec-title">${cn}、${sec.name}（共 ${n} 小题，每小题 ${sp} 分，共 ${sum} 分）</div>`;
+    if(kind === 'choice'){
+      const cols = 5;
+      h += `<div class="ak-choice-note">选择题答题区：请将每小题所选答案的字母（A/B/C/D）填入下表对应题号的方格内。</div>`;
+      h += `<table class="ak-choice">`;
+      for(let r = 0; r < n; r += cols){
+        let rowN = '', rowA = '';
+        for(let c = 0; c < cols; c++){
+          const i = r + c;
+          if(i < n){
+            rowN += `<th>${qno + i + 1}</th>`;
+            rowA += `<td><span class="ak-anscell"></span></td>`;
+          } else {
+            rowN += `<th class="ak-empty"></th>`;
+            rowA += `<td class="ak-empty"></td>`;
+          }
+        }
+        h += `<tr class="ak-nrow">${rowN}</tr><tr class="ak-arow">${rowA}</tr>`;
+      }
+      h += `</table>`;
+      qno += n;
+    } else if(kind === 'blank'){
+      const cols = 3;
+      h += `<table class="ak-blank">`;
+      for(let r = 0; r < n; r += cols){
+        let cells = '';
+        for(let c = 0; c < cols; c++){
+          const i = r + c;
+          if(i < n) cells += `<td><span class="ak-bno">${qno + i + 1}.</span><span class="ak-bline"></span></td>`;
+          else cells += `<td class="ak-empty"></td>`;
+        }
+        h += `<tr>${cells}</tr>`;
+      }
+      h += `</table>`;
+      qno += n;
+    } else {
+      const lines = akSubjectiveLines(sec.name);
+      for(let i = 0; i < n; i++){
+        qno++;
+        let ls = '';
+        for(let k = 0; k < lines; k++) ls += `<div class="ak-line"></div>`;
+        h += `<div class="ak-box"><div class="ak-box-head"><span>题号 ${qno}</span><span>得分：________</span></div><div class="ak-lines">${ls}</div></div>`;
+      }
+    }
+    h += `</div>`;
+    si++;
+  });
+  h += `<div class="ak-foot">— 答题卡结束 —</div></div>`;
+  return h;
+}
+function currentSheetPaper(){
+  if(!curPaper) return null;
+  if(curPaper.sheetFrom){
+    const parts = curPaper.sheetFrom.split('/');
+    const c = DATA.categories.find(x => x.id === parts[0]);
+    return c ? c.papers.find(x => x.id === parts[1]) : null;
+  }
+  return curPaper.sections ? curPaper : null;
+}
+function renderAnswerSheetPage(){
+  const src = currentSheetPaper();
+  const cat = DATA.categories.find(x => x.id === curCat);
+  if(!src){ $('view').innerHTML = '<div class="empty">找不到对应的试卷。</div>'; return; }
+  let h = `<button class="back-btn" onclick="openCat('${curCat}')">← 返回${cat ? cat.name : '答题卡'}列表</button>`;
+  h += `<div class="ak-toolbar"><button class="print-btn" onclick="printAnswerSheet()">🖨 打印答题卡</button><button class="copy-btn" onclick="downloadAnswerSheetHTML()">📄 下载答题卡 HTML</button></div>`;
+  h += buildAnswerSheetHTML(src);
+  $('view').innerHTML = h;
+  typeMJ();
+}
+function printAnswerSheet(){
+  const p = currentSheetPaper();
+  if(!p || !p.sections){ alert('请先打开一张答题卡'); return; }
+  if(isRestrictedBrowser()){ showPrintFallback('sheet'); return; }
+  const box = $('print-root');
+  if(!box){ try{ window.print(); }catch(e){} return; }
+  box.innerHTML = buildAnswerSheetHTML(p);
+  box.setAttribute('aria-hidden', 'false');
+  const done = ()=>{
+    try{ window.print(); }catch(e){ showPrintFallback('sheet'); }
+    setTimeout(()=>{ box.innerHTML = ''; box.setAttribute('aria-hidden', 'true'); }, 800);
+  };
+  setTimeout(done, 100);
+}
+function buildAnswerSheetStandaloneHTML(){
+  const p = currentSheetPaper();
+  if(!p) return '';
+  let css = '';
+  document.querySelectorAll('style').forEach(st=>{ css += st.textContent + '\n'; });
+  const extra = `
+  .ak-standalone{max-width:860px;margin:0 auto;padding:20px 18px 60px;}
+  .ak-standalone .ak-sheet{border:none;box-shadow:none;border-radius:0;padding:0;}
+  .dl-tip{position:fixed;left:12px;right:12px;bottom:16px;background:#1f2328;color:#fff;
+    font-size:13.5px;padding:12px 16px;border-radius:10px;z-index:9999;}
+  @media print{
+    @page{size:A4;margin:16mm 15mm;}
+    html,body{background:#fff !important;}
+    .ak-standalone{max-width:none;padding:0;margin:0;}
+    .ak-standalone .ak-sheet{padding:0;}
+    .ak-box{page-break-inside:avoid;break-inside:avoid;}
+    #fab-print,#dl-tip{display:none !important;}
+  }`;
+  const fab = '<div id="fab-print" onclick="window.print()" style="position:fixed;right:16px;bottom:16px;z-index:99999;background:#2f6fed;color:#fff;border:none;border-radius:24px;padding:12px 20px;font-size:15px;font-weight:600;box-shadow:0 6px 20px rgba(47,111,237,.4);cursor:pointer;">🖨 打印答题卡</div>';
+  const tip = '<div class="dl-tip" id="dl-tip">答题卡已就绪，点右下角「🖨 打印答题卡」即可打印。</div>';
+  return '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">' +
+    '<meta name="viewport" content="width=device-width,initial-scale=1.0">' +
+    '<title>' + p.title + ' - 答题卡</title>' +
+    '<style>' + css + extra + '</style></head><body>' +
+    tip + fab +
+    '<div class="ak-standalone">' + buildAnswerSheetHTML(p) + '</div>' +
+    '</body></html>';
+}
+function downloadAnswerSheetHTML(){
+  const p = currentSheetPaper();
+  if(!p){ alert('请先打开一张答题卡'); return; }
+  showToast('正在生成答题卡文件…');
+  try{
+    const html = buildAnswerSheetStandaloneHTML();
+    const blob = new Blob([html], {type:'text/html;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = p.title + '-答题卡.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(()=>URL.revokeObjectURL(url), 4000);
+    showToast('已生成答题卡文件，用浏览器打开后点「打印答题卡」即可');
+  }catch(e){
+    alert('生成失败：' + (e && e.message ? e.message : e));
+  }
+}
+function quickPrintSheet(cid, pid){
+  const c = DATA.categories.find(x => x.id === cid);
+  if(!c) return;
+  const p = c.papers.find(x => x.id === pid);
+  if(!p) return;
+  curCat = cid; curPaper = p;
+  printAnswerSheet();
+}
+/* 把「答题卡」作为新板块加进题库首页分类 */
+(function(){
+  const sheets = [];
+  const mk = (id, title, src, paper) => ({
+    id: id, title: title, subtitle: '河南省专升本高等数学答题卡',
+    source: '答题卡', year: paper ? paper.year : null,
+    duration: paper ? (paper.duration || 120) : 120,
+    totalScore: paper ? (paper.totalScore || 150) : 150,
+    sheetFrom: src
+  });
+  DATA.categories.forEach(c=>{
+    (c.papers || []).forEach(p=>{
+      sheets.push(mk('as-' + c.id + '-' + p.id, p.title + ' · 答题卡', c.id + '/' + p.id, p));
+    });
+  });
+  const genericSections = [
+    { name: '选择题', scorePer: 2, questions: new Array(25).fill(0) },
+    { name: '填空题', scorePer: 2, questions: new Array(15).fill(0) },
+    { name: '计算题', scorePer: 5, questions: new Array(10).fill(0) },
+    { name: '应用题', scorePer: 7, questions: new Array(2).fill(0) },
+    { name: '证明题', scorePer: 6, questions: new Array(1).fill(0) }
+  ];
+  const generic = {
+    id: 'as-generic', title: '标准答题卡（通用）', subtitle: '河南省专升本高等数学答题卡',
+    source: '答题卡', year: null, duration: 120, totalScore: 150,
+    sections: genericSections
+  };
+  sheets.unshift(mk('as-generic', '标准答题卡（通用）', '', generic));
+  /* 通用答题卡自带标准卷结构（与河南专升本高数真题题型题量一致） */
+  sheets[0].sections = genericSections;
+  DATA.categories.push({
+    id: 'answersheet',
+    name: '答题卡',
+    desc: '按河南专升本高等数学试卷格式排版，可直接打印使用',
+    papers: sheets
+  });
+})();
+
 /* ---------- 初始化：支持带参数直达 ----------
    ?paper=basic/basic-01&autoprint=1
    —— 从「复制链接」拿到的链接在外部浏览器打开时，
@@ -9309,7 +9602,7 @@ function initWithParams(){
       openPaper(cid, pid);
       if(q.get('autoprint') === '1'){
         // 等公式渲染完再调打印
-        setTimeout(()=>{ printPaper(); }, 900);
+        setTimeout(()=>{ if(cid === 'answersheet') printAnswerSheet(); else printPaper(); }, 900);
       }
       return;
     }
