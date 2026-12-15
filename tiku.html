@@ -9299,21 +9299,11 @@ function renderPaper(){
           <div class="tab ${curTab==='paper'?'on':''}" onclick="switchTab('paper')">试卷</div>
           ${p.guide?`<div class="tab ${curTab==='guide'?'on':''}" onclick="switchTab('guide')">解题思路</div>`:''}
           <div class="tab ${curTab==='answer'?'on':''}" onclick="switchTab('answer')">答案与解析</div>
-          <div class="tab ${curTab==='sheet'?'on':''}" onclick="switchTab('sheet')">答题卡</div>
         </div>`;
 
   /* 解题思路页：只渲染 guide 内容，不出题目与答案 */
   if(curTab === 'guide'){
     h += `<div class="sheet guide-sheet">${p.guide}</div>`;
-    $('view').innerHTML = h;
-    typeMJ();
-    return;
-  }
-
-  /* 答题卡页：按本卷题型、题量、分值生成空白答题卡 */
-  if(curTab === 'sheet'){
-    h += `<div class="ak-toolbar"><button class="print-btn" onclick="printAnswerSheet()">🖨 打印答题卡</button><button class="copy-btn" onclick="downloadAnswerSheetHTML()">📄 下载答题卡 HTML</button></div>`;
-    h += buildAnswerSheetHTML(p);
     $('view').innerHTML = h;
     typeMJ();
     return;
@@ -9552,21 +9542,8 @@ function quickPrintSheet(cid, pid){
   curCat = cid; curPaper = p;
   printAnswerSheet();
 }
-/* 把「答题卡」作为新板块加进题库首页分类 */
+/* 把「答题卡」作为新板块加进题库首页分类（只保留一张通用答题卡） */
 (function(){
-  const sheets = [];
-  const mk = (id, title, src, paper) => ({
-    id: id, title: title, subtitle: '河南省专升本高等数学答题卡',
-    source: '答题卡', year: paper ? paper.year : null,
-    duration: paper ? (paper.duration || 120) : 120,
-    totalScore: paper ? (paper.totalScore || 150) : 150,
-    sheetFrom: src
-  });
-  DATA.categories.forEach(c=>{
-    (c.papers || []).forEach(p=>{
-      sheets.push(mk('as-' + c.id + '-' + p.id, p.title + ' · 答题卡', c.id + '/' + p.id, p));
-    });
-  });
   const genericSections = [
     { name: '选择题', scorePer: 2, questions: new Array(25).fill(0) },
     { name: '填空题', scorePer: 2, questions: new Array(15).fill(0) },
@@ -9574,28 +9551,22 @@ function quickPrintSheet(cid, pid){
     { name: '应用题', scorePer: 7, questions: new Array(2).fill(0) },
     { name: '证明题', scorePer: 6, questions: new Array(1).fill(0) }
   ];
-  const generic = {
-    id: 'as-generic', title: '标准答题卡（通用）', subtitle: '河南省专升本高等数学答题卡',
-    source: '答题卡', year: null, duration: 120, totalScore: 150,
-    sections: genericSections
-  };
-  sheets.unshift(mk('as-generic', '标准答题卡（通用）', '', generic));
-  /* 通用答题卡自带标准卷结构（与河南专升本高数真题题型题量一致） */
-  sheets[0].sections = genericSections;
   /* 通用答题卡（无标题版）：整张卡不印任何标题，任何卷子都能直接用，只此一张 */
   const universal = {
     id: 'as-universal', title: '通用答题卡', subtitle: '河南省专升本高等数学答题卡',
     source: '答题卡', year: null, duration: 120, totalScore: 150,
     noTitle: true, sections: genericSections
   };
-  sheets.unshift(mk('as-universal', '通用答题卡', '', universal));
-  sheets[0].sections = genericSections;
-  sheets[0].noTitle = true;
+  const sheet = {
+    id: 'as-universal', title: '通用答题卡', subtitle: '河南省专升本高等数学答题卡',
+    source: '答题卡', year: null, duration: 120, totalScore: 150,
+    sections: genericSections, noTitle: true
+  };
   DATA.categories.push({
     id: 'answersheet',
     name: '答题卡',
     desc: '按河南专升本高等数学试卷格式排版，可直接打印使用',
-    papers: sheets
+    papers: [sheet]
   });
 })();
 
