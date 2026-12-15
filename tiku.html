@@ -207,6 +207,7 @@
   .ak-lines{padding:4px 12px 8px;}
   .ak-lines .ak-line{height:26px;border-bottom:1px solid #999;}
   .ak-lines .ak-line:last-child{border-bottom:none;}
+  .ak-space{padding:0 12px;}
   .ak-foot{text-align:center;font-size:11px;color:#333;margin-top:16px;}
   .ak-toolbar{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
   .ak-toolbar .copy-btn{margin-left:0;}
@@ -229,6 +230,7 @@
     #print-root .ak-box{page-break-inside:avoid;break-inside:avoid;}
     #print-root .ak-box-head{font-size:9.5pt;background:transparent !important;}
     #print-root .ak-lines .ak-line{height:26px;}
+    #print-root .ak-space{padding:0 12px;}
     #print-root .ak-foot{font-size:9pt;}
   }
   .hidden{display:none;}
@@ -9452,9 +9454,7 @@ function buildAnswerSheetHTML(p){
       const lines = akSubjectiveLines(sec.name);
       for(let i = 0; i < n; i++){
         qno++;
-        let ls = '';
-        for(let k = 0; k < lines; k++) ls += `<div class="ak-line"></div>`;
-        h += `<div class="ak-box"><div class="ak-box-head"><span>题号 ${qno}</span><span>得分：________</span></div><div class="ak-lines">${ls}</div></div>`;
+        h += `<div class="ak-box"><div class="ak-box-head"><span>题号 ${qno}</span><span>得分：________</span></div><div class="ak-space" style="height:${lines * 26}px"></div></div>`;
       }
     }
     h += `</div>`;
