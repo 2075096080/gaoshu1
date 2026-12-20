@@ -162,6 +162,8 @@ window.MathJax = {
   .hard-btn.on{background:#7c3aed; border-color:#7c3aed; color:#fff}
   .hard-btn.on:hover{background:#6d28d9}
   .stem{font-size:15px; margin:2px 0 0}
+  .fig{margin:10px 0 2px; text-align:center}
+  .fig img{max-width:420px; width:100%; height:auto; border:1px solid #e5e8ef; border-radius:8px; background:#fff; padding:4px}
   .opts{margin:8px 0 0; padding-left:20px; font-size:14px; color:#3b475e}
   .opts div{margin:2px 0}
   .mistake{
@@ -541,6 +543,19 @@ window.MathJax = {
       chapter: chapter, topics: topics, difficulty: diff, errorType: err,
       stem: stem, answer: answer, solution: solution, pitfall: pitfall,
       formula: formula || ''
+    };
+  }
+
+  /* 2020 真题（按卷子 → 2020真题）：带选项的单选题，options 为 null 时是填空/计算题 */
+  function ztQ(no, section, chapter, topics, diff, err, stem, options, answer, solution, pitfall, formula, fig) {
+    return {
+      id: 'zt2020:' + no,
+      no: no, section: section,
+      paper: { id: 'past-2020', title: '2020真题', cat: 'past', catOrder: 5, paperOrder: 0 },
+      chapter: chapter, topics: topics, difficulty: diff, errorType: err,
+      stem: stem, options: options || null,
+      answer: answer, solution: solution, pitfall: pitfall,
+      formula: formula || '', fig: fig || ''
     };
   }
 
@@ -962,7 +977,264 @@ window.MathJax = {
       ],
       pitfall: '幂指函数的标准做法是取对数求导，或写成 $y=e^{x\ln x}$ 再求导，两者结果相同。',
       formula: String.raw`$\ln a^{b}=b\ln a$；$(\ln y)'=\dfrac{y'}{y}$；乘积求导 $(uv)'=u'v+uv'$。`
-    }
+    },
+
+    /* ================= 2020 真题（按卷子视图 → 2020真题） ================= */
+    ztQ(2, '一、单项选择题', '函数、极限与连续', ['函数奇偶性', '对数有理化'], 2, '概念不清',
+      String.raw`设 $f(x)$ 为 $(-\infty,+\infty)$ 内的奇函数，则函数 $\sin f(x)+\ln\left(\sqrt{1+x^2}-x\right)$ 在 $(-\infty,+\infty)$ 内是（　　）`,
+      [String.raw`奇函数`, String.raw`偶函数`, String.raw`非奇非偶函数`, String.raw`无法判断奇偶性`],
+      String.raw`A（奇函数）`,
+      [String.raw`**判断目标**：要判断奇偶性，先看定义域是否关于原点对称，再比较 $F(-x)$ 与 $F(x)$。记 $F(x)=\sin f(x)+\ln(\sqrt{1+x^2}-x)$。`,
+       String.raw`**定义域**：对任意实数 $x$，$\sqrt{1+x^2}>\sqrt{x^2}=|x|\geqslant x$，所以 $\sqrt{1+x^2}-x>0$，对数有意义；$f$ 的定义域也是 $\mathbb{R}$。故 $F$ 的定义域为 $\mathbb{R}$，关于原点对称。`,
+       String.raw`**第一部分 $\sin f(x)$**：$f$ 是奇函数，即 $f(-x)=-f(x)$。又 $\sin(-u)=-\sin u$，所以 $\sin f(-x)=\sin(-f(x))=-\sin f(x)$，即 $\sin f(x)$ 是奇函数。`,
+       String.raw`**第二部分 $\ln(\sqrt{1+x^2}-x)$**：计算 $g(-x)=\ln(\sqrt{1+x^2}+x)$。注意到 $(\sqrt{1+x^2}-x)(\sqrt{1+x^2}+x)=(1+x^2)-x^2=1$（平方差公式），所以 $\sqrt{1+x^2}+x=\dfrac{1}{\sqrt{1+x^2}-x}$。于是 $g(-x)=\ln\dfrac{1}{\sqrt{1+x^2}-x}=-\ln(\sqrt{1+x^2}-x)=-g(x)$，这一项也是奇函数。`,
+       String.raw`**相加**：奇函数 + 奇函数 = 奇函数：$F(-x)=-F(x)$。**答案**：A（奇函数）。`],
+      String.raw`容易只看 $\sin f(x)$ 就下结论，或忘记处理对数项。处理 $\ln(\sqrt{1+x^2}\pm x)$ 的奇偶性，固定套路是用平方差公式证明两个因式互为倒数，再用 $\ln\frac1u=-\ln u$。`,
+      String.raw`奇偶性定义：$F(-x)=-F(x)$ 为奇函数；$\sin(-u)=-\sin u$；平方差：$(\sqrt{1+x^2}-x)(\sqrt{1+x^2}+x)=1$；$\ln\frac1u=-\ln u$。`),
+
+    ztQ(3, '一、单项选择题', '函数、极限与连续', ['重要极限', '幂指函数极限'], 2, '公式记错',
+      String.raw`$\displaystyle\lim_{x\to\infty}\left(1-\frac{1}{x}\right)^{4x}=$（　　）`,
+      [String.raw`$e^{-4}$`, String.raw`$e^{4}$`, String.raw`$e$`, String.raw`$1$`],
+      String.raw`$e^{-4}$（选 A）`,
+      [String.raw`**判型**：$x\to\infty$ 时底数 $1-\frac1x\to1$，指数 $4x\to\infty$，是 $1^{\infty}$ 型，用重要极限 $\lim\limits_{u\to0}(1+u)^{1/u}=e$。`,
+       String.raw`**凑标准形式**：令 $u=-\frac1x$，则 $x\to\infty$ 时 $u\to0$，且 $x=-\frac1u$。原式 $=\lim\limits_{u\to0}(1+u)^{4\cdot(-1/u)}=\lim\limits_{u\to0}\left[(1+u)^{1/u}\right]^{-4}$。`,
+       String.raw`**用重要极限**：$(1+u)^{1/u}\to e$，幂函数连续，所以 $\left[(1+u)^{1/u}\right]^{-4}\to e^{-4}$。`,
+       String.raw`**答案**：$e^{-4}$，选 A。`],
+      String.raw`指数是 $4x$，凑成 $(1+u)^{1/u}$ 时指数要变成 $-4$，别把符号丢掉写成 $e^4$。也可用公式 $\lim\limits_{x\to\infty}(1+\frac{a}{x})^{bx}=e^{ab}$，这里 $a=-1,\ b=4$，得 $e^{-4}$。`,
+      String.raw`重要极限：$\lim\limits_{u\to0}(1+u)^{1/u}=e$；$\lim\limits_{x\to\infty}(1+\frac{a}{x})^{bx}=e^{ab}$。`),
+
+    ztQ(4, '一、单项选择题', '函数、极限与连续', ['函数解析式', '反函数'], 1, '计算失误',
+      String.raw`已知 $f(x+1)=2x+1$，则 $f^{-1}(x-5)=$（　　）`,
+      [String.raw`$2x-9$`, String.raw`$2x-11$`, String.raw`$\frac{x}{2}-3$`, String.raw`$\frac{x}{2}-2$`],
+      String.raw`$\frac{x}{2}-2$（选 D）`,
+      [String.raw`**先求 $f$ 的解析式**：已知 $f(x+1)=2x+1$，令 $t=x+1$，则 $x=t-1$，代入得 $f(t)=2(t-1)+1=2t-1$，所以 $f(x)=2x-1$。`,
+       String.raw`**求反函数**：令 $y=2x-1$，解出 $x=\frac{y+1}{2}$，交换字母得 $f^{-1}(x)=\frac{x+1}{2}$。`,
+       String.raw`**代入 $x-5$**：$f^{-1}(x-5)=\frac{(x-5)+1}{2}=\frac{x-4}{2}=\frac{x}{2}-2$。`,
+       String.raw`**答案**：$\frac{x}{2}-2$，选 D。`],
+      String.raw`求 $f^{-1}(x-5)$ 时，是把 $x-5$ 代入反函数 $f^{-1}$ 的自变量位置，不是把 $x-5$ 代入原函数；也别把 $f(x+1)=2x+1$ 直接当成 $f(x)=2x+1$。`,
+      String.raw`换元求解析式：令 $t=x+1\Rightarrow x=t-1$；反函数求法：由 $y=f(x)$ 解出 $x=f^{-1}(y)$。`),
+
+    ztQ(10, '一、单项选择题', '中值定理及导数的应用', ['极值必要条件', '导数定义'], 2, '概念不清',
+      String.raw`设 $f'(x)$ 在点 $x_0$ 的邻域内存在，且 $f(x_0)$ 为极大值，则 $\displaystyle\lim_{h\to0}\frac{f(x_0+2h)-f(x_0)}{h}=$（　　）`,
+      [String.raw`$0$`, String.raw`$-\frac12$`, String.raw`$\frac12$`, String.raw`$2$`],
+      String.raw`$0$（选 A）`,
+      [String.raw`**极值的必要条件（费马定理）**：$f'(x)$ 在 $x_0$ 的邻域内存在，说明 $f$ 在 $x_0$ 处可导；$x_0$ 是内部点且取极大值，所以 $f'(x_0)=0$。`,
+       String.raw`**把极限凑成导数定义**：导数定义是 $f'(x_0)=\lim\limits_{u\to0}\frac{f(x_0+u)-f(x_0)}{u}$。题目分子是 $f(x_0+2h)-f(x_0)$，分母是 $h$，令 $u=2h$，则 $h=\frac u2$，$h\to0\iff u\to0$。`,
+       String.raw`**代换**：$\displaystyle\lim_{h\to0}\frac{f(x_0+2h)-f(x_0)}{h}=\lim_{u\to0}\frac{f(x_0+u)-f(x_0)}{u/2}=2\lim_{u\to0}\frac{f(x_0+u)-f(x_0)}{u}=2f'(x_0)$。`,
+       String.raw`**代入 $f'(x_0)=0$**：原式 $=2\times0=0$，选 A。`],
+      String.raw`不要把“极大值”误当成 $f'(x_0)$ 不存在；题设已给 $f'$ 在邻域内存在。另外别漏掉系数 2：分子增量是 $2h$，分母是 $h$，结果应是 $2f'(x_0)$。`,
+      String.raw`费马定理：可导函数在内部点取极值 $\Rightarrow f'(x_0)=0$；导数定义：$f'(x_0)=\lim\limits_{u\to0}\frac{f(x_0+u)-f(x_0)}{u}$。`),
+
+    ztQ(11, '一、单项选择题', '导数与微分', ['参数方程求导', '二阶导数'], 3, '计算失误',
+      String.raw`设 $\begin{cases}x=\cos t,\\ y=t\cos t-\sin t\end{cases}$（$t$ 为参数），则 $\left.\dfrac{d^2y}{dx^2}\right|_{t=\pi/4}=$（　　）`,
+      [String.raw`$-\sqrt2$`, String.raw`$\sqrt2$`, String.raw`$\frac{\sqrt2}{2}$`, String.raw`$-\frac{\sqrt2}{2}$`],
+      String.raw`$-\sqrt2$（选 A）`,
+      [String.raw`**参数方程一阶导数公式**：$\frac{dy}{dx}=\frac{dy/dt}{dx/dt}$。`,
+       String.raw`**分别求导**：$\frac{dx}{dt}=-\sin t$；$\frac{dy}{dt}=(\cos t-t\sin t)-\cos t=-t\sin t$（乘积法则 $(t\cos t)'=\cos t-t\sin t$）。`,
+       String.raw`**一阶导数**：$\frac{dy}{dx}=\frac{-t\sin t}{-\sin t}=t$（$\sin t\neq0$）。`,
+       String.raw`**二阶导数**：$\frac{d^2y}{dx^2}=\frac{d}{dt}\left(\frac{dy}{dx}\right)\cdot\frac{1}{dx/dt}=\frac{1}{-\sin t}=-\frac{1}{\sin t}$。注意是对 $t$ 求导后再除以 $\frac{dx}{dt}$，不是直接对 $t$ 求导。`,
+       String.raw`**代 $t=\frac\pi4$**：$\sin\frac\pi4=\frac{\sqrt2}{2}$，所以 $-\frac{1}{\sqrt2/2}=-\sqrt2$，选 A。`],
+      String.raw`最常见的错误是把 $\frac{d^2y}{dx^2}$ 直接写成 $\frac{d}{dt}(t)=1$，忘了再除以 $\frac{dx}{dt}$。参数方程二阶导公式：$\frac{d^2y}{dx^2}=\frac{\frac{d}{dt}(y'_x)}{x'_t}$。`,
+      String.raw`参数方程求导：$\frac{dy}{dx}=\frac{y'_t}{x'_t}$，$\frac{d^2y}{dx^2}=\frac{(y'_x)'_t}{x'_t}$；$(t\cos t)'=\cos t-t\sin t$。`),
+
+    ztQ(15, '一、单项选择题', '导数与微分', ['隐函数求导'], 2, '计算失误',
+      String.raw`设 $y=f(x)$ 由方程 $y^2-3xy+x^3=1$ 确定，则 $y'=$（　　）`,
+      [String.raw`$\frac{3x^2-3y}{2y-3x}$`, String.raw`$\frac{3y-3x^2}{2y-3x}$`, String.raw`$\frac{2y-3x}{3x^2-3y}$`, String.raw`$\frac{3x-2y}{3x^2-3y}$`],
+      String.raw`$\frac{3y-3x^2}{2y-3x}$（选 B）`,
+      [String.raw`**方法**：方程两边同时对 $x$ 求导，把 $y$ 看成 $x$ 的函数 $y(x)$，遇到 $y$ 的项要用链式法则乘 $y'$。`,
+       String.raw`**逐项求导**：$(y^2)'=2yy'$；$(-3xy)'=-3(y+xy')=-3y-3xy'$（乘积法则）；$(x^3)'=3x^2$；$(1)'=0$。`,
+       String.raw`**列方程**：$2yy'-3y-3xy'+3x^2=0$。`,
+       String.raw`**把含 $y'$ 的项合并**：$(2y-3x)y'=3y-3x^2$，所以 $y'=\frac{3y-3x^2}{2y-3x}$（$2y-3x\neq0$），选 B。`],
+      String.raw`对 $-3xy$ 求导时容易漏掉乘积法则，写成 $-3y$ 或 $-3xy'$；正确是 $-3y-3xy'$。另外移项时符号易错，分子是 $3y-3x^2$。`,
+      String.raw`隐函数求导：方程两边对 $x$ 求导，$y$ 视为 $y(x)$；乘积法则 $(uv)'=u'v+uv'$。`),
+
+    ztQ(16, '一、单项选择题', '中值定理及导数的应用', ['拐点', '二阶导数符号'], 3, '概念不清',
+      String.raw`设 $y=f(x)$ 在 $(-\infty,+\infty)$ 内连续，其二阶导数 $f''(x)$ 的图形如图 1 所示，则曲线 $y=f(x)$ 的拐点个数为（　　）`,
+      [String.raw`$1$ 个`, String.raw`$2$ 个`, String.raw`$3$ 个`, String.raw`$4$ 个`],
+      String.raw`$4$ 个（选 D）`,
+      [String.raw`**拐点的判据**：拐点是曲线凹凸性发生改变的点。在 $f$ 连续的前提下，只要 $f''(x)$ 在 $x_0$ 两侧异号（哪怕 $f''(x_0)$ 不存在），点 $(x_0,f(x_0))$ 就是拐点。`,
+       String.raw`**读 $x<0$ 部分的图形**：图形与 $x$ 轴有两个交点，且都是“穿过”$x$ 轴（变号零点），$f''$ 的符号依次为 $+$、$-$、$+$。这两处凹凸性改变，各产生一个拐点，共 2 个。`,
+       String.raw`**读 $x>0$ 部分的图形**：图形与 $x$ 轴有一个交点，符号由 $-$ 变为 $+$，这一处凹凸性改变，产生 1 个拐点。`,
+       String.raw`**检查 $x=0$**：$x\to0^-$ 时图形位于 $x$ 轴上方（$f''>0$），$x\to0^+$ 时图形从 $x$ 轴下方出发（$f''<0$），$f''$ 在 0 两侧异号；又题设 $f$ 在 $x=0$ 连续，所以 $(0,f(0))$ 也是拐点（这里 $f''(0)$ 不存在，不影响判断）。`,
+       String.raw`**合计**：$2+1+1=4$ 个，选 D。`],
+      String.raw`两个坑：① 只数 $f''=0$ 的点，漏掉 $f''$ 不存在但两侧变号的 $x=0$；② 误以为“拐点处必须 $f''=0$”。拐点的本质是凹凸性改变，$f''=0$ 只是充分条件之一。`,
+      String.raw`拐点判据：$f$ 在 $x_0$ 连续，$f''$ 在 $x_0$ 两侧异号 $\Rightarrow (x_0,f(x_0))$ 为拐点；$f''>0$ 凹（下凸），$f''<0$ 凸（上凸）。`,
+      'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MjAgMzAwIiB3aWR0aD0iNTIwIiBoZWlnaHQ9IjMwMCIgZm9udC1mYW1pbHk9IlRpbWVzIE5ldyBSb21hbiwgc2VyaWYiPgo8bGluZSB4MT0iMzAiIHkxPSIxNzAiIHgyPSI1MDAiIHkyPSIxNzAiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjxwb2x5Z29uIHBvaW50cz0iNTAwLDE3MCA0ODYsMTYzIDQ4NiwxNzciIGZpbGw9IiMwMDAiLz4KPGxpbmUgeDE9IjI1MCIgeTE9IjI4NSIgeDI9IjI1MCIgeTI9IjI1IiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMiIvPgo8cG9seWdvbiBwb2ludHM9IjI1MCwyNSAyNDMsMzkgMjU3LDM5IiBmaWxsPSIjMDAwIi8+CjxwYXRoIGQ9Ik02MiwxMDggUTE1MCwzNTIgMjMyLDQyIiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMi4yIi8+CjxwYXRoIGQ9Ik0yNTgsMjgyIEMyOTIsMjE1IDMwMCw5NSA0NzgsOTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIyLjIiLz4KPHRleHQgeD0iNTAwIiB5PSIxOTIiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtc3R5bGU9Iml0YWxpYyI+eDwvdGV4dD4KPHRleHQgeD0iMjYyIiB5PSIzOCIgZm9udC1zaXplPSIyMCIgZm9udC1zdHlsZT0iaXRhbGljIj55PC90ZXh0Pgo8dGV4dCB4PSIxMDUiIHk9IjcyIiBmb250LXNpemU9IjIxIiBmb250LXN0eWxlPSJpdGFsaWMiPmbigLMoeCk8L3RleHQ+Cjx0ZXh0IHg9IjMzMCIgeT0iNzIiIGZvbnQtc2l6ZT0iMjEiIGZvbnQtc3R5bGU9Iml0YWxpYyI+ZuKAsyh4KTwvdGV4dD4KPC9zdmc+'),
+
+    ztQ(19, '一、单项选择题', '定积分及应用', ['变上限积分求导', '高阶导数'], 2, '公式记错',
+      String.raw`设 $\displaystyle\int_0^x f(t)\,dt=e^{2x}-1$，其中 $f(x)$ 为连续函数，则 $f^{(n)}(x)=$（　　）`,
+      [String.raw`$2e^{2x}$`, String.raw`$2^{n-1}e^{2x}$`, String.raw`$2^ne^{2x}$`, String.raw`$2^{n+1}e^{2x}$`],
+      String.raw`$2^{n+1}e^{2x}$（选 D）`,
+      [String.raw`**变上限积分求导**：$\frac{d}{dx}\int_0^x f(t)dt=f(x)$（被积函数连续）。两边对 $x$ 求导：$f(x)=(e^{2x}-1)'=2e^{2x}$。`,
+       String.raw`**一阶导**：$f'(x)=2\cdot2e^{2x}=2^2e^{2x}$；**二阶导**：$f''(x)=2^3e^{2x}$。`,
+       String.raw`**找规律**：每求一次导，系数多乘一个 2。$f(x)=2e^{2x}$ 可看作 $n=0$ 时 $2^{0+1}e^{2x}$；求 $n$ 次导后系数为 $2\cdot2^n=2^{n+1}$。`,
+       String.raw`**答案**：$f^{(n)}(x)=2^{n+1}e^{2x}$，选 D。`],
+      String.raw`注意题目问的是 $f^{(n)}(x)$（$f$ 的 $n$ 阶导数），不是 $f(x)$ 本身。$f(x)=2e^{2x}$ 已经含一个 2，所以是 $2^{n+1}$ 而不是 $2^n$。`,
+      String.raw`变上限积分求导：$\frac{d}{dx}\int_a^x f(t)dt=f(x)$；$(e^{ax})^{(n)}=a^ne^{ax}$。`),
+
+    ztQ(21, '一、单项选择题', '定积分及应用', ['广义积分收敛性', 'p-积分'], 2, '概念不清',
+      String.raw`下列广义积分收敛的是（　　）`,
+      [String.raw`$\displaystyle\int_0^{+\infty}\frac{x}{1+x^2}\,dx$`, String.raw`$\displaystyle\int_e^{+\infty}\frac{1}{\sqrt x}\,dx$`, String.raw`$\displaystyle\int_1^{+\infty}\sin x\,dx$`, String.raw`$\displaystyle\int_4^{+\infty}\frac{1}{4-x^2}\,dx$`],
+      String.raw`D（$\displaystyle\int_4^{+\infty}\frac{dx}{4-x^2}$ 收敛）`,
+      [String.raw`**A**：$\int_0^{+\infty}\frac{x}{1+x^2}dx$。原函数 $\frac12\ln(1+x^2)$（因为 $\frac{x}{1+x^2}=\frac12\cdot\frac{2x}{1+x^2}$）。上限 $\to+\infty$ 时 $\frac12\ln(1+x^2)\to+\infty$，发散。`,
+       String.raw`**B**：$\int_e^{+\infty}x^{-1/2}dx$。原函数 $2\sqrt x$，上限 $\to+\infty$ 时 $\to+\infty$，发散（$p=\frac12\le1$ 的 $p$-积分发散）。`,
+       String.raw`**C**：$\int_1^{+\infty}\sin x\,dx=\lim\limits_{b\to+\infty}(-\cos b+\cos1)$，$\cos b$ 在 $[-1,1]$ 振荡，极限不存在，发散。`,
+       String.raw`**D**：$\int_4^{+\infty}\frac{dx}{4-x^2}$。被积函数在 $[4,+\infty)$ 上连续（奇点 $x=2$ 不在区间内），且 $x\to+\infty$ 时 $\left|\frac{1}{4-x^2}\right|\sim\frac{1}{x^2}$，$p=2>1$ 收敛。直接算：原函数 $\frac14\ln\left|\frac{2+x}{2-x}\right|$，上限 $\to+\infty$ 时 $\frac{2+x}{2-x}\to-1$，绝对值为 1，对数为 0；下限 $x=4$ 时为 $\frac14\ln3$。积分值 $=0-\frac14\ln3=-\frac{\ln3}{4}$，收敛。`,
+       String.raw`**答案**：D。`],
+      String.raw`判断收敛看“原函数上限是否有有限极限”或“与 $1/x^p$ 比较”。C 的原函数 $-\cos x$ 有界但不趋于定值，这是发散（振荡），不要因为有界就误判收敛。`,
+      String.raw`$p$-积分：$\int_a^{+\infty}\frac{dx}{x^p}$ 当 $p>1$ 收敛，$p\le1$ 发散；$\int\frac{dx}{4-x^2}=\frac14\ln\left|\frac{2+x}{2-x}\right|+C$。`),
+
+    ztQ(22, '一、单项选择题', '多元函数微分学及其应用', ['平面位置关系', '法向量'], 1, '公式记错',
+      String.raw`平面 $\pi_1:x-2y+3z+1=0$ 与 $\pi_2:2x+y+2=0$ 的位置关系为（　　）`,
+      [String.raw`垂直`, String.raw`斜交`, String.raw`平行不重合`, String.raw`重合`],
+      String.raw`A（垂直）`,
+      [String.raw`**找法向量**：$Ax+By+Cz+D=0$ 的法向量是 $(A,B,C)$。所以 $\vec n_1=(1,-2,3)$，$\vec n_2=(2,1,0)$（$\pi_2$ 中 $z$ 的系数为 0）。`,
+       String.raw`**用数量积判断**：$\vec n_1\cdot\vec n_2=1\cdot2+(-2)\cdot1+3\cdot0=2-2+0=0$。`,
+       String.raw`**结论**：法向量互相垂直 $\iff$ 两平面互相垂直，选 A。`],
+      String.raw`$\pi_2:2x+y+2=0$ 缺 $z$ 项，法向量第三分量是 0，别漏。两平面垂直的判据是 $A_1A_2+B_1B_2+C_1C_2=0$。`,
+      String.raw`平面法向量 $\vec n=(A,B,C)$；$\vec n_1\perp\vec n_2\iff A_1A_2+B_1B_2+C_1C_2=0$（两平面垂直）；$\vec n_1\parallel\vec n_2$ 对应平行或重合。`),
+
+    ztQ(23, '一、单项选择题', '多元函数微分学及其应用', ['二次曲面', '旋转曲面'], 1, '概念不清',
+      String.raw`方程 $x^2+y^2-z=0$ 表示的二次曲面是（　　）`,
+      [String.raw`椭球面`, String.raw`圆锥面`, String.raw`旋转抛物面`, String.raw`柱面`],
+      String.raw`C（旋转抛物面）`,
+      [String.raw`**整理成标准形**：$z=x^2+y^2$。`,
+       String.raw`**看截痕**：用平面 $z=k$（$k\ge0$）去截，得 $x^2+y^2=k$，是半径 $\sqrt k$ 的圆；用 $y=0$ 截，得 $z=x^2$，是抛物线。`,
+       String.raw`**判断**：水平截面是圆、竖直截面是抛物线，且方程只含 $x^2+y^2$（关于 $z$ 轴旋转对称），所以是绕 $z$ 轴的旋转抛物面。`,
+       String.raw`**答案**：C。`],
+      String.raw`与圆锥面 $z^2=x^2+y^2$（或 $z=\sqrt{x^2+y^2}$）区分：圆锥面的水平截痕半径与 $z$ 成正比，而这里半径是 $\sqrt z$，是抛物线关系。`,
+      String.raw`旋转抛物面：$z=x^2+y^2$（或 $z=\frac{x^2+y^2}{2p}$）；圆锥面：$z^2=x^2+y^2$；柱面：方程缺一个变量。`),
+
+    ztQ(25, '一、单项选择题', '多元函数微分学及其应用', ['方向导数', '梯度'], 2, '公式记错',
+      String.raw`设函数 $z=y e^{-x}$ 在点 $(0,-1)$ 处沿方向 $l$ 的方向导数最大，则 $l=$（　　）`,
+      [String.raw`$-\vec i-\vec j$`, String.raw`$\vec i+\vec j$`, String.raw`$-\vec i+\vec j$`, String.raw`$\vec i-\vec j$`],
+      String.raw`B（$\vec i+\vec j$）`,
+      [String.raw`**结论**：函数在某点沿梯度方向的方向导数最大，最大值为 $|\nabla z|$，所以 $l$ 应取梯度的方向。`,
+       String.raw`**求偏导**：$z_x=-y e^{-x}$（$y$ 当常数）；$z_y=e^{-x}$。`,
+       String.raw`**代点 $(0,-1)$**：$z_x(0,-1)=-(-1)e^0=1$；$z_y(0,-1)=e^0=1$。所以 $\nabla z(0,-1)=(1,1)=\vec i+\vec j$。`,
+       String.raw`**答案**：$l=\vec i+\vec j$，选 B。`],
+      String.raw`方向导数最大方向是梯度方向，不是反方向；另外方向导数公式里的方向向量要先单位化，本题四个选项长度都是 $\sqrt2$，方向为 $(1,1)$ 的只有 B。`,
+      String.raw`梯度 $\nabla z=(z_x,z_y)$；方向导数最大方向 $=\nabla z$，最大值 $=|\nabla z|$；方向导数 $=\nabla z\cdot\vec e_l$（$\vec e_l$ 为单位向量）。`),
+
+    ztQ(27, '一、单项选择题', '二重积分', ['二重积分计算', '先y后x'], 2, '计算失误',
+      String.raw`区域 $D$ 由曲线 $y=1+x^2$，$y=x^2$ 与 $x=0$，$x=1$ 所围成，则 $\displaystyle\iint_D(x+y)\,dxdy=$（　　）`,
+      [String.raw`$-\frac43$`, String.raw`$\frac43$`, String.raw`$-\frac34$`, String.raw`$\frac34$`],
+      String.raw`$\frac43$（选 B）`,
+      [String.raw`**画区域、定限**：对固定的 $x\in[0,1]$，下边界是 $y=x^2$，上边界是 $y=1+x^2$，所以 $D=\{(x,y)\mid 0\le x\le1,\ x^2\le y\le x^2+1\}$。`,
+       String.raw`**先对 $y$ 积分**：$\int_{x^2}^{x^2+1}(x+y)dy=\left[xy+\frac{y^2}{2}\right]_{x^2}^{x^2+1}=x+\frac{(x^2+1)^2-x^4}{2}$。`,
+       String.raw`**化简**：$(x^2+1)^2-x^4=x^4+2x^2+1-x^4=2x^2+1$，所以内层 $=x+\frac{2x^2+1}{2}=x+x^2+\frac12$。`,
+       String.raw`**再对 $x$ 积分**：$\int_0^1\left(x+x^2+\frac12\right)dx=\frac12+\frac13+\frac12=\frac43$。`,
+       String.raw`**答案**：$\frac43$，选 B。`],
+      String.raw`区域上下边界别弄反（$1+x^2$ 在上）；展开 $(x^2+1)^2$ 时别漏掉中间项 $2x^2$。`,
+      String.raw`二重积分化为累次积分：$\iint_D f(x,y)d\sigma=\int_a^b dx\int_{\varphi_1(x)}^{\varphi_2(x)}f(x,y)dy$；$\int x^n dx=\frac{x^{n+1}}{n+1}$。`),
+
+    ztQ(28, '一、单项选择题', '二重积分', ['格林公式', '曲线积分'], 2, '公式记错',
+      String.raw`设 $L$ 为取正向的圆周 $x^2+y^2=6$，则曲线积分 $\displaystyle\oint_L(3x^2y-2y)\,dx+(x^3+4x)\,dy=$（　　）`,
+      [String.raw`$6\pi$`, String.raw`$-6\pi$`, String.raw`$36\pi$`, String.raw`$-36\pi$`],
+      String.raw`$36\pi$（选 C）`,
+      [String.raw`**识别类型**：闭曲线上的第二类曲线积分，$P=3x^2y-2y$，$Q=x^3+4x$。先算 $\frac{\partial Q}{\partial x}$ 与 $\frac{\partial P}{\partial y}$，看是否适合格林公式。`,
+       String.raw`**求偏导**：$\frac{\partial Q}{\partial x}=3x^2+4$；$\frac{\partial P}{\partial y}=3x^2-2$。`,
+       String.raw`**格林公式**：$L$ 取正向（逆时针），$D$ 为圆盘 $x^2+y^2\le6$，$P,Q$ 在 $D$ 上有连续偏导，所以 $\oint_L Pdx+Qdy=\iint_D\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)dxdy=\iint_D[(3x^2+4)-(3x^2-2)]dxdy=\iint_D6\,dxdy$。`,
+       String.raw`**算面积**：圆 $x^2+y^2=6$ 的半径 $r=\sqrt6$，面积 $\pi r^2=6\pi$。所以积分 $=6\times6\pi=36\pi$。`,
+       String.raw`**答案**：$36\pi$，选 C。`],
+      String.raw`格林公式里是 $\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}$，别写成 $\frac{\partial P}{\partial y}-\frac{\partial Q}{\partial x}$ 或 $\frac{\partial Q}{\partial y}-\frac{\partial P}{\partial x}$；还要确认 $L$ 是正向。`,
+      String.raw`格林公式：$\oint_L Pdx+Qdy=\iint_D\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)dxdy$（$L$ 为正向）；圆面积 $\pi r^2$。`),
+
+    ztQ(29, '一、单项选择题', '无穷级数', ['幂级数收敛区间', '比值判别法'], 1, '概念不清',
+      String.raw`级数 $\displaystyle\sum_{n=0}^{\infty}\frac{kx^n}{n!}$ 在 $k>0$ 时的收敛区间为（　　）`,
+      [String.raw`$(-1,1)$`, String.raw`$(-1/k,1/k)$`, String.raw`$(-k,k)$`, String.raw`$(-\infty,+\infty)$`],
+      String.raw`$(-\infty,+\infty)$（选 D）`,
+      [String.raw`**系数**：$a_n=\frac{k}{n!}$（$k>0$ 是常数）。`,
+       String.raw`**比值判别法**：$\lim\limits_{n\to\infty}\left|\frac{a_{n+1}x^{n+1}}{a_nx^n}\right|=\lim\limits_{n\to\infty}\frac{k/(n+1)!}{k/n!}|x|=\lim\limits_{n\to\infty}\frac{|x|}{n+1}=0$。`,
+       String.raw`**结论**：对任意固定的实数 $x$，比值极限都是 0（小于 1），所以级数在全体实数上绝对收敛，收敛区间为 $(-\infty,+\infty)$。`,
+       String.raw`**答案**：D。`],
+      String.raw`$k$ 只是每一项的常数倍，不影响收敛半径；也不要因为 $n!$ 在分母就误以为收敛半径与 $k$ 有关。`,
+      String.raw`比值判别法：$\lim\left|\frac{u_{n+1}}{u_n}\right|=\rho<1$ 绝对收敛；收敛半径 $R=\lim\left|\frac{a_n}{a_{n+1}}\right|$。`),
+
+    ztQ(30, '一、单项选择题', '常微分方程', ['二阶常系数非齐次', '待定系数法'], 2, '公式记错',
+      String.raw`用待定系数法求微分方程 $y''-6y'+8y=e^{2x}\sin x$ 的特解 $y^*$ 时，下列 $y^*$ 设法正确的是（　　）`,
+      [String.raw`$Ce^{2x}\cos x$`, String.raw`$e^{2x}(C_1\cos x+C_2\sin x)$`, String.raw`$xe^{2x}(C_1\cos x+C_2\sin x)$`, String.raw`$x^2e^{2x}(C_1\cos x+C_2\sin x)$`],
+      String.raw`B（$e^{2x}(C_1\cos x+C_2\sin x)$）`,
+      [String.raw`**先解齐次特征方程**：$r^2-6r+8=0\Rightarrow(r-2)(r-4)=0\Rightarrow r_1=2,\ r_2=4$。`,
+       String.raw`**看右端形式**：$f(x)=e^{2x}\sin x$ 属于 $e^{\alpha x}(P_m(x)\cos\beta x+Q_n(x)\sin\beta x)$ 型，这里 $\alpha=2,\ \beta=1$，多项式为常数（0 次）。`,
+       String.raw`**判断是否共振**：复指数 $\alpha+i\beta=2+i$，它不是特征根（特征根是 2 和 4，都是实数），所以不用乘 $x$，取 $k=0$。`,
+       String.raw`**设特解**：$y^*=x^k e^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)=e^{2x}(C_1\cos x+C_2\sin x)$。正弦、余弦要同时设，因为求导后 $\sin$ 与 $\cos$ 会互相转化。`,
+       String.raw`**答案**：B。`],
+      String.raw`判断是否乘 $x$ 只看 $\alpha+i\beta$ 是否为特征根，不是只看 $\alpha$ 是否等于特征根。这里 $\alpha=2$ 是特征根，但 $2+i$ 不是，所以不乘 $x$。另外不能只设 $\cos$ 或只设 $\sin$。`,
+      String.raw`二阶常系数齐次特征方程 $r^2+pr+q=0$；非齐次右端 $e^{\alpha x}(P\cos\beta x+Q\sin\beta x)$ 的特解设法：$x^ke^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)$，$k$ 为 $\alpha+i\beta$ 作为特征根的重数（不是特征根取 0）。`),
+
+    ztQ(34, '二、填空题', '函数、极限与连续', ['极限与函数值', '导数计算'], 2, '思路缺失',
+      String.raw`设 $f(x)=x^3+3x\cdot\lim\limits_{u\to2}f(u)$，且 $\lim\limits_{u\to2}f(u)$ 存在，则 $f'(x)=$ ______。`,
+      null,
+      String.raw`$3x^2-\frac{24}{5}$`,
+      [String.raw`**把极限看成常数**：$\lim\limits_{u\to2}f(u)$ 是一个确定的数，记作 $L$。则 $f(x)=x^3+3Lx$。`,
+       String.raw`**两边取 $x\to2$ 的极限**：$f$ 是多项式，极限等于函数值，所以 $L=\lim\limits_{u\to2}f(u)=f(2)=8+6L$。`,
+       String.raw`**解方程**：$L=8+6L\Rightarrow-5L=8\Rightarrow L=-\frac85$。`,
+       String.raw`**写出 $f(x)$ 并求导**：$f(x)=x^3-\frac{24}{5}x$，所以 $f'(x)=3x^2-\frac{24}{5}$。`,
+       String.raw`**答案**：$3x^2-\frac{24}{5}$。`],
+      String.raw`不要把 $\lim\limits_{u\to2}f(u)$ 当成含 $x$ 的式子；它是常数。解出 $L$ 后要对 $f(x)$ 求导，别把 $L$ 又当成 $x$ 的函数。`,
+      String.raw`常数极限可设为 $L$；多项式函数极限等于函数值；$(x^n)'=nx^{n-1}$。`),
+
+    ztQ(39, '二、填空题', '无穷级数', ['幂级数和函数', '余弦展开式'], 2, '公式记错',
+      String.raw`当 $x>0$ 时，幂级数 $\displaystyle\sum_{n=0}^{\infty}\frac{(-1)^n}{(2n)!}x^n$ 的和函数 $S(x)=$ ______。`,
+      null,
+      String.raw`$\cos\sqrt x$`,
+      [String.raw`**回忆标准展开式**：$\cos t=\sum\limits_{n=0}^{\infty}\frac{(-1)^n}{(2n)!}t^{2n}$，对任意实数 $t$ 成立（麦克劳林级数）。`,
+       String.raw`**凑成标准形**：题目通项是 $\frac{(-1)^n}{(2n)!}x^n$，而标准式里是 $t^{2n}$。要令 $t^{2n}=x^n$，取 $t=\sqrt x$（$x>0$，根号有意义），此时 $t^{2n}=(\sqrt x)^{2n}=x^n$。`,
+       String.raw`**代入**：$S(x)=\sum\limits_{n=0}^{\infty}\frac{(-1)^n}{(2n)!}(\sqrt x)^{2n}=\cos\sqrt x$。`,
+       String.raw`**答案**：$\cos\sqrt x$。`],
+      String.raw`不要看到 $x^n$ 就套 $\frac{1}{1-x}$ 或 $e^x$；关键是 $x^n$ 对应 $(2n)$ 次幂，用 $t=\sqrt x$ 把 $t^{2n}$ 变成 $x^n$。还要注意 $x>0$ 才可开偶次方。`,
+      String.raw`$\cos t=\sum\limits_{n=0}^{\infty}\frac{(-1)^nt^{2n}}{(2n)!}$，$t\in\mathbb{R}$；$\sum\frac{t^n}{n!}=e^t$。`),
+
+    ztQ(40, '二、填空题', '常微分方程', ['二阶常系数齐次', '特征方程'], 2, '公式记错',
+      String.raw`微分方程 $y''+y'+y=0$ 的通解为 ______。`,
+      null,
+      String.raw`$y=e^{-\frac{x}{2}}\left(C_1\cos\frac{\sqrt3}{2}x+C_2\sin\frac{\sqrt3}{2}x\right)$`,
+      [String.raw`**写特征方程**：$r^2+r+1=0$。`,
+       String.raw`**求根**：$r=\frac{-1\pm\sqrt{1-4}}{2}=\frac{-1\pm i\sqrt3}{2}$，是一对共轭复根 $\alpha\pm i\beta$，其中 $\alpha=-\frac12,\ \beta=\frac{\sqrt3}{2}$。`,
+       String.raw`**套通解公式**：共轭复根 $\alpha\pm i\beta$ 对应的实通解为 $y=e^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)$。`,
+       String.raw`**代入**：$y=e^{-\frac x2}\left(C_1\cos\frac{\sqrt3}{2}x+C_2\sin\frac{\sqrt3}{2}x\right)$，$C_1,C_2$ 为任意常数。`],
+      String.raw`判别式 $\Delta=1-4=-3<0$ 是复根，通解要带 $e^{\alpha x}$ 和正弦余弦；别把 $\beta$ 写成 $\sqrt3$ 而漏掉分母 2。`,
+      String.raw`二阶常系数齐次：$y''+py'+qy=0$，特征方程 $r^2+pr+q=0$；复根 $\alpha\pm i\beta$ 时 $y=e^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)$。`),
+
+    ztQ(43, '三、计算题', '中值定理及导数的应用', ['渐近线', '无穷远极限', '泰勒展开'], 3, '思路缺失',
+      String.raw`求曲线 $y=x\sin\frac1x+\frac{1}{e^x-1}-\frac{1}{\ln(1+x)}$ 的渐近线（不考虑斜渐近线的情况）。`,
+      null,
+      String.raw`只有一条水平渐近线 $y=1$，无垂直渐近线。`,
+      [String.raw`**先定定义域**：需 $x\neq0$（$1/x$ 与 $e^x-1\neq0$），且 $1+x>0$、$\ln(1+x)\neq0$（即 $x>-1$ 且 $x\neq0$）。所以定义域为 $(-1,0)\cup(0,+\infty)$。可能的垂直渐近线只出现在边界点 $x=-1$ 与 $x=0$ 处。`,
+       String.raw`**水平渐近线（$x\to+\infty$）**：$x\sin\frac1x$，令 $t=\frac1x\to0$，则 $\frac{\sin t}{t}\to1$；$\frac{1}{e^x-1}\to0$；$\frac{1}{\ln(1+x)}\to0$。所以 $y\to1$，得水平渐近线 $y=1$。`,
+       String.raw`**$x\to-1^+$ 处**：$\ln(1+x)\to-\infty$，故 $\frac{1}{\ln(1+x)}\to0$；$x\sin\frac1x\to(-1)\sin(-1)=\sin1$；$\frac{1}{e^x-1}\to\frac{1}{e^{-1}-1}$（有限）。整体趋于有限值，不是垂直渐近线。`,
+       String.raw`**$x\to0$ 处**：$x\sin\frac1x\to0$（有界函数乘无穷小）。关键是 $\frac{1}{e^x-1}-\frac{1}{\ln(1+x)}$ 的极限。由泰勒展开：$e^x-1=x+\frac{x^2}{2}+\cdots=x(1+\frac x2+\cdots)$，所以 $\frac{1}{e^x-1}=\frac1x\cdot\frac{1}{1+\frac x2+\cdots}=\frac1x-\frac12+O(x)$；$\ln(1+x)=x-\frac{x^2}{2}+\cdots=x(1-\frac x2+\cdots)$，所以 $\frac{1}{\ln(1+x)}=\frac1x\cdot\frac{1}{1-\frac x2+\cdots}=\frac1x+\frac12+O(x)$。相减得 $-\frac12-\frac12+O(x)=-1+O(x)\to-1$。`,
+       String.raw`**结论**：$x\to0$ 时 $y\to-1$（有限），不是垂直渐近线。所以只有水平渐近线 $y=1$。`],
+      String.raw`看到 $x\to0$ 时两项都 $\to\infty$ 就以为有垂直渐近线；必须算 $y$ 本身的极限，两项 $1/x$ 抵消后趋于常数 $-1$。这类题一定要把通分或泰勒展开做到底。`,
+      String.raw`水平渐近线：$\lim_{x\to+\infty}f(x)=A\Rightarrow y=A$；垂直渐近线：$\lim_{x\to x_0}f(x)=\infty$；$e^x-1=x+\frac{x^2}{2}+o(x^2)$；$\ln(1+x)=x-\frac{x^2}{2}+o(x^2)$；$\lim_{t\to0}\frac{\sin t}{t}=1$。`),
+
+    ztQ(46, '三、计算题', '定积分及应用', ['定积分计算', '三角代换', '反正切'], 3, '思路缺失',
+      String.raw`计算定积分 $\displaystyle\int_0^{\pi/4}\frac{dx}{\cos^2x+3}$。`,
+      null,
+      String.raw`$\dfrac{1}{2\sqrt3}\arctan\dfrac{\sqrt3}{2}$`,
+      [String.raw`**为什么换元 $u=\tan x$**：被积函数只含 $\cos^2x$，而 $\frac{1}{\cos^2x}=1+\tan^2x$，且 $d(\tan x)=\frac{dx}{\cos^2x}$，所以令 $u=\tan x$ 能把式子化成有理式。`,
+       String.raw`**换元**：令 $u=\tan x$，则 $x=\arctan u$，$dx=\frac{du}{1+u^2}$，且 $\cos^2x=\frac{1}{1+u^2}$。`,
+       String.raw`**换限**：$x=0\Rightarrow u=0$；$x=\frac\pi4\Rightarrow u=1$。`,
+       String.raw`**代入化简**：分母 $\cos^2x+3=\frac{1}{1+u^2}+3=\frac{1+3+3u^2}{1+u^2}=\frac{4+3u^2}{1+u^2}$。所以原式 $=\int_0^1\frac{\frac{du}{1+u^2}}{\frac{4+3u^2}{1+u^2}}=\int_0^1\frac{du}{4+3u^2}$。`,
+       String.raw`**用公式 $\int\frac{du}{a^2+u^2}=\frac1a\arctan\frac ua+C$**：把 $4+3u^2=3\left(\frac43+u^2\right)$，取 $a=\frac{2}{\sqrt3}$。于是 $\int_0^1\frac{du}{4+3u^2}=\frac13\cdot\frac{1}{2/\sqrt3}\left[\arctan\frac{u}{2/\sqrt3}\right]_0^1=\frac{1}{2\sqrt3}\arctan\frac{\sqrt3}{2}$。`,
+       String.raw`**答案**：$\frac{1}{2\sqrt3}\arctan\frac{\sqrt3}{2}$。`],
+      String.raw`换元后上下限要跟着换（$0\to0$，$\frac\pi4\to1$）；把 $4+3u^2$ 化成标准形时别漏掉系数 3。`,
+      String.raw`$\int\frac{du}{a^2+u^2}=\frac1a\arctan\frac ua+C$；$u=\tan x\Rightarrow dx=\frac{du}{1+u^2}$，$\cos^2x=\frac{1}{1+u^2}$。`),
+
+    ztQ(50, '三、计算题', '无穷级数', ['幂级数展开', '部分分式'], 3, '思路缺失',
+      String.raw`将函数 $f(x)=\frac{1}{x^2+24x-25}$ 展开成 $x$ 的幂级数。`,
+      null,
+      String.raw`$f(x)=-\frac{1}{26}\sum\limits_{n=0}^{\infty}\left(1+\frac{(-1)^n}{25^{n+1}}\right)x^n$，$-1<x<1$。`,
+      [String.raw`**因式分解分母**：$x^2+24x-25=(x-1)(x+25)$（找两数积 $-25$、和 $24$：$25$ 与 $-1$）。`,
+       String.raw`**部分分式**：设 $\frac{1}{(x-1)(x+25)}=\frac{A}{x-1}+\frac{B}{x+25}$，则 $A(x+25)+B(x-1)=1$。令 $x=1$ 得 $26A=1\Rightarrow A=\frac1{26}$；令 $x=-25$ 得 $-26B=1\Rightarrow B=-\frac1{26}$。所以 $f(x)=\frac1{26}\left(\frac1{x-1}-\frac1{x+25}\right)=-\frac1{26}\left(\frac1{1-x}+\frac1{x+25}\right)$。`,
+       String.raw`**化成几何级数标准形**：$\frac1{x+25}=\frac1{25}\cdot\frac1{1+\frac x{25}}$。`,
+       String.raw`**分别展开**：$\frac1{1-x}=\sum\limits_{n=0}^{\infty}x^n$（$|x|<1$）；$\frac1{1+\frac x{25}}=\sum\limits_{n=0}^{\infty}(-1)^n\left(\frac x{25}\right)^n$（$|x|<25$）。`,
+       String.raw`**合并**：$f(x)=-\frac1{26}\left[\sum\limits_{n=0}^{\infty}x^n+\frac1{25}\sum\limits_{n=0}^{\infty}(-1)^n\frac{x^n}{25^n}\right]=-\frac1{26}\sum\limits_{n=0}^{\infty}\left[1+\frac{(-1)^n}{25^{n+1}}\right]x^n$。`,
+       String.raw`**收敛区间**：两个级数都收敛需 $|x|<1$ 与 $|x|<25$ 同时成立，取交集 $|x|<1$，即 $(-1,1)$。`,
+       String.raw`**答案**：$f(x)=-\frac1{26}\sum\limits_{n=0}^{\infty}\left(1+\frac{(-1)^n}{25^{n+1}}\right)x^n$，$-1<x<1$。`],
+      String.raw`$\frac1{x+25}$ 提出 $\frac1{25}$ 后是 $\frac1{1+x/25}$，展开要带 $(-1)^n$；收敛区间取两个展开式收敛范围的交集，不是并集。`,
+      String.raw`$\frac1{1-t}=\sum\limits_{n=0}^{\infty}t^n$（$|t|<1$）；$\frac1{1+t}=\sum\limits_{n=0}^{\infty}(-1)^nt^n$（$|t|<1$）；部分分式：$\frac{1}{(x-a)(x-b)}=\frac{1}{a-b}\left(\frac{1}{x-a}-\frac{1}{x-b}\right)$。`)
   ];
 
   /* ---------- 存储 ---------- */
@@ -1046,6 +1318,7 @@ window.MathJax = {
   function rich(s) {
     var t = esc(s);
     t = t.replace(/&lt;(\/?)(b|strong|br)\s*\/?&gt;/gi, '<$1$2>');
+    t = t.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
     return t.replace(/\n/g, '<br>');
   }
   function stars(n) {
@@ -1384,7 +1657,7 @@ window.MathJax = {
     var topics = (q.topics || []).map(function (t) {
       return '<span class="pill topic">' + esc(t) + '</span>';
     }).join('');
-    var steps = solutionLines(q).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
+    var steps = solutionLines(q).map(function (s) { return '<li>' + rich(s) + '</li>'; }).join('');
     var optsHTML = '';
     if (q.options && q.options.length) {
       var letters = ['A', 'B', 'C', 'D', 'E', 'F'];
@@ -1418,6 +1691,7 @@ window.MathJax = {
           '<span class="status st-' + st + '">' + STATUS[st] + '</span>' +
         '</div>' +
         '<div class="stem">' + esc(q.stem) + '</div>' +
+        (q.fig ? '<div class="fig"><img src="' + esc(q.fig) + '" alt="图"></div>' : '') +
         optsHTML +
         (q.myMistake ? '<div class="mistake"><b>我当时怎么错的：</b>' + esc(q.myMistake) + '</div>' : '') +
         '<div class="actions">' +
@@ -1427,11 +1701,11 @@ window.MathJax = {
           del +
         '</div>' +
         '<div class="answer-box hidden">' +
-          (q.answer ? '<div class="ans-line"><span class="lbl">答案</span>' + esc(q.answer) + '</div>' : '') +
+          (q.answer ? '<div class="ans-line"><span class="lbl">答案</span>' + rich(q.answer) + '</div>' : '') +
           (steps ? '<ol class="steps">' + steps + '</ol>' : '') +
           teach +
-          (q.formula ? '<div class="formula"><b>用到的公式</b><div>' + esc(q.formula) + '</div></div>' : '') +
-          (q.pitfall ? '<div class="pitfall"><b>易错点：</b>' + esc(q.pitfall) + '</div>' : '') +
+          (q.formula ? '<div class="formula"><b>用到的公式</b><div>' + rich(q.formula) + '</div></div>' : '') +
+          (q.pitfall ? '<div class="pitfall"><b>易错点：</b>' + rich(q.pitfall) + '</div>' : '') +
           '<div class="meta">' +
             (q.errorType ? '错因：' + esc(q.errorType) + ' · ' : '') +
             (q.paper ? '来源：' + esc(q.paper.title) + (q.no ? ' 第' + esc(q.no) + '题' : '') + ' · ' : '') +
@@ -1614,14 +1888,14 @@ window.MathJax = {
 
     var reveal = '';
     if (s.revealed) {
-      var steps = solutionLines(q).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+      var steps = solutionLines(q).map(function (x) { return '<li>' + rich(x) + '</li>'; }).join('');
       reveal =
         '<div class="answer-box" style="margin-top:18px">' +
           (q.myMistake ? '<div class="mistake" style="margin-bottom:12px"><b>上次错在：</b>' + esc(q.myMistake) + '</div>' : '') +
-          (q.answer ? '<div class="ans-line"><span class="lbl">答案</span>' + esc(q.answer) + '</div>' : '') +
+          (q.answer ? '<div class="ans-line"><span class="lbl">答案</span>' + rich(q.answer) + '</div>' : '') +
           (steps ? '<ol class="steps">' + steps + '</ol>' : '') +
-          (q.formula ? '<div class="formula"><b>用到的公式</b><div>' + esc(q.formula) + '</div></div>' : '') +
-          (q.pitfall ? '<div class="pitfall"><b>易错点：</b>' + esc(q.pitfall) + '</div>' : '') +
+          (q.formula ? '<div class="formula"><b>用到的公式</b><div>' + rich(q.formula) + '</div></div>' : '') +
+          (q.pitfall ? '<div class="pitfall"><b>易错点：</b>' + rich(q.pitfall) + '</div>' : '') +
           '<div class="meta">' + esc(chapterOf(q)) +
             (q.paper ? ' · ' + esc(q.paper.title) + (q.no ? ' 第' + esc(q.no) + '题' : '') : '') + '</div>' +
         '</div>';
@@ -1635,6 +1909,7 @@ window.MathJax = {
           '<span class="pill diff">' + stars(q.difficulty) + '</span>' +
         '</div>' +
         '<div class="p-stem">' + esc(q.stem) + '</div>' +
+        (q.fig ? '<div class="fig"><img src="' + esc(q.fig) + '" alt="图"></div>' : '') +
         optsHTML +
         '<textarea class="draft" placeholder="草稿区（不保存，随便写）"></textarea>' +
         reveal +
